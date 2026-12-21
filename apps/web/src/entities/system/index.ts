@@ -5,6 +5,7 @@ export {
   supportIds,
   localizedLabel,
   systemSummaries,
+  systemTaskHeading,
   systemTaskSummary,
 } from './model';
 export { systemPreference, systemPreferences } from './preferences';

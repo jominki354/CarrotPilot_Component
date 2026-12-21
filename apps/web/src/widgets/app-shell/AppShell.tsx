@@ -19,7 +19,7 @@ import {
 import { NotificationCenter, createNotificationCenter } from './ui/NotificationCenter';
 import { pendingCommitCount } from '@/entities/maintenance';
 import { recording } from '@/entities/screen-recording';
-import { systemCatalog, systemStatus, systemPreference, systemTaskSummary } from '@/entities/system';
+import { systemCatalog, systemStatus, systemPreference, systemTaskHeading } from '@/entities/system';
 import { gitToolsPath } from '@/shared/navigation';
 import { emblemSquareUrl } from '@/shared/brand';
 import { LOCALES, locale, setLocale, t, type Locale, type MessageKey } from '@/shared/i18n';
@@ -150,9 +150,8 @@ export function AppShell(props: AppShellProps) {
   };
 
   const pageTitle = () => {
-    const catalog = currentSystem();
-    if (catalog && pathname().startsWith('/system/')) {
-      const task = systemTaskSummary(catalog, pathname().slice('/system/'.length), locale());
+    if (pathname().startsWith('/system/')) {
+      const task = systemTaskHeading(systemCatalog(), pathname().slice('/system/'.length), locale());
       if (task) return task.name;
     }
     return t(titleKey());

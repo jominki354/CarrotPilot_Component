@@ -10,6 +10,22 @@ export const maintenanceIds = ['update', 'models', 'backup'] as const;
 export const supportIds = ['diagnostics', 'terminal', 'danger'] as const;
 const TASK_IDS: readonly SystemTaskId[] = [...maintenanceIds, ...supportIds];
 
+// Route titles must be available before the device catalog arrives.
+export const systemTaskNames: Record<SystemTaskId, SystemLabel> = {
+  update: { ko: '업데이트', en: 'Update', 'zh-Hans': '更新' },
+  models: { ko: '모델·eGPU', en: 'Models · eGPU', 'zh-Hans': '模型·eGPU' },
+  backup: { ko: '백업·복원', en: 'Backup & restore', 'zh-Hans': '备份与恢复' },
+  diagnostics: { ko: '진단·연결', en: 'Diagnostics & connections', 'zh-Hans': '诊断与连接' },
+  terminal: { ko: '터미널·지원', en: 'Terminal & support', 'zh-Hans': '终端与支持' },
+  danger: { ko: '전원·초기화', en: 'Power & reset', 'zh-Hans': '电源与重置' },
+};
+
+export function systemTaskHeading(catalog: SystemCatalog | null, taskId: string, locale: SystemLocale) {
+  if (!isSystemTaskId(taskId)) return null;
+  const label = catalog ? catalog.summaries.find(row => row.id === taskId)?.name : systemTaskNames[taskId];
+  return label ? { id: taskId, name: localizedLabel(label, locale) } : null;
+}
+
 export function localizedLabel(label: SystemLabel, locale: SystemLocale): string {
   return label[locale] ?? label.ko;
 }

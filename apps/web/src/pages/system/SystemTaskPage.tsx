@@ -10,7 +10,7 @@ import {
   reloadSystem,
   systemCatalog,
   systemStatus,
-  systemTaskSummary,
+  systemTaskHeading,
   type SystemCatalog,
 } from '@/entities/system';
 import { createToast } from '@/shared/lib/toast';
@@ -45,10 +45,7 @@ function TaskScreen(props: { gitTools?: boolean }) {
     return typeof value === 'string' ? value : '';
   };
   const catalog = () => systemCatalog();
-  const task = createMemo(() => {
-    const current = catalog();
-    return current ? systemTaskSummary(current, taskId(), locale()) : null;
-  });
+  const task = createMemo(() => systemTaskHeading(catalog(), taskId(), locale()));
 
   createEffect(
     () => taskId(),
@@ -91,7 +88,7 @@ function TaskScreen(props: { gitTools?: boolean }) {
     <div class="cw-page system-page system-task-page">
       <DetailHeader class="system-task-head" backClass="system-back" back={props.gitTools ? '#/system/update' : '#/system'}
         backLabel={props.gitTools ? task()?.name ?? t('systemTitle') : t('systemBackToList')}
-        title={props.gitTools ? t('maintainAdvanced') : task()?.name ?? (systemCatalog() ? t('systemNotFoundTitle') : t('systemTitle'))} />
+        title={props.gitTools ? t('maintainAdvanced') : task()?.name ?? t('systemNotFoundTitle')} />
       <Show when={systemStatus() === 'error'}>
         <SystemErrorState onRetry={() => void reloadSystem()} />
       </Show>

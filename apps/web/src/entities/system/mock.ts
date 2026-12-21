@@ -1,3 +1,4 @@
+import { systemTaskNames } from './model';
 import type { SystemCatalog } from './types';
 
 /**
@@ -19,7 +20,7 @@ export const SYSTEM_MOCK: SystemCatalog = {
   summaries: [
     {
       id: 'update',
-      name: { ko: '업데이트', en: 'Update', 'zh-Hans': '更新' },
+      name: systemTaskNames.update,
       description: {
         ko: '릴리스 확인과 Git 브랜치 관리',
         en: 'Release checks and Git branch management',
@@ -31,7 +32,7 @@ export const SYSTEM_MOCK: SystemCatalog = {
     },
     {
       id: 'models',
-      name: { ko: '모델·eGPU', en: 'Models · eGPU', 'zh-Hans': '模型·eGPU' },
+      name: systemTaskNames.models,
       description: {
         ko: '모델 라이브러리와 재컴파일',
         en: 'Model library and recompilation',
@@ -41,7 +42,7 @@ export const SYSTEM_MOCK: SystemCatalog = {
     },
     {
       id: 'backup',
-      name: { ko: '백업·복원', en: 'Backup & restore', 'zh-Hans': '备份与恢复' },
+      name: systemTaskNames.backup,
       description: {
         ko: '설정 파일·QR 백업과 복원',
         en: 'Settings file and QR backup or restore',
@@ -50,7 +51,7 @@ export const SYSTEM_MOCK: SystemCatalog = {
     },
     {
       id: 'diagnostics',
-      name: { ko: '진단·연결', en: 'Diagnostics & connections', 'zh-Hans': '诊断与连接' },
+      name: systemTaskNames.diagnostics,
       description: {
         ko: '리모컨·내비게이션·SSH·기기 정보',
         en: 'Remotes, navigation, SSH, device info',
@@ -60,7 +61,7 @@ export const SYSTEM_MOCK: SystemCatalog = {
     },
     {
       id: 'terminal',
-      name: { ko: '터미널·지원', en: 'Terminal & support', 'zh-Hans': '终端与支持' },
+      name: systemTaskNames.terminal,
       description: {
         ko: '터미널, 원격 지원, 복구 주소',
         en: 'Terminal, remote support, recovery address',
@@ -69,7 +70,7 @@ export const SYSTEM_MOCK: SystemCatalog = {
     },
     {
       id: 'danger',
-      name: { ko: '전원·초기화', en: 'Power & reset', 'zh-Hans': '电源与重置' },
+      name: systemTaskNames.danger,
       description: {
         ko: '재부팅, 설정·보정 초기화, 데이터 삭제',
         en: 'Reboot, settings/calibration reset, and data cleanup',

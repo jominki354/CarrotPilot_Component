@@ -1,4 +1,4 @@
-import { Show } from 'solid-js';
+import { Show, createSignal, onSettled } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { IconChevronLeft } from '@carrot/ui';
 import './detail-header.css';
@@ -31,8 +31,16 @@ export function DetailBack(props: BackProps) {
 }
 
 export function DetailHeader(props: BackProps & { class?: string; children?: JSX.Element }) {
+  const [scrolled, setScrolled] = createSignal(false);
+  onSettled(() => {
+    const sync = () => setScrolled(window.scrollY > 0);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  });
+
   return (
-    <header class={'detail-header ' + (props.class ?? '')}>
+    <header class={'detail-header ' + (props.class ?? '')} data-scrolled={scrolled() || undefined}>
       <h1 class="cw-section-title detail-heading" aria-label={props.title}>
         <DetailBack {...props} />
       </h1>

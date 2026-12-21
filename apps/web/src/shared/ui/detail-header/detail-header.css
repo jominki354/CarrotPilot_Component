@@ -26,6 +26,28 @@
     border-bottom: var(--cw-border-width-thin) solid var(--cw-border-subtle);
   }
 
+  /* The sticky surface still covers both gutters. Only the rule is inset. */
+  @media (min-width: 820px) {
+    .detail-header {
+      border-bottom: 0;
+    }
+
+    .detail-header::after {
+      content: '';
+      position: absolute;
+      inset-inline: var(--app-main-pad-inline);
+      inset-block-end: 0;
+      border-block-end: var(--cw-border-width-thin) solid var(--cw-border-subtle);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--cw-motion-duration-micro) var(--cw-motion-ease-standard);
+    }
+
+    .detail-header[data-scrolled]::after {
+      opacity: 1;
+    }
+  }
+
   .detail-heading {
     display: flex;
     min-width: 0;
