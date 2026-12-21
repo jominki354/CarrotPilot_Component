@@ -3,6 +3,7 @@ import { Button, Dialog } from '@carrot/ui';
 import { localizedLabel, recordSystemActivity, type SystemCatalog } from '@/entities/system';
 import { sampleCommands } from '@/entities/terminal';
 import { locale, t } from '@/shared/i18n';
+import { ScrollStrip } from '@/shared/ui/scroll-strip';
 import { DiagnosticReport } from '@/features/diagnostic-report';
 import { SupportPreview } from './SupportPreview';
 
@@ -226,7 +227,7 @@ export function TerminalSession(props: {
           <label class="terminal-canvas" for="terminal-input" aria-hidden="true" />
           <span class="cw-visually-hidden" id="terminal-hint">{t('termHint')}</span>
         </div>
-        <div class="system-terminal__keys" role="group" aria-label={t('systemTerminalKeysLabel')}>
+        <ScrollStrip class="system-terminal__keys" label={t('systemTerminalKeysLabel')}>
           <For each={terminalKeys()}>
             {key => (
               <button type="button" class="system-terminal__key" aria-label={key.aria} disabled={!connected()}
@@ -236,7 +237,7 @@ export function TerminalSession(props: {
               </button>
             )}
           </For>
-        </div>
+        </ScrollStrip>
       </div>
       <Dialog open={supportOpen()} title={t('termSupport')} closeLabel={t('close')} onClose={closeSupport}
         footer={<Button variant="primary" onClick={closeSupport}>{t('systemSupportEnd')}</Button>}>

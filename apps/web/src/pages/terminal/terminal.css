@@ -134,10 +134,6 @@
   }
 
   .system-terminal__keys {
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
     gap: var(--cw-system-terminal-keys-gap);
     padding: var(--cw-space-2);
     border-top: var(--cw-border-width-thin) solid var(--cw-system-terminal-keys-border);

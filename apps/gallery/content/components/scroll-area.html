@@ -18,7 +18,8 @@
     <li>스크롤바: 두께 <code>scroll-area.thumb.size</code>(12px), 트랙 <code>scroll-area.track.bg</code>, 썸 <code>scroll-area.thumb.bg</code>(hover <code>scroll-area.thumb.hover.bg</code>, active <code>scroll-area.thumb.active.bg</code>), 둥근 끝 <code>scroll-area.thumb.radius</code>(<code>radius.full</code>).</li>
     <li>표준 속성 <code>scrollbar-width: thin</code>과 <code>scrollbar-color</code>를 먼저 쓰고, Chromium과 Safari용 <code>::-webkit-scrollbar-*</code> 규칙을 같은 토큰으로 맞춥니다. 둘 다 없으면 브라우저 기본 스크롤바가 그대로 보입니다.</li>
     <li><code>overscroll-behavior: contain</code>으로 영역 끝에서 페이지 스크롤이 연달아 튀지 않게 합니다.</li>
-    <li>스크롤 가능 여부를 알려야 하면 그림자 대신 보더와 간격으로 처리하고, 별도 페이드 그라디언트를 겹치지 않습니다.</li>
+    <li>세로 목록은 경계선과 여백으로 구분하고 출력이나 본문 위에 페이드를 겹치지 않습니다.</li>
+    <li><a href="../templates/terminal.html">터미널의 가로 단축키</a>처럼 한 줄로 넘기는 버튼은 <code>ScrollStrip</code>을 씁니다. 가려진 키가 있는 쪽만 흐리게 표시합니다. 키보드 포커스가 들어오면 마스크가 사라지고, 고대비 모드에서는 기본 스크롤바가 유지됩니다.</li>
   </ul>
 </section>
 <section class="doc-section">

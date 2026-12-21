@@ -22,6 +22,31 @@ export async function verifySupport(browser, base) {
     const bounds = await page.locator('.system-terminal-shell').boundingBox();
     assert.equal(bounds.y, 0);
     assert.equal(bounds.height, (await nav.boundingBox()).y);
+    const keys = page.locator('.system-terminal__keys');
+    const edges = () => keys.evaluate(el => {
+      const css = getComputedStyle(el);
+      return ['--_strip-before', '--_strip-after'].map(prop => parseFloat(css.getPropertyValue(prop)) > 0);
+    });
+    assert.deepEqual(await edges(), [false, true]);
+    await keys.hover();
+    await page.mouse.wheel(0, 120);
+    await page.waitForFunction(() => document.querySelector('.system-terminal__keys').scrollLeft > 0);
+    assert.deepEqual(await edges(), [true, true]);
+    await page.mouse.wheel(0, await keys.evaluate(el => el.scrollWidth));
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.system-terminal__keys');
+      return getComputedStyle(el).getPropertyValue('--_strip-after') === '0px';
+    });
+    assert.deepEqual(await edges(), [true, false]);
+    await keys.locator('button').last().focus();
+    assert.equal(await keys.evaluate(el => getComputedStyle(el).maskImage), 'none');
+    await page.setViewportSize({ width: 1280, height: 740 });
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.system-terminal__keys');
+      return el.clientWidth === el.scrollWidth && getComputedStyle(el).getPropertyValue('--_strip-before') === '0px';
+    });
+    assert.deepEqual(await edges(), [false, false]);
+    await page.setViewportSize({ width: 320, height: 740 });
     await input.fill('pw');
     await button('Tab').click();
     assert.equal(await input.inputValue(), 'pwd');
