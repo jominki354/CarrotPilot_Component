@@ -1,0 +1,32 @@
+{
+  "name": "carrotpilot-component",
+  "private": true,
+  "description": "CarrotPilot component gallery and interactive templates",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm check && pnpm web:build && pnpm intro:build && node scripts/build-site.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "tokens:build": "node packages/tokens/build.mjs",
+    "tokens:check": "node packages/tokens/check.mjs",
+    "docs:build": "node apps/gallery/build-docs.mjs",
+    "web:boundaries": "node apps/web/scripts/check-boundaries.mjs",
+    "web:build": "pnpm --filter @carrot/web build",
+    "intro:build": "pnpm --filter @carrot/intro build",
+    "gallery:types": "pnpm --filter @carrot/web check:gallery",
+    "check:source": "node packages/tokens/build.mjs && node packages/tokens/check.mjs && node packages/brand/scripts/check.mjs && node apps/web/scripts/check-boundaries.mjs && node apps/gallery/responsive/build-doc.mjs --check",
+    "check": "pnpm check:source && pnpm gallery:types && pnpm docs:build",
+    "verify:gallery": "node apps/gallery/verify-live.mjs",
+    "verify:regressions": "node apps/web/scripts/verify-regressions.mjs",
+    "verify:apps": "node scripts/verify-apps.mjs",
+    "check:i18n": "node scripts/check-settings-i18n.mjs",
+    "check:web": "pnpm build && pnpm verify:regressions && node scripts/check-responsive.mjs --app=web --theme=both --axe && pnpm check:i18n",
+    "check:all": "pnpm build && pnpm verify:regressions && pnpm verify:gallery && pnpm check:i18n && node scripts/check-responsive.mjs --theme=both --axe && pnpm verify:apps",
+    "check:responsive": "node scripts/check-responsive.mjs --axe",
+    "check:responsive:full": "node scripts/check-responsive.mjs --full --theme=both --axe",
+    "check:layout:full": "node scripts/check-web-layout.mjs",
+    "watch:responsive": "node scripts/watch-responsive.mjs --axe",
+    "serve": "node scripts/serve.mjs",
+    "dev": "pnpm build && pnpm serve"
+  },
+  "packageManager": "pnpm@10.26.0"
+}
