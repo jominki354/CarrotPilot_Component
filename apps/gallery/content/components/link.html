@@ -1,0 +1,29 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Link</h1>
+  <p class="doc-lead">다른 페이지, 섹션, 리소스로 이동하는 텍스트 링크입니다. 행동에는 Button을 사용합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">inline link</span><span class="doc-tag">underline + accent</span><span class="doc-tag">focus ring</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>내비게이션, 참고 자료, 문서 이동에는 <code>&lt;a href&gt;</code>를 사용합니다. 저장/삭제 같은 행동은 <a href="button.html">Button</a>입니다.</li>
+    <li>문장 안의 링크는 주변 텍스트와 구분되도록 accent 색 + 밑줄을 함께 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li>기본 accent 전경 + accent 밑줄, hover 시 <code>fg.default</code>, 2px 포커스 링.</li>
+    <li>방문한 링크/외부 링크는 별도 아이콘, 라벨로 구분하되 색만으로 표시하지 않습니다.</li>
+    <li>터치 환경에서 링크 히트 영역이 좁으면 주변 패딩/인라인 블록으로 44px을 확보합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>링크 텍스트는 “여기”가 아니라 목적지를 설명합니다(“설정 백업 문서 보기”). 새 창/외부 이동은 필요 시 명시합니다.</li>
+    <li>키보드 Enter로 활성화, 포커스 표시 유지. 링크와 버튼의 의미를 섞지 않습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="button.html">Button</a></div>
+</section>

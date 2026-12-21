@@ -1,0 +1,83 @@
+<header class="doc-head">
+  <p class="doc-kicker">Template · Applied · Solid 2</p>
+  <h1>System</h1>
+  <p class="doc-lead">소프트웨어 버전, 주행 모델, 부팅 후 경과 시간을 확인하고 유지·관리, 진단·지원, 환경 설정에서 작업을 선택합니다.</p>
+  <p><a href="../compare.html">이전 Carrot Web과 비교하고 하위 화면 열기</a></p>
+  <div class="doc-tags"><span class="doc-tag">Solid 2 + Vite 8</span><span class="doc-tag">기기 상태와 작업 목록</span><span class="doc-tag">위험 구역 확인</span><span class="doc-tag">라이트 · 다크 테마</span><span class="doc-tag">ko · en · zh-Hans</span></div>
+</header>
+<section class="doc-section">
+  <h2>커밋 기록에서 돌아가기</h2>
+  <p>날짜 목록을 펼친 상태에서 Esc나 브라우저 뒤로가기를 누르면 목록을 닫고 날짜 선택에 머뭅니다. 한 번 더 누르면 커밋 기록 창이 닫히고 업데이트 화면의 원래 행으로 돌아갑니다. <a href="../foundations/accessibility.html">키보드와 뒤로가기 동작</a>에서 직접 확인할 수 있습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>화면 목적</h2>
+  <p>유지·관리와 진단·지원 아래에 환경 설정을 둡니다. 폭이 960px 이상이면 위 두 그룹을 나란히 놓고, 환경 설정이 그 아래 한 줄을 차지합니다. 좁은 화면에서는 같은 순서로 한 열에 표시합니다.</p>
+  <ul>
+    <li><strong>환경 설정</strong>에서 차량 선택, 기기 설정, 내비 표시를 엽니다. 기기 설정에는 콤마 기기의 순정 메뉴만 있습니다. 지도 종류와 테마는 내비 표시에서 바꿉니다.</li>
+    <li><strong>기기 상태</strong>에서 소프트웨어 버전, 주행 모델과 부팅 후 경과 시간을 나란히 비교합니다. 좁은 휴대폰에서는 모델과 경과 시간에 더 넓은 열을 배정하고, 카드 안쪽 폭이 18rem 이하면 세 행으로 전환합니다. 요약을 누르면 기기 정보가 열립니다. 모의 기기를 재시작하면 경과 시간도 초기화됩니다.</li>
+    <li>업데이트를 확인하면 시스템 탭과 사이드바에 설치할 커밋 수가 표시됩니다. 알림을 읽어도 숫자는 유지됩니다. 설치를 마치거나 대상 브랜치를 바꾸면 숫자가 사라집니다.</li>
+    <li>기기 정보는 기기 식별, 소프트웨어, 네트워크 순서로 표시합니다. 전체 복사에서는 IMEI 가운데 숫자를 가립니다.</li>
+    <li><strong>하위 화면</strong>은 설정과 같은 상단 바를 씁니다. 왼쪽 화살표와 제목을 함께 누르면 한 단계 위로 돌아갑니다. 오른쪽에는 짧은 상태 정보를 둡니다.</li>
+    <li>데이터를 기다리는 동안 스켈레톤과 <code>role="status"</code>를 표시합니다. 불러오지 못하면 오류와 다시 시도 버튼을, 없는 경로에서는 시스템 목록으로 돌아가는 링크를 보여 줍니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>작업 목록</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>작업</th><th>경로</th><th>L1 화면 내용</th><th>위험도</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../../web/dist/#/system/update" target="_blank" rel="noopener">업데이트<span class="sr-only"> (새 창)</span></a></td><td><code>#/system/update</code></td><td>새 버전이 있으면 변경 내역을 세 줄까지 보여 줍니다. 긴 내용은 펼쳐서 읽을 수 있습니다. 다시 확인은 버전만 비교하고 업데이트 설치는 대상을 확인한 뒤 진행합니다. 커밋 기록에서 날짜를 고르거나 내용과 해시로 검색할 수 있습니다.</td><td>설치·브랜치 변경·복원 전 대상 확인</td></tr>
+        <tr><td><a href="../../web/dist/#/system/update/git" target="_blank" rel="noopener">고급 Git<span class="sr-only"> (새 창)</span></a></td><td><code>#/system/update/git</code></td><td>업데이트의 커밋 기록 바로 아래에서 엽니다. 저장소 변경, 브랜치 동기화, 변경 되돌리기와 저장소 초기화를 모의 실행합니다.</td><td>삭제할 내용과 유지할 브랜치 확인</td></tr>
+        <tr><td>모델·eGPU</td><td><code>#/system/models</code></td><td>다운로드한 모델 필터, 캐시 관리, 모델 선택·검증, <a href="../../web/dist/#/system/models?panel=gpu" target="_blank" rel="noopener">eGPU 진단<span class="sr-only"> (새 창)</span></a>, <a href="../../web/dist/#/system/models?panel=onnx" target="_blank" rel="noopener">ONNX 진단<span class="sr-only"> (새 창)</span></a>에서 차선과 사각지대 인식 결과를 확인합니다. 차선 설정, 사각지대 설정, 감지 영역 편집, 진단 데이터는 각각 한 행에서 엽니다. 넓은 화면에서는 카메라 미리보기 옆에 결과와 작업 목록을 표시합니다.</td><td>확인 후 실행</td></tr>
+        <tr><td>백업·복원</td><td><code>#/system/backup</code></td><td>파일로 백업·파일에서 복원, QR 백업(표시)·QR 복원(이미지·텍스트), 값 복사·값 보기의 6개 행</td><td>선택 복원 시 브라우저 값 변경</td></tr>
+        <tr><td>진단·연결</td><td><code>#/system/diagnostics</code></td><td>블루투스 리모컨과 Carrot 내비게이션 바로가기, <a href="../../web/dist/#/system/diagnostics/assistant" target="_blank" rel="noopener">도우미 연결과 권한<span class="sr-only"> (새 창)</span></a>, <a href="../../web/dist/#/system/diagnostics/obd" target="_blank" rel="noopener">OBD 진단기<span class="sr-only"> (새 창)</span></a>, SSH 키·Mapbox 토큰, <a href="../../web/dist/#/system/diagnostics?focus=upload" target="_blank" rel="noopener">업로드 서버<span class="sr-only"> (새 창)</span></a>, 콘솔과 tmux, 시각 동기화, 모의 보고서 저장</td><td>낮음</td></tr>
+        <tr><td>터미널·지원</td><td><code>#/system/terminal</code></td><td>연결됨 상태·경로 <code>/data/openpilot</code>·다시 연결 헤더, 스크롤 가능한 로그 출력, 15키 온스크린 키 바(지우기·분리 포함), 원격 지원 시작, 6999 복구 주소 복사, 복구 화면 링크</td><td>지원 세션</td></tr>
+        <tr><td>전원·초기화</td><td><code>#/system/danger</code></td><td>재부팅, 전원 끄기, Rebuild All, 설정 초기화, 캘리브레이션 초기화, 모든 영상 삭제, 모든 로그 삭제, Openpilot 제거의 8개 행</td><td>모두 확인</td></tr>
+        <tr><td>차량 선택</td><td><a href="../../web/dist/#/system?panel=vehicle" target="_blank" rel="noopener">차량 선택 열기<span class="sr-only"> (새 창)</span></a></td><td>제조사 21개에서 차량 342개 검색, 확인과 재시작</td><td>모의 적용</td></tr>
+        <tr><td>기기 설정</td><td><a href="../../web/dist/#/system/device" target="_blank" rel="noopener">기기 설정 열기<span class="sr-only"> (새 창)</span></a></td><td>기기 정보, 네트워크, 주행 기능, 소프트웨어, 개발자</td><td>모의 콤마 기기 · 네트워크와 소프트웨어는 조회 전용</td></tr>
+        <tr><td>내비 표시</td><td><a href="../../web/dist/#/system/navigation" target="_blank" rel="noopener">내비 표시 열기<span class="sr-only"> (새 창)</span></a></td><td>지도 종류와 테마</td><td>지도 종류와 테마는 외부 HUD 설정과 공유</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>하위 화면 패턴</h2>
+  <ol class="doc-steps">
+    <li><strong>상단 바</strong>는 <code>DetailHeader</code>의 제목과 뒤로가기를 한 묶음으로 표시합니다. 화살표를 포함한 제목의 터치 높이는 최소 44px입니다. 설정과 같은 높이와 여백을 사용하며 하위 화면이 열리거나 닫히는 동안에도 하단·측면 메뉴를 누를 수 있습니다. 진단기나 블루투스 리모컨에서는 상위 진단·연결 화면으로 돌아갑니다.</li>
+    <li><strong>상태 요약</strong>은 오른쪽에 표시합니다. 업데이트의 브랜치와 커밋처럼 긴 값은 본문에 두고 작은 화면에서도 제목을 읽을 수 있게 합니다.</li>
+    <li><strong>작업 행</strong>은 같은 모양을 사용합니다. 화면을 이동할 때는 <code>SystemLinkRow</code> 링크를, 작업 창을 열 때는 <code>SystemActionRow</code> 버튼을 사용합니다. 설명이 없는 버튼 행은 <code>--cw-control-height-md</code>를 최소 높이로 사용합니다. 작업 창은 Enter 또는 Space로 열고 Esc로 닫습니다. 닫으면 선택한 행으로 초점이 돌아갑니다.</li>
+    <li><strong>터미널·지원</strong>에서 화면 키로 예시 명령을 입력하거나 연결을 재시도할 수 있습니다. 게스트 세션은 요청 후 승인과 거절, 만료와 종료까지 확인할 수 있습니다.</li>
+    <li><strong>6999 복구 링크</strong>: “6999 복구 화면” 링크는 7000 앱 내부 라우트가 아니라 별도 6999 서비스/정적 참조(<code>../../web-static/index.html#/recovery</code>)로 이동합니다. Solid 라우터의 내부 이동 가로채기를 피하도록 <code>rel="external"</code>을 사용합니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>위험 작업 확인</h2>
+  <p>전원·초기화의 여덟 작업은 실행 전 대상과 결과를 표시합니다. 다음 작업 실패 옵션을 켜면 오류와 재시도를 확인할 수 있습니다.</p>
+  <p>업데이트, 단말 제어, 원격 지원은 모의 작업입니다. 알림에서 최근 작업과 결과를 확인할 수 있습니다. 파일과 QR로 복원하면 브라우저 안의 설정값이 바뀝니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>데이터 어댑터와 상태</h2>
+  <p>기기 상태와 작업 목록은 <code>entities/system</code>에서 읽습니다. 진단에 사용하는 계정, 주소, 키, 차량 응답은 예시입니다. 알림에는 최근 작업 20건을 표시하고 읽음·삭제 상태를 브라우저에 저장합니다.</p>
+  <ul>
+    <li><strong>모의 스위치</strong>: <code>window.__CW_WEB_MOCK__</code>의 <code>systemDelayMs</code>·<code>failSystem</code>으로 로딩 스켈레톤·실패·재시도를 검증합니다.</li>
+    <li><strong>블루투스 리모컨</strong>에서 모의 기기를 검색하고 페어링하거나 Carrot-B1 자동 연결을 등록합니다. 버튼별로 짧게·두 번·길게 누를 때의 동작을 저장하고 2분 동안 화면에서 시험할 수 있습니다. 정차와 크루즈 해제가 확인돼야 설정할 수 있습니다. 실제 블루투스나 차량에는 연결하지 않습니다.</li>
+    <li><strong>Carrot 내비게이션</strong>에서 목적지를 선택합니다. 지도 설정이 꺼져 있으면 Mapbox 토큰 행으로 돌아와 모의 설정 상태를 바꿀 수 있습니다. 실제 토큰을 입력하거나 저장하지 않습니다.</li>
+    <li>고급 Git의 시뮬레이션 설정에서 다음 작업을 실패하게 할 수 있습니다. 업데이트 화면으로 돌아가도 이 설정이 유지됩니다. 다시 시도할 때 저장소나 되돌리기 방식이 바뀌면 대상을 다시 확인하세요.</li>
+    <li>진단 항목을 펼쳐 모의 결과를 확인하거나 <code>carrot-diagnostics-simulated.txt</code>를 저장할 수 있습니다. 보고서에는 기기 식별자나 실제 로그가 들어가지 않습니다. 지원 시작·종료와 복구 주소 선택은 이 화면의 상태만 바꿉니다. 업데이트, 장치 작업, 터미널과 위험 작업은 기기에 명령을 보내지 않습니다.</li>
+    <li><strong>테마</strong>: 카드·상태 요약·행·확인 대화상자는 semantic 토큰과 <code>system.*</code> 토큰으로 라이트·다크를 함께 따르고, 터미널 셸과 키 바만 <code>stage.*</code> 고정 어두운 면을 유지합니다.</li>
+  </ul>
+</section>
+
+<!-- component-token-tables: system -->
+
+<section class="doc-section">
+  <h2>라이브 템플릿</h2>
+  <p><a href="../../web/dist/#/system" target="_blank" rel="noopener">시스템<span class="sr-only"> (새 창)</span></a>에서 기기 상태, 정보와 하위 화면을 확인하세요. <a href="../../web/dist/#/system/update" target="_blank" rel="noopener">업데이트<span class="sr-only"> (새 창)</span></a>에서 브랜치 목록을, <a href="../../web/dist/#/system/models?panel=onnx" target="_blank" rel="noopener">ONNX 진단<span class="sr-only"> (새 창)</span></a>에서 영역 편집을 열어 볼 수 있습니다. 템플릿 소스는 <code>apps/web/</code>에 있습니다. <code>playground</code>에서 <code>npm run web:build</code>로 빌드합니다.</p>
+  <div class="doc-links"><a href="../../web/dist/#/system" target="_blank" rel="noopener">System 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="recovery.html">6999 Recovery 문서</a><a href="logs.html">Logs 문서</a><a href="settings.html">Settings 문서</a><a href="index.html">Templates 지도</a><a href="../components/dialog.html">Dialog 문서</a><a href="../components/checkbox.html">Checkbox 문서</a><a href="../components/code-block.html">CodeBlock 문서</a></div>
+</section>

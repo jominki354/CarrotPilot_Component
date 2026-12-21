@@ -1,0 +1,12 @@
+{
+  "name": "@carrot/gallery",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Carrot design system docs + main catalog (tokens/components/templates) — consumes packages via exports",
+  "type": "module",
+  "scripts": {
+    "docs:build": "node build-docs.mjs",
+    "dev": "pnpm -w dev",
+    "verify:live": "node verify-live.mjs"
+  }
+}

@@ -1,0 +1,39 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Dialog</h1>
+  <p class="doc-lead">확인, 편집처럼 현재 흐름을 잠시 멈추고 집중하게 하는 오버레이입니다. 현재 공용 Dialog는 화면 중앙에 열립니다. BottomSheet는 정적 설계 예시로만 제공합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">Dialog</span><span class="doc-tag">focus trap, Esc</span></div>
+</header>
+<section class="doc-section">
+  <h2>Anatomy</h2>
+  <ol class="doc-steps">
+    <li><strong>Scrim</strong>: <code>--cw-dialog-scrim</code> 알파 배경. 모달이 열려 있는 동안 배경 콘텐츠에는 포커스가 가지 않습니다.</li>
+    <li><strong>시트 설계 예시</strong>: 40×4px(<code>dialog.handle.width</code>×<code>dialog.handle.height</code>), 둥근 막대(<code>radius.full</code>). 드래그로만 닫히게 하지 않고 닫기/취소 버튼을 반드시 둡니다(2.5.7).</li>
+    <li><strong>Title &amp; Description</strong>: <code>aria-labelledby</code>로 제목을 연결합니다. 제목은 짧은 질문이나 행동으로.</li>
+    <li><code>headerActions</code>에 넣은 조작은 닫기 버튼 옆에 모입니다. 설정 코드는 새로고침을, 로그 재생창은 구간 선택과 더보기 메뉴를 여기에 둡니다. 아이콘에는 동작을 설명하는 접근 가능한 이름을 지정합니다.</li>
+    <li>본문은 <code>children</code>에 두고, 하단 동작이 필요하면 <code>footer</code>에 취소와 실행 버튼을 넣습니다. <code>wide</code>로 넓은 화면의 최대 폭을 확장합니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>Behavior</h2>
+  <ul>
+    <li>열릴 때 <code>data-autofocus</code>로 지정한 요소를 우선합니다. 지정하지 않으면 본문과 하단의 활성 컨트롤을 순서대로 찾습니다. 창을 여는 버튼과 링크에 <code>aria-haspopup="dialog"</code>를 지정하면 닫을 때 원래 위치로 포커스가 돌아갑니다.</li>
+    <li>선택 목록을 펼치면 첫 Esc는 목록을, 다음 Esc는 창을 닫습니다. 위 예시에서 두 번 나눠 눌러 보세요.</li>
+    <li>Carrot Web에서 브라우저 뒤로가기도 목록부터 닫습니다. 주소가 있는 창에는 <code>backBehavior="route"</code>를 지정합니다. 갤러리의 문서 이동은 브라우저 방문 기록을 따릅니다.</li>
+    <li>확인 창은 취소 버튼에 먼저 포커스를 둡니다. 짧은 경고 문단의 ID를 <code>describedBy</code>로 전달해 제목에 이어 읽을 수 있게 합니다.</li>
+    <li>Esc로 닫기, 배경 클릭으로 닫기는 데이터 손실이 없을 때만 허용합니다. 저장 중에는 닫기 전 확인/비활성 처리.</li>
+    <li>시트가 열려도 포커스가 화면 밖/가려진 곳으로 가지 않게 하고, 내부 스크롤과 페이지 스크롤을 분리합니다.</li>
+    <li>열릴 때는 <code>motion.duration.base</code>, 닫힐 때는 <code>motion.duration.fast</code>를 사용합니다. 동작 줄이기를 켜면 즉시 열리고 닫힙니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>기본 <code>&lt;dialog&gt;</code> 요소와 <code>showModal()</code>을 사용해 배경 조작을 막고 포커스를 대화상자에 유지합니다.</li>
+    <li>파괴적 확인은 제목/본문에 결과를 명시하고, danger 버튼 라벨을 “삭제”처럼 구체적으로 씁니다.</li>
+    <li>시트 드래그 핸들은 시각적 보조이며, 키보드/버튼으로 닫을 수 있어야 합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../../web/dist/#/settings/ATC?item=AutoTurnControlSpeedTurn" target="_blank" rel="noopener">적용 템플릿에서 편집 대화상자 열기<span class="sr-only"> (새 창)</span></a><a href="toast.html">Toast</a></div>
+</section>

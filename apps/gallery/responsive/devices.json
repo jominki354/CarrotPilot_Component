@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "updated": "2026-12-17",
+    "groups": [
+      { "id": "fold", "label": "Galaxy Z Fold" },
+      { "id": "flip", "label": "Galaxy Z Flip" },
+      { "id": "mobile", "label": "모바일" },
+      { "id": "tablet", "label": "태블릿" },
+      { "id": "pc", "label": "PC · 노트북" },
+      { "id": "boundary", "label": "경계 · 스트레스" }
+    ],
+    "breakpoints": [
+      { "id": "compact", "label": "Compact", "min": 0, "max": 599, "note": "휴대폰 세로" },
+      { "id": "medium", "label": "Medium", "min": 600, "max": 839, "note": "태블릿 세로, 펼친 폴더블" },
+      { "id": "expanded", "label": "Expanded", "min": 840, "max": 1199, "note": "태블릿 가로, 펼친 폴더블 가로" },
+      { "id": "large", "label": "Large", "min": 1200, "max": 1599, "note": "데스크톱, 큰 태블릿" },
+      { "id": "xlarge", "label": "Extra-large", "min": 1600, "max": null, "note": "데스크톱, 울트라와이드" }
+    ],
+    "sources": [
+      { "id": "m3", "label": "Material 3 Breakpoints", "url": "https://m3.material.io/foundations/layout/breakpoints" },
+      { "id": "android", "label": "Android window size classes", "url": "https://developer.android.com/develop/ui/views/layout/use-window-size-classes" },
+      { "id": "windowinsets", "label": "Window Insets — Samsung RTL 실측", "url": "https://windowinsets.info/" },
+      { "id": "breakpane", "label": "Breakpane device viewport catalog", "url": "https://breakpane.com/en/devices" },
+      { "id": "1440px", "label": "1440px Android screen sizes", "url": "https://1440px.com/screen-sizes/android-phones/" },
+      { "id": "ihb", "label": "iHateBugs Samsung viewports", "url": "https://ihatebugs.dev/screen-sizes/samsung" },
+      { "id": "samsung", "label": "Samsung Newsroom / Mobile Press specs", "url": "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/" },
+      { "id": "apple", "label": "Apple device specs / viewport references", "url": "https://viewport.al/guides/iphone-viewport-sizes" }
+    ]
+  },
+  "targets": [
+    { "id": "web", "label": "Carrot Web · Drive (Solid 2)", "path": "/apps/web/dist/#/drive", "note": "주행 화면 확대·HUD·2영역 화면 구성·내비게이션·주행 지표·녹화" },
+    { "id": "web-logs", "label": "Carrot Web · Logs (Solid 2)", "path": "/apps/web/dist/#/logs", "note": "대시캠 구간 선택·재생·분석·전송·다운로드, 녹화 파일 정보와 삭제 확인" },
+    { "id": "web-settings", "label": "Carrot Web · Settings (Solid 2)", "path": "/apps/web/dist/#/settings", "note": "설정 목록·상세 시트·즐겨찾기·변경한 설정·프로필·전체 검색" },
+    { "id": "web-system", "label": "Carrot Web · System (Solid 2)", "path": "/apps/web/dist/#/system", "note": "업데이트·백업·진단·터미널·위험 작업 L1과 확인 대화상자" },
+    { "id": "web-recovery", "label": "6999 Recovery (정적 참조)", "path": "/apps/web-static/#/recovery", "note": "독립 6999 복구 화면 · 정적 참조" },
+    { "id": "intro", "label": "인트로 템플릿 (Intro)", "path": "/apps/intro/dist/", "note": "Solid 2 최초 설치 인트로" },
+    { "id": "loading", "label": "Loading Screen 문서", "path": "/apps/gallery/templates/loading.html", "note": "로딩 화면 데모" },
+    { "id": "brand", "label": "브랜드 보드", "path": "/packages/brand/preview/", "note": "CI와 라벨 편집기" },
+    { "id": "catalog", "label": "라이브 카탈로그", "path": "/apps/gallery/catalog.html", "note": "토큰·컴포넌트 인터랙션 보드" },
+    { "id": "docs-layout", "label": "Foundations · Layout", "path": "/apps/gallery/foundations/layout.html", "note": "문서 레이아웃" }
+  ],
+  "devices": [
+    {
+      "id": "fold5-cover", "group": "fold", "family": "fold5", "model": "Galaxy Z Fold5", "state": "커버", "year": 2023,
+      "width": 344, "height": 882, "dpr": 2.625, "inches": 6.2, "panelWidth": 904, "panelHeight": 2316,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 6.2인치 904×2316. 420dpi 실측 344.4×882.3dp."
+    },
+    {
+      "id": "fold5-main", "group": "fold", "family": "fold5", "model": "Galaxy Z Fold5", "state": "메인", "year": 2023,
+      "width": 690, "height": 829, "dpr": 2.625, "inches": 7.6, "panelWidth": 1812, "panelHeight": 2176,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 7.6인치 1812×2176. 실측 690.3×829.0dp."
+    },
+    {
+      "id": "fold6-cover", "group": "fold", "family": "fold6", "model": "Galaxy Z Fold6", "state": "커버", "year": 2024,
+      "width": 369, "height": 905, "dpr": 2.625, "inches": 6.3, "panelWidth": 968, "panelHeight": 2376,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 6.3인치 968×2376. 420dpi 실측 368.8×905.1dp."
+    },
+    {
+      "id": "fold6-main", "group": "fold", "family": "fold6", "model": "Galaxy Z Fold6", "state": "메인", "year": 2024,
+      "width": 707, "height": 823, "dpr": 2.625, "inches": 7.6, "panelWidth": 1856, "panelHeight": 2160,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 7.6인치 1856×2160. 실측 707.1×822.9dp."
+    },
+    {
+      "id": "fold7-cover", "group": "fold", "family": "fold7", "model": "Galaxy Z Fold7", "state": "커버", "year": 2025,
+      "width": 412, "height": 960, "dpr": 2.625, "inches": 6.5, "panelWidth": 1080, "panelHeight": 2520,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 6.5인치 1080×2520. 실측 411.4×960dp, 420dpi."
+    },
+    {
+      "id": "fold7-main", "group": "fold", "family": "fold7", "model": "Galaxy Z Fold7", "state": "메인", "year": 2025,
+      "width": 750, "height": 832, "dpr": 2.625, "inches": 8.0, "panelWidth": 1968, "panelHeight": 2184,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 8.0인치 1968×2184. 실측 749.7×832dp. Breakpane도 750×832."
+    },
+    {
+      "id": "fold8-cover", "group": "fold", "family": "fold8", "model": "Galaxy Z Fold8", "state": "커버", "year": 2026,
+      "width": 475, "height": 751, "dpr": 2.625, "inches": 5.5, "panelWidth": 1248, "panelHeight": 1972,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 5.5인치 1248×1972. 420dpi 실측 475.4×751.2dp."
+    },
+    {
+      "id": "fold8-main", "group": "fold", "family": "fold8", "model": "Galaxy Z Fold8", "state": "메인", "year": 2026,
+      "width": 933, "height": 704, "dpr": 2.625, "inches": 7.6, "panelWidth": 2448, "panelHeight": 1848,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 4:3, 가로 기본 933×704. 실측 932.6×704dp. 회전 시 704×933."
+    },
+    {
+      "id": "fold8ultra-cover", "group": "fold", "family": "fold8ultra", "model": "Galaxy Z Fold8 Ultra", "state": "커버", "year": 2026,
+      "width": 360, "height": 840, "dpr": 3, "inches": 6.5, "panelWidth": 1080, "panelHeight": 2520,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 6.5인치 1080×2520. 480dpi 실측 360×840dp. 2.625x로 계산한 412×960 추정치와 다름."
+    },
+    {
+      "id": "fold8ultra-main", "group": "fold", "family": "fold8ultra", "model": "Galaxy Z Fold8 Ultra", "state": "메인", "year": 2026,
+      "width": 752, "height": 835, "dpr": 3, "inches": 8.0, "panelWidth": 2256, "panelHeight": 2504,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 8.0인치 2256×2504 px, 480dpi 실측 752×834.7dp."
+    },
+
+    {
+      "id": "flip4-main", "group": "flip", "family": "flip4", "model": "Galaxy Z Flip4", "state": "메인", "year": 2022,
+      "width": 360, "height": 880, "dpr": 3, "inches": 6.7, "panelWidth": 1080, "panelHeight": 2640,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 6.7인치 1080×2640. 480dpi 실측 360×880dp."
+    },
+    {
+      "id": "flip4-cover", "group": "flip", "family": "flip4", "model": "Galaxy Z Flip4", "state": "커버(위젯)", "year": 2022,
+      "width": 130, "height": 256, "dpr": 2, "inches": 1.9, "panelWidth": 260, "panelHeight": 512,
+      "quality": "estimate", "source": "samsung", "web": false,
+      "note": "1.9인치 커버 260×512. 2x 가정 추정(130×256). 위젯 전용이라 일반 웹 브라우저 대상이 아니며 320px 최소 웹 폭 미만이다. 다른 화면의 320~430px 커버와 달리 넘침이 나와도 정상이다."
+    },
+    {
+      "id": "flip5-main", "group": "flip", "family": "flip5", "model": "Galaxy Z Flip5", "state": "메인", "year": 2023,
+      "width": 360, "height": 880, "dpr": 3, "inches": 6.7, "panelWidth": 1080, "panelHeight": 2640,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 6.7인치 1080×2640. 480dpi 실측 360×880dp."
+    },
+    {
+      "id": "flip5-cover", "group": "flip", "family": "flip5", "model": "Galaxy Z Flip5", "state": "커버", "year": 2023,
+      "width": 274, "height": 285, "dpr": 2.625, "inches": 3.4, "panelWidth": 720, "panelHeight": 748,
+      "quality": "estimate", "source": "ihb",
+      "note": "3.4인치 720×748. 420dpi(2.625x) 가정 추정 274×285."
+    },
+    {
+      "id": "flip6-main", "group": "flip", "family": "flip6", "model": "Galaxy Z Flip6", "state": "메인", "year": 2024,
+      "width": 360, "height": 880, "dpr": 3, "inches": 6.7, "panelWidth": 1080, "panelHeight": 2640,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 6.7인치 1080×2640. 480dpi 실측 360×880dp."
+    },
+    {
+      "id": "flip6-cover", "group": "flip", "family": "flip6", "model": "Galaxy Z Flip6", "state": "커버", "year": 2024,
+      "width": 274, "height": 285, "dpr": 2.625, "inches": 3.4, "panelWidth": 720, "panelHeight": 748,
+      "quality": "estimate", "source": "ihb",
+      "note": "3.4인치 720×748. 420dpi(2.625x) 가정 추정 274×285."
+    },
+    {
+      "id": "flip7-main", "group": "flip", "family": "flip7", "model": "Galaxy Z Flip7", "state": "메인", "year": 2025,
+      "width": 360, "height": 840, "dpr": 3, "inches": 6.9, "panelWidth": 1080, "panelHeight": 2520,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 6.9인치 1080×2520. 480dpi 실측 360×840dp."
+    },
+    {
+      "id": "flip7-cover", "group": "flip", "family": "flip7", "model": "Galaxy Z Flip7", "state": "커버", "year": 2025,
+      "width": 361, "height": 399, "dpr": 2.625, "inches": 4.1, "panelWidth": 948, "panelHeight": 1048,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 4.1인치 948×1048. 420dpi 실측 361.1×399.2dp."
+    },
+    {
+      "id": "flip8-main", "group": "flip", "family": "flip8", "model": "Galaxy Z Flip8", "state": "메인", "year": 2026,
+      "width": 360, "height": 840, "dpr": 3, "inches": 6.9, "panelWidth": 1080, "panelHeight": 2520,
+      "quality": "measured", "source": "windowinsets",
+      "note": "펼침 6.9인치 1080×2520. 480dpi 실측 360×840dp."
+    },
+    {
+      "id": "flip8-cover", "group": "flip", "family": "flip8", "model": "Galaxy Z Flip8", "state": "커버", "year": 2026,
+      "width": 399, "height": 441, "dpr": 2.375, "inches": 4.1, "panelWidth": 948, "panelHeight": 1048,
+      "quality": "measured", "source": "windowinsets",
+      "note": "커버 4.1인치 948×1048. 380dpi(2.375x) 실측 399.2×441.3dp."
+    },
+
+    {
+      "id": "iphone-se", "group": "mobile", "model": "iPhone SE (2·3세대)", "year": 2022,
+      "width": 375, "height": 667, "dpr": 2, "inches": 4.7, "panelWidth": 750, "panelHeight": 1334,
+      "quality": "catalog", "source": "breakpane",
+      "note": "소형 4.7인치 홈 버튼 기기. Breakpane 프로필."
+    },
+    {
+      "id": "iphone-13-mini", "group": "mobile", "model": "iPhone 13 mini", "year": 2021,
+      "width": 375, "height": 812, "dpr": 3, "inches": 5.4, "panelWidth": 1080, "panelHeight": 2340,
+      "quality": "catalog", "source": "breakpane",
+      "note": "5.4인치 소형 노치 기기. 375px 폭과 812px 높이 조합."
+    },
+    {
+      "id": "iphone-16e", "group": "mobile", "model": "iPhone 16e", "year": 2025,
+      "width": 390, "height": 844, "dpr": 3, "inches": 6.1, "panelWidth": 1170, "panelHeight": 2532,
+      "quality": "catalog", "source": "breakpane",
+      "note": "390×844 기준선. iPhone 16e / 14·15급 폭."
+    },
+    {
+      "id": "iphone-16", "group": "mobile", "model": "iPhone 16", "year": 2024,
+      "width": 393, "height": 852, "dpr": 3, "inches": 6.1, "panelWidth": 1179, "panelHeight": 2556,
+      "quality": "catalog", "source": "breakpane",
+      "note": "393×852. iPhone 14 Pro·15·16 계열 폭."
+    },
+    {
+      "id": "iphone-17-pro", "group": "mobile", "model": "iPhone 17 Pro", "year": 2025,
+      "width": 402, "height": 874, "dpr": 3, "inches": 6.3, "panelWidth": 1206, "panelHeight": 2622,
+      "quality": "catalog", "source": "breakpane",
+      "note": "402×874. iPhone 17·18 Pro 계열 폭."
+    },
+    {
+      "id": "iphone-air", "group": "mobile", "model": "iPhone Air", "year": 2025,
+      "width": 420, "height": 912, "dpr": 3, "inches": 6.5, "panelWidth": 1260, "panelHeight": 2736,
+      "quality": "catalog", "source": "breakpane",
+      "note": "420×912. 대형 iPhone과 Pro Max 사이 폭."
+    },
+    {
+      "id": "iphone-17-pro-max", "group": "mobile", "model": "iPhone 17 Pro Max", "year": 2025,
+      "width": 440, "height": 956, "dpr": 3, "inches": 6.9, "panelWidth": 1320, "panelHeight": 2868,
+      "quality": "catalog", "source": "breakpane",
+      "note": "440×956. iPhone 최대 폭 기준선."
+    },
+    {
+      "id": "galaxy-s25", "group": "mobile", "model": "Galaxy S25", "year": 2025,
+      "width": 360, "height": 780, "dpr": 3, "inches": 6.2, "panelWidth": 1080, "panelHeight": 2340,
+      "quality": "catalog", "source": "breakpane",
+      "note": "Android 소형 기준선 360×780."
+    },
+    {
+      "id": "pixel-8a", "group": "mobile", "model": "Pixel 8a", "year": 2024,
+      "width": 412, "height": 915, "dpr": 2.625, "inches": 6.1, "panelWidth": 1080, "panelHeight": 2400,
+      "quality": "catalog", "source": "breakpane",
+      "note": "Android 대형 기준선 412×915."
+    },
+
+    {
+      "id": "ipad-mini", "group": "tablet", "model": "iPad mini", "year": 2024,
+      "width": 744, "height": 1133, "dpr": 2, "inches": 8.3, "panelWidth": 1488, "panelHeight": 2266,
+      "quality": "catalog", "source": "breakpane",
+      "note": "8.3인치. 태블릿 최소급 폭 744. Material 3 Medium."
+    },
+    {
+      "id": "ipad-air-11", "group": "tablet", "model": "iPad Air 11\"", "year": 2025,
+      "width": 820, "height": 1180, "dpr": 2, "inches": 10.9, "panelWidth": 1640, "panelHeight": 2360,
+      "quality": "catalog", "source": "breakpane",
+      "note": "10.9인치. Medium 상단부 820×1180."
+    },
+    {
+      "id": "ipad-pro-11", "group": "tablet", "model": "iPad Pro 11\"", "year": 2024,
+      "width": 834, "height": 1210, "dpr": 2, "inches": 11.0, "panelWidth": 1668, "panelHeight": 2420,
+      "quality": "catalog", "source": "breakpane",
+      "note": "11인치. Medium 거의 끝(840 직전)과 Expanded 경계 확인용."
+    },
+    {
+      "id": "ipad-pro-13", "group": "tablet", "model": "iPad Pro 13\"", "year": 2024,
+      "width": 1032, "height": 1376, "dpr": 2, "inches": 13.0, "panelWidth": 2064, "panelHeight": 2752,
+      "quality": "catalog", "source": "breakpane",
+      "note": "13인치. 세로 1032(Expanded), 가로 1376(Large)."
+    },
+    {
+      "id": "galaxy-tab-s10-ultra", "group": "tablet", "model": "Galaxy Tab S10 Ultra", "year": 2024,
+      "width": 821, "height": 1316, "dpr": 2.25, "inches": 14.6, "panelWidth": 1848, "panelHeight": 2960,
+      "quality": "catalog", "source": "ihb",
+      "note": "14.6인치 Android 태블릿. 세로 821(Medium), 가로 1316(Large)."
+    },
+
+    {
+      "id": "nb-14-fhd", "group": "pc", "model": "노트북 14인치 FHD", "year": 2026,
+      "width": 1280, "height": 720, "dpr": 1.5, "inches": 14.0, "panelWidth": 1920, "panelHeight": 1080,
+      "quality": "catalog", "source": "breakpane",
+      "note": "1920×1080 패널 150% 배율. CSS 1280×720."
+    },
+    {
+      "id": "nb-15-fhd125", "group": "pc", "model": "노트북 15.6인치 FHD (125%)", "year": 2026,
+      "width": 1536, "height": 864, "dpr": 1.25, "inches": 15.6, "panelWidth": 1920, "panelHeight": 1080,
+      "quality": "catalog", "source": "breakpane",
+      "note": "Windows 125% 배율. CSS 1536×864."
+    },
+    {
+      "id": "nb-1366", "group": "pc", "model": "노트북 15.6인치 HD", "year": 2024,
+      "width": 1366, "height": 768, "dpr": 1, "inches": 15.6, "panelWidth": 1366, "panelHeight": 768,
+      "quality": "catalog", "source": "breakpane",
+      "note": "보급형 노트북 1366×768. 100% 배율."
+    },
+    {
+      "id": "macbook-air-13", "group": "pc", "model": "MacBook Air 13.6\"", "year": 2025,
+      "width": 1470, "height": 956, "dpr": 2, "inches": 13.6, "panelWidth": 2560, "panelHeight": 1664,
+      "quality": "catalog", "source": "breakpane",
+      "note": "macOS 기본 스케일 1470×956. 패널 2560×1664."
+    },
+    {
+      "id": "macbook-pro-14", "group": "pc", "model": "MacBook Pro 14\"", "year": 2025,
+      "width": 1512, "height": 982, "dpr": 2, "inches": 14.2, "panelWidth": 3024, "panelHeight": 1964,
+      "quality": "catalog", "source": "breakpane",
+      "note": "macOS 기본 스케일 1512×982. 패널 3024×1964."
+    },
+    {
+      "id": "macbook-pro-16", "group": "pc", "model": "MacBook Pro 16\"", "year": 2025,
+      "width": 1728, "height": 1117, "dpr": 2, "inches": 16.2, "panelWidth": 3456, "panelHeight": 2234,
+      "quality": "catalog", "source": "breakpane",
+      "note": "macOS 기본 스케일 1728×1117. 패널 3456×2234."
+    },
+    {
+      "id": "surface-pro-11", "group": "pc", "model": "Surface Pro 11 (13\")", "year": 2024,
+      "width": 1440, "height": 960, "dpr": 2, "inches": 13.0, "panelWidth": 2880, "panelHeight": 1920,
+      "quality": "catalog", "source": "breakpane",
+      "note": "13인치 3:2 태블릿형 PC. CSS 1440×960."
+    },
+    {
+      "id": "desktop-24-fhd", "group": "pc", "model": "데스크톱 24인치 FHD", "year": 2026,
+      "width": 1920, "height": 1080, "dpr": 1, "inches": 24.0, "panelWidth": 1920, "panelHeight": 1080,
+      "quality": "catalog", "source": "breakpane",
+      "note": "24인치 1920×1080, 100% 배율."
+    },
+    {
+      "id": "desktop-27-qhd", "group": "pc", "model": "데스크톱 27인치 QHD", "year": 2026,
+      "width": 2560, "height": 1440, "dpr": 1, "inches": 27.0, "panelWidth": 2560, "panelHeight": 1440,
+      "quality": "catalog", "source": "breakpane",
+      "note": "27인치 2560×1440, 100% 배율. Extra-large."
+    },
+    {
+      "id": "ultrawide-34", "group": "pc", "model": "울트라와이드 34인치 21:9", "year": 2026,
+      "width": 3440, "height": 1440, "dpr": 1, "inches": 34.0, "panelWidth": 3440, "panelHeight": 1440,
+      "quality": "guide", "source": "breakpane",
+      "note": "34인치 3440×1440. 21:9 울트라와이드 기준선."
+    },
+    {
+      "id": "desktop-32-4k150", "group": "pc", "model": "데스크톱 32인치 4K (150%)", "year": 2026,
+      "width": 2560, "height": 1440, "dpr": 1.5, "inches": 32.0, "panelWidth": 3840, "panelHeight": 2160,
+      "quality": "guide", "source": "breakpane",
+      "note": "32인치 3840×2160, 150% 배율 → CSS 2560×1440."
+    },
+
+    {
+      "id": "min-320", "group": "boundary", "model": "최소 폭 320", "year": 2026,
+      "width": 320, "height": 568, "dpr": 2,
+      "quality": "guide", "source": "m3",
+      "note": "WCAG reflow 기준 최소 폭. 320px에서 가로 스크롤이 없어야 한다."
+    },
+    {
+      "id": "compact-medium-600", "group": "boundary", "model": "경계 600", "year": 2026,
+      "width": 600, "height": 960, "dpr": 2,
+      "quality": "guide", "source": "m3",
+      "note": "Material 3 Compact ↔ Medium 경계."
+    },
+    {
+      "id": "medium-expanded-840", "group": "boundary", "model": "경계 840", "year": 2026,
+      "width": 840, "height": 900, "dpr": 2,
+      "quality": "guide", "source": "m3",
+      "note": "Material 3 Medium ↔ Expanded 경계."
+    },
+    {
+      "id": "expanded-large-1200", "group": "boundary", "model": "경계 1200", "year": 2026,
+      "width": 1200, "height": 800, "dpr": 1,
+      "quality": "guide", "source": "m3",
+      "note": "Material 3 Expanded ↔ Large 경계."
+    },
+    {
+      "id": "large-xl-1600", "group": "boundary", "model": "경계 1600", "year": 2026,
+      "width": 1600, "height": 900, "dpr": 1,
+      "quality": "guide", "source": "m3",
+      "note": "Material 3 Large ↔ Extra-large 경계."
+    },
+    {
+      "id": "short-land-1024x480", "group": "boundary", "model": "짧은 가로 1024×480", "year": 2026,
+      "width": 1024, "height": 480, "dpr": 1,
+      "quality": "guide", "source": "m3",
+      "note": "폴더블·태블릿 가로와 가상 키보드가 겹치는 높이 480px 이하."
+    },
+    {
+      "id": "zoom-200", "group": "boundary", "model": "노트북 1280×800 · 200% 확대", "year": 2026,
+      "width": 640, "height": 400, "dpr": 2,
+      "quality": "guide", "source": "m3",
+      "note": "1280×800 창을 200% 확대한 것과 같은 CSS 뷰포트 640×400으로 검사."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Toast</h1>
+  <p class="doc-lead">저장, 복사, 전환 결과를 짧게 알리는 비모달 피드백입니다. 중요한 결정은 토스트에만 의존하지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">role=status</span><span class="doc-tag">aria-live=polite</span></div>
+</header>
+<section class="doc-section">
+  <h2>Anatomy</h2>
+  <ol class="doc-steps">
+    <li><strong>표시</strong> 전달한 <code>message</code>에 내용이 있을 때 알림을 표시합니다.</li>
+    <li><strong>Message</strong>: 한 줄 또는 두 줄의 짧은 결과 설명. “저장되었습니다”처럼 무엇이 일어났는지 명시합니다.</li>
+    <li><strong>닫기</strong> 호출하는 쪽에서 메시지를 비웁니다. 실행 취소 같은 동작은 원래 화면에 둡니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>Behavior &amp; Accessibility</h2>
+  <ul>
+    <li>컨테이너는 <code>role="status"</code>/<code>aria-live="polite"</code>. 오류라도 즉시 조치가 필요하지 않으면 polite를 우선하고, 긴급 오류는 Dialog/Banner로 승격합니다.</li>
+    <li>자동으로 닫으려면 호출하는 쪽에서 타이머를 설정합니다. 갤러리 예시는 5초간 표시합니다. Web의 <code>createToast()</code>는 기본 2.6초 뒤에 닫고, 새 메시지가 오면 이전 타이머를 취소합니다.</li>
+    <li>포커스는 토스트로 강제 이동하지 않으며, 토스트가 사라져도 정보가 손실되지 않게 상태 배지/화면에도 반영합니다.</li>
+    <li>화면 하단 고정 시 안전 영역(<code>env(safe-area-inset-bottom)</code>)과 가상 키보드를 고려하고, BottomSheet 위에 겹쳐 띄우지 않습니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>Do</h3><ul><li>결과를 짧고 구체적으로</li><li>실행 취소 같은 복구 행동 제공</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>Don't</h3><ul><li>여러 토스트를 쌓아 화면을 가리기</li><li>오류 원인/해결 방법을 토스트에만 넣기</li></ul></div>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그 Toast 보드<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">적용 템플릿<span class="sr-only"> (새 창)</span></a></div>
+</section>

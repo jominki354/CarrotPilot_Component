@@ -1,0 +1,11 @@
+/* The docs template and catalog mount @carrot/ui Skeleton in this host. */
+[data-loading-sample] {
+  display: grid;
+  gap: var(--cw-skeleton-gap);
+  padding: var(--cw-space-1);
+  background: var(--cw-bg-surface);
+  border: var(--cw-border-width-thin) solid var(--cw-border-subtle);
+  border-radius: var(--cw-radius-2xl);
+}
+
+[data-loading-sample] > .cw-skeleton { padding: var(--cw-space-4); }

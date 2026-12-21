@@ -1,0 +1,52 @@
+<header class="doc-head">
+  <p class="doc-kicker">Template</p>
+  <h1>Loading Screen</h1>
+  <p class="doc-lead">불러올 내용의 자리를 미리 잡고 무엇을 기다리는지 한 문장으로 알립니다. 아래 예시는 설정 목록이 열리기 전의 상태입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">Skeleton · 상태 안내</span><span class="doc-tag">aria-busy + role=status</span><span class="doc-tag">reduced motion static</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>대기 시간에 맞춘 표시</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상황</th><th>표시</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>200ms 미만</td><td>표시하지 않음</td><td>깜빡임이 오히려 불안정해 보임</td></tr>
+        <tr><td>200ms 이상, 형태·진행률을 모름</td><td>Spinner + 상태 텍스트</td><td>진행 중임을 알림</td></tr>
+        <tr><td>200ms 이상, 레이아웃을 앎</td><td>Skeleton + 상태 텍스트</td><td>레이아웃을 예약해 CLS를 줄임</td></tr>
+        <tr><td>5초 이상, 진행률을 앎</td><td>Progress(determinate) + 퍼센트</td><td>남은 양을 정직하게 표시, 필요 시 취소 제공</td></tr>
+        <tr><td>실패, 타임아웃</td><td>오류 Banner + 재시도</td><td>영원히 로딩 상태로 두지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>설정 화면 불러오기</h2>
+  <div class="loading-demo-board">
+    <div class="loading-demo-board__top">
+      <span class="loading-demo-board__title">설정</span>
+      <span class="loading-demo-board__badge">예시</span>
+    </div>
+    <div class="loading-demo-board__body">
+      <p class="loading-demo-status" role="status"><span>설정을 불러오는 중…</span></p>
+      <div aria-busy="true">
+        <div data-loading-sample aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="loading-demo-board__note">목록에만 <code>aria-busy="true"</code>를 지정합니다. 상태 문구는 목록 밖의 <code>role="status"</code>에서 알리고, 장식용 스켈레톤은 <code>aria-hidden="true"</code>로 숨깁니다. 로딩이 끝나면 목록을 채우고 <code>aria-busy</code>를 해제합니다.</p>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>모션, 접근성 규칙</h2>
+  <ul>
+    <li>Shimmer는 <code>prefers-reduced-motion: no-preference</code>에서만 동작하고, 감소 설정에서는 정적 <code>skeleton.bg</code> 톤으로 유지합니다.</li>
+    <li>모션을 줄이면 스피너가 멈춥니다. 상태 문구는 로딩이 끝날 때까지 표시합니다.</li>
+    <li>진행률을 모르면 상태 문구만 유지합니다. 실제 진행률이 있을 때만 진행 막대에 값을 넣습니다.</li>
+    <li>설정은 목록과 분류, 로그는 대시캠과 녹화 카드, 시스템은 상태 요약과 작업 그룹에 맞춰 <a href="../components/skeleton.html">공용 Skeleton</a>을 배치합니다. 같은 대기에 스피너를 겹쳐 표시하지 않습니다.</li>
+    <li>로딩 중에도 헤더/내비게이션처럼 사용 가능한 영역은 유지하고, 전체 화면을 무의미한 스피너로 덮지 않습니다.</li>
+    <li>실패, 타임아웃 시 스켈레톤을 제거하고 오류 메시지와 재시도 행동을 표시합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../../web/dist/#/settings" target="_blank" rel="noopener">Settings 라이브 템플릿<span class="sr-only"> (새 창)</span></a><a href="states.html">Shared States 문서</a><a href="../components/skeleton.html">Skeleton 문서</a><a href="../components/spinner.html">Spinner 문서</a><a href="../components/progress.html">Progress 문서</a><a href="index.html">Templates</a></div>
+</section>

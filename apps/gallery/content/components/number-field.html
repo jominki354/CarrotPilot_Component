@@ -1,0 +1,38 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>NumberField</h1>
+  <p class="doc-lead">감소(−)·수치 표시·증가(+) 버튼을 하나로 묶은 정밀 수치 입력 컨트롤입니다. 단위와 단계(step)가 정해진 값을 터치와 키보드로 안전하게 조절합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">직접 입력 대화상자</span><span class="doc-tag">tabular-nums</span><span class="doc-tag">44px touch</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>차간 거리(0.1 s), 최대 속도(5 km/h), PID·조향 계수(0.01)처럼 정확한 단계 조정이 필요한 수치 설정에 사용합니다.</li>
+    <li>넓은 범위의 대략적 비율을 직관적으로 고를 때는 <a href="slider.html">Slider</a>를 쓰고, 정밀 입력이 필요하면 NumberField를 선택합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Container</td><td><code>number-field.height</code>(44px), <code>bg</code>, <code>border.*</code>, <code>radius</code>(8px)</td><td><code>bg.inset</code> 배경과 1px 테두리. 직접 입력 오류는 대화상자 안에 안내합니다.</td></tr>
+        <tr><td>Step buttons</td><td><code>number-field.button.width</code>(44px), <code>bg-default/hover/active</code>, <code>fg</code>, <code>divider</code></td><td>최솟값/최댓값에 도달하면 해당 방향 버튼을 비활성화(<code>fg-disabled</code>)합니다.</td></tr>
+        <tr><td>Value &amp; Unit</td><td><code>number-field.value.fg</code>, <code>unit-fg</code>, <code>font-size</code>, <code>font-weight</code></td><td><code>font-variant-numeric: tabular-nums</code>로 증감 시 자리 흔들림을 막습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>증감, 적용, 취소, 닫기와 입력 오류 문구는 현재 언어로 전달합니다. 입력창의 <code>aria-describedby</code>에 단위가 있는 허용 범위를 연결하고, 입력이 잘못되면 오류 메시지를 먼저 연결합니다.</li>
+    <li>가운데 버튼은 항목 이름과 현재 값을 함께 알립니다. 버튼을 누르면 대화상자에서 현재 숫자가 선택됩니다. 적용하거나 Esc로 취소하면 포커스가 가운데 버튼으로 돌아갑니다.</li>
+    <li>좌우 버튼은 44×44px 타깃을 보장하고 <code>aria-label</code>로 “감소/증가”와 대상을 명시합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="field.html">Field</a><a href="slider.html">Slider</a></div>
+</section>
+
+<p>별도 설계안인 Stepper의 토큰도 비교할 수 있습니다. 현재 공용 NumberField는 아래 Stepper 토큰을 사용하지 않습니다.</p>
+<!-- component-token-tables: stepper -->

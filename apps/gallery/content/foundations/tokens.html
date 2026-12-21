@@ -1,0 +1,61 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Design Tokens</h1>
+  <p class="doc-lead">모든 시각 결정을 DTCG 2025.10 구조화 JSON에서 시작해 CSS 변수, TS 타입, manifest로 컴파일합니다. 컴포넌트 CSS는 semantic/component 토큰만 소비하고 raw 값을 쓰지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">primitive {{token.primitive}}, semantic {{token.semantic}}×2 (+고대비 {{token.highContrast}}), component {{token.component}}</span><span class="doc-tag">component files {{token.componentFiles}}</span><span class="doc-tag">contrast {{token.contrastPairs}}쌍×4={{token.contrasts}}, public {{token.publicTokens}}</span></div>
+</header>
+
+<!-- token-directory -->
+
+<section class="doc-section">
+  <h2>3계층</h2>
+  <pre>primitive (base)   원시값: 색상 팔레트, 글꼴, 크기, 간격, 모서리, 모션
+      ▼
+semantic (system)  역할: bg.surface, fg.muted, accent.bg.default, status.*, focus.ring, selection.*, layout.*, stage.*, hud.*, viz.*
+      ▼
+component          컴포넌트 공개 계약: components/&lt;component&gt;.tokens.json ({{token.componentFiles}}파일)</pre>
+  <ul>
+    <li><strong>단방향 참조:</strong> semantic은 primitive만, component는 semantic/component만 참조합니다. component에서 primitive로 바로 가는 참조, 순환, 끊긴 참조는 빌드 실패입니다.</li>
+    <li><strong>DTCG 구조화 값:</strong> color는 <code>{colorSpace, components, alpha, hex}</code>, dimension/duration은 <code>{value, unit}</code>, cubicBezier는 숫자 배열입니다. shadow 등 합성 값은 CSS 문자열을 허용합니다(부분 준수).</li>
+    <li>토큰 목록에서 이름과 구성 파일을 확인할 수 있습니다. 기본값은 <code>src/primitive.tokens.json</code>, 테마별 역할은 <code>src/semantic.*.tokens.json</code>, 컴포넌트별 값은 <code>src/components/*.tokens.json</code>에서 관리합니다.</li>
+    <li>예를 들어 <a href="../components/media-controls.html">MediaControls</a>는 <code>media.*</code>에 재생 컨트롤의 값을 모읍니다. 영상 오버레이의 <code>stage.*</code>는 양쪽 테마에서 모두 어둡게 유지하고, 문서와 목록은 <code>bg.*</code>와 <code>fg.*</code>를 따라 테마를 바꿉니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>파이프라인</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>단계</th><th>명령</th><th>검증</th></tr></thead>
+      <tbody>
+        <tr><td>빌드</td><td><code>node packages/tokens/build.mjs</code></td><td>참조/순환/스키마, 결정적 CSS, TS, manifest 생성(소스/출력 SHA-256). 테마 공통 semantic 토큰은 <code>:root</code>에 1회만 출력하고 primitive와 변수명·값이 겹치는 항목은 중복 출력하지 않습니다.</td></tr>
+        <tr><td>검사</td><td><code>node packages/tokens/check.mjs</code></td><td>테마 키 일치, 고대비 오버레이 키·타입, 대비 {{token.contrastPairs}}쌍 × 4 변형(dark/light/dark-high/light-high) = {{token.contrasts}}건, manifest 해시/카운트, 삭제/개명 토큰 baseline 검사(공개 토큰 {{token.publicTokens}}개)</td></tr>
+        <tr><td>출력</td><td><code>dist/tokens.css</code> <code>dist/tokens.d.ts</code> <code>dist/tokens.manifest.json</code></td><td><code>@layer cw.tokens</code>, OKLCH, <code>[data-theme]</code>, <code>[data-contrast="high"]</code>/<code>prefers-contrast: more</code> 오버레이, <code>prefers-reduced-motion</code> 오버라이드</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-callout">공개 토큰을 바꿀 때는 <code>tokens.baseline.json</code>과 사용처를 함께 검토합니다. 이름을 바꾸거나 없애려면 기존 이름을 사용하는 화면의 이전 방법도 기록합니다.</div>
+</section>
+
+<section class="doc-section">
+  <h2>명명과 공개 범위</h2>
+  <ul>
+    <li>CSS 변수: <code>--cw-&lt;category&gt;-&lt;role&gt;-&lt;variant?&gt;-&lt;state?&gt;</code> (예: <code>--cw-button-bg-primary-hover</code>).</li>
+    <li>외부 테마/오버라이드가 의미 있는 지점만 공개 토큰으로 두고, 내부 값은 컴포넌트 CSS의 <code>--_local</code>로 숨깁니다.</li>
+    <li>타입: <code>CwPrimitiveTokenName</code>, <code>CwSemanticTokenName</code>, <code>CwComponentTokenName</code>, <code>CwTokenName</code>을 <code>@carrot/tokens</code> dist에서 제공합니다.</li>
+    <li>상태 층 토큰: <code>state.hover/focus/pressed/dragged.opacity</code>로 state layer를 일관되게 적용합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>토큰 추가 절차</h2>
+  <ol class="doc-steps">
+    <li>새 값이 기존 semantic 토큰으로 표현되는지 먼저 확인합니다. 표현되면 컴포넌트 토큰에서 semantic을 참조합니다.</li>
+    <li>역할 자체가 새로 필요할 때만 primitive와 semantic에 추가하고, 다크·라이트 키를 같은 이름으로 함께 정의합니다(고대비 오버레이는 <code>semantic.high.tokens.json</code>의 dark/light에만 추가).</li>
+    <li>컴포넌트 파일 <code>src/components/&lt;name&gt;.tokens.json</code>에 semantic 또는 다른 컴포넌트 토큰만 참조해 추가합니다. raw hex, px, ms는 금지합니다.</li>
+    <li><code>node build.mjs</code>와 <code>node check.mjs</code>를 실행하고, 의도적인 공개 토큰 추가·삭제·개명은 <code>tokens.baseline.json</code>에 같은 변경에서 기록합니다.</li>
+    <li>갤러리 문서는 <code>node apps/gallery/build-docs.mjs</code>로 다시 생성합니다. 컴포넌트 토큰 표는 파일에서 자동으로 채워집니다.</li>
+  </ol>
+  <div class="doc-callout"><strong>참조 방향:</strong> component는 semantic 또는 다른 component를 참조합니다. 컴포넌트에서 primitive를 바로 참조하거나 순환이 생기면 빌드가 실패합니다.</div>
+  <div class="doc-links"><a href="color.html">Color</a><a href="typography.html">Typography</a><a href="theming.html">Theming</a><a href="../components/button.html">Button 토큰 예시</a></div>
+</section>

@@ -1,0 +1,37 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Progress</h1>
+  <p class="doc-lead">진행률을 알 수 있는 작업(download, upload, 업데이트)의 상태를 실시간으로 보여줍니다. 5초 이상 걸리는 작업에 사용합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">linear determinate</span><span class="doc-tag">role=progressbar</span><span class="doc-tag">5s+</span></div>
+</header>
+<section class="doc-section">
+  <h2>대기 시간에 따른 선택</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>예상 대기</th><th>표시</th></tr></thead>
+      <tbody>
+        <tr><td>200ms 미만</td><td>표시하지 않음(즉시 표시)</td></tr>
+        <tr><td>200ms~5s</td><td><a href="spinner.html">Spinner</a> 또는 로딩 표시</td></tr>
+        <tr><td>5s 이상</td><td>진행률을 알면 ProgressBar, 모르면 상태 문구와 Spinner</td></tr>
+        <tr><td>레이아웃을 알 수 있음</td><td><a href="skeleton.html">Skeleton</a>로 레이아웃 예약</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li>트랙 4px(<code>progress.height</code>), 둥근 끝(<code>radius.full</code>), 배경 <code>bg.inset</code>, 활성 바 <code>accent.bg.default</code>.</li>
+    <li>레이블을 위에 두고, 정확한 값은 <code>aria-valuenow</code>로 제공합니다. 화면에 퍼센트를 함께 보여 줄 때는 실제 진행률만 표시합니다.</li>
+    <li>정적 보드의 불확정 진행 바는 현재 공용 ProgressBar의 지원 범위에서 제외됩니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li><code>role="progressbar"</code>, <code>aria-valuemin/max/now</code>, <code>aria-label</code>을 제공합니다. 호출하는 화면에서 <code>ariaLabel</code>을 지정합니다. 현재 값은 0부터 최댓값까지의 범위로 제한합니다.</li>
+    <li>작업 시작/완료는 별도 <code>role="status"</code>로 한 번 알리고, 진행률을 매 프레임 읽어주지 않습니다.</li>
+    <li>긴 작업은 취소/백그라운드 실행을 제공하고, 진행률을 알게 되면 ProgressBar를 표시합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="spinner.html">Spinner</a><a href="skeleton.html">Skeleton</a></div>
+</section>

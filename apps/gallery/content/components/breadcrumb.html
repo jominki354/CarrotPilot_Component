@@ -1,0 +1,32 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Breadcrumb</h1>
+  <p class="doc-lead">L0 목적지에서 L1 집중 페이지로 내려왔을 때 현재 위치와 상위 경로를 짧게 보여 주는 계층 내비게이션입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">nav</span><span class="doc-tag">aria-current="page"</span><span class="doc-tag">L0 → L1</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>설정 카테고리(<code>설정 / 주행 제어</code>), 시스템 작업(<code>시스템 / 업데이트</code>), 리플레이(<code>주행 / 리플레이</code>)처럼 2단계 이상 경로를 표시할 때 사용합니다.</li>
+    <li>최상위 L0 루트 화면에서는 중복 표시하지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Item</td><td><code>breadcrumb.item.height</code>(36px), <code>padding-x</code>, <code>radius</code>, <code>fg-default/hover/current</code>, <code>bg-hover</code></td><td>상위 항목은 링크(<code>fg.muted</code>), 현재 페이지는 비링크 굵은 텍스트(<code>weight-current</code>).</td></tr>
+        <tr><td>Separator</td><td><code>breadcrumb.separator.fg</code>, <code>breadcrumb.gap</code></td><td>슬래시(<code>/</code>) 또는 쉐브론을 <code>aria-hidden="true"</code>로 숨깁니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li><code>&lt;nav aria-label="현재 위치"&gt;&lt;ol&gt;</code> 구조를 쓰고, 마지막 항목에 <code>aria-current="page"</code>를 지정합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="link.html">Link</a><a href="top.html">Top</a></div>
+</section>

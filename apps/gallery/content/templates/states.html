@@ -1,0 +1,54 @@
+<header class="doc-head">
+  <p class="doc-kicker">Template · Pattern</p>
+  <h1>Shared States</h1>
+  <p class="doc-lead">설정과 기록을 불러올 때, 검색 결과가 없을 때, 선택하거나 저장한 내용을 확인할 때 쓰는 공통 패턴입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">Loading · Empty · Error</span><span class="doc-tag">role=status · aria-live</span><span class="doc-tag">확인 대화상자</span><span class="doc-tag">reduced motion</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>공통 상태 원칙</h2>
+  <p>상태는 색이나 애니메이션만으로 알리지 않습니다. 무엇을 기다리는지, 왜 비어 있는지, 무엇을 되돌릴 수 있는지를 짧은 문장으로 함께 보여 주고, 가능한 다음 행동을 같은 영역에 둡니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>표현</th><th>적용 위치</th></tr></thead>
+      <tbody>
+        <tr><td>로딩</td><td>레이아웃을 아는 구간은 Skeleton, 짧은 대기는 Spinner와 <code>role="status"</code> 텍스트를 사용합니다.</td><td><a href="loading.html">Loading Screen 문서</a>의 설정 불러오기 데모</td></tr>
+        <tr><td>빈 목록·검색 결과 없음</td><td>비어 있는 이유를 설명하고 검색어나 필터를 바꿀 수 있게 합니다.</td><td>설정의 즐겨찾기·변경한 설정, 전체 검색 결과</td></tr>
+        <tr><td>저장·실행 피드백</td><td>토스트는 <code>role="status"</code>와 <code>aria-live="polite"</code>로 알립니다. 기본 표시 시간은 2.6초입니다.</td><td>차량 변경, 전송, 다운로드, 설정 기본값 복원, 시스템 작업</td></tr>
+        <tr><td>선택 모드</td><td>구간 목록 위에 선택한 개수를 표시합니다. 선택한 구간이 없으면 전송과 다운로드를 비활성화합니다.</td><td>로그의 대시캠 카드</td></tr>
+        <tr><td>되돌릴 수 없는 작업</td><td>확인 대화상자에서 결과 설명을 보여 주고 취소와 danger 실행 버튼을 나란히 둡니다.</td><td>녹화 파일 삭제, 설정 프로필 덮어쓰기·삭제, 시스템 초기화</td></tr>
+        <tr><td>테마 준비</td><td>첫 페인트 전 인라인 스크립트가 저장된 선택이나 시스템 설정을 적용해 깜빡임을 막습니다.</td><td>Intro, Carrot Web, 갤러리 문서·도구</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>로딩과 피드백</h2>
+  <ul>
+    <li>로딩 문구는 <code>role="status"</code>로 한 번만 알립니다. <code>aria-busy="true"</code>를 쓸 때는 갱신할 내용에만 지정하고 상태 문구를 그 밖에 둡니다.</li>
+    <li><code>createToast()</code>는 새 메시지가 오면 이전 타이머를 지웁니다. 공용 <code>Toast</code>는 포커스를 옮기지 않습니다.</li>
+    <li>기기에 명령을 보내지 않는 모의 작업은 화면이나 결과 메시지에서 구분합니다. 브라우저에 파일을 저장하는 동작은 실제 다운로드입니다.</li>
+    <li><code>prefers-reduced-motion: reduce</code>에서는 스피너와 스켈레톤을 정지하고 진행 상태를 글로 표시합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>오류와 복구 행동</h2>
+  <p>Solid 슬라이스는 <code>window.__CW_WEB_MOCK__</code>의 지연·실패 스위치로 로딩 스켈레톤과 오류 패널, 재시도 복구를 재현합니다. 잘못된 해시 경로는 “페이지를 찾을 수 없습니다”와 Settings 이동 버튼을, 잘못된 기록·설정·시스템 작업 경로는 각각 로그·설정·시스템 영역의 찾을 수 없음 상태와 목록 링크를 제공합니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>확인 대화상자와 테마</h2>
+  <ul>
+    <li>Solid 슬라이스의 모든 시트와 확인 대화상자는 공용 <code>Dialog</code> 컴포넌트(네이티브 <code>&lt;dialog&gt;</code>, <code>aria-labelledby</code> 제목, 포커스 트랩·Esc·바깥 클릭)를 재사용하고, 파괴적 작업 확인은 <code>ConfirmActionDialog</code>가 같은 취소·danger 실행 푸터를 제공합니다.</li>
+    <li>확인 대화상자의 기본 포커스는 취소 쪽에 두고, 실행 버튼은 danger 토큰을 사용합니다. 확인 후에는 토스트로 결과를 알립니다.</li>
+    <li>Carrot Web은 모드 키 <code>cw-theme-mode</code>(system·light·dark)와 해석된 값 <code>cw-theme</code>을 Intro와 공유하고, 임시 정적 참조 앱은 <code>cw-web-theme</code>, 갤러리 문서·도구는 <code>cw-tokens-theme</code>를 사용합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>라이브 템플릿에서 보기</h2>
+  <p>상태 패턴이 실제로 동작하는 화면으로 바로 이동합니다.</p>
+  <div class="doc-links"><a href="loading.html">Loading Screen 문서</a><a href="../../web/dist/#/logs" target="_blank" rel="noopener">Logs에서 선택·토스트 보기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/system/danger" target="_blank" rel="noopener">System에서 확인 대화상자 보기<span class="sr-only"> (새 창)</span></a><a href="../../web-static/index.html#/recovery" target="_blank" rel="noopener">6999 Recovery(정적 참조) 열기<span class="sr-only"> (새 창)</span></a><a href="index.html">Templates 지도</a></div>
+</section>

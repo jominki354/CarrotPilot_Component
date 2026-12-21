@@ -1,0 +1,26 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>AlertDialog</h1>
+  <p class="doc-lead">재부팅, 전원 끄기, 모든 로그 삭제, 6999 복구처럼 되돌리기 어려운 파괴적 작업 전에 명시적 확인을 받는 경고 다이얼로그입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">role="alertdialog"</span><span class="doc-tag">danger</span><span class="doc-tag">explicit confirm</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>갤러리에서는 <code>role="alertdialog"</code>를 사용한 정적 예시를 제공합니다. Web의 녹화 파일 삭제와 시스템 초기화는 공용 <a href="dialog.html">Dialog</a>를 조합한 <code>ConfirmActionDialog</code>로 확인합니다.</li>
+    <li>정적 예시는 취소 버튼이나 <code>Esc</code>로 닫습니다. 배경을 눌러도 위험한 명령을 실행하지 않습니다. 초기 포커스는 안전한 “취소” 버튼에 둡니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Surface</td><td><code>alert-dialog.bg</code>, <code>border</code>, <code>radius</code>(16px), <code>shadow</code>, <code>max-width</code></td><td><code>role="alertdialog"</code> + <code>aria-modal="true"</code>.</td></tr>
+        <tr><td>Icon &amp; Copy</td><td><code>alert-dialog.icon.bg/fg</code>, <code>title.*</code>, <code>desc.*</code></td><td>위험 아이콘은 <code>bg.inset</code> + <code>status.danger.fg</code>. 실행 결과 영향을 구체적으로 적습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="dialog.html">Dialog &amp; BottomSheet</a><a href="button.html">Button</a></div>
+</section>

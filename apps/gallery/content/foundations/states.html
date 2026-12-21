@@ -1,0 +1,49 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Interaction States</h1>
+  <p class="doc-lead">컴포넌트는 같은 상태 이름과 같은 층 토큰을 씁니다. 상태는 배경, 글자색, 테두리, 반전 중 하나 이상으로 분명히 달라져야 합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">state layer opacity</span><span class="doc-tag">focus-visible 2px</span><span class="doc-tag">44px touch</span></div>
+</header>
+<section class="doc-section">
+  <h2>상태 목록</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>표현</th><th>토큰</th></tr></thead>
+      <tbody>
+        <tr><td>default</td><td>기본 표면과 글자색</td><td>각 컴포넌트의 기본 토큰</td></tr>
+        <tr><td>hover</td><td>포인터를 올려둘 수 있는 환경에서만 강조합니다. 터치 후에는 선택 상태가 있는 항목만 강조를 유지합니다.</td><td><code>bg.hover</code>, 각 컴포넌트 <code>*.bg.hover</code></td></tr>
+        <tr><td>focus-visible</td><td>키보드로 이동하면 캐럿 색으로 위치를 표시합니다. 입력창은 테두리를 안쪽으로 굵게 해 한 줄로 보이게 합니다.</td><td><code>focus.ring</code>, <code>focus.width</code>, <code>focus.offset</code>, 컴포넌트 <code>*.focus.ring</code></td></tr>
+        <tr><td>pressed / active</td><td>배경을 한 단계 더 깊게</td><td><code>bg.active</code>, <code>*.bg.active</code></td></tr>
+        <tr><td>selected</td><td>오렌지 채움과 <code>fg.on-accent</code>, 또는 반전 판(탭)</td><td><code>accent.bg.default</code>, <code>bg.inverse</code></td></tr>
+        <tr><td>disabled</td><td>배경과 글자색을 낮추고 사유를 텍스트로 표시</td><td><code>state.disabled.opacity</code>, <code>*.bg.disabled</code></td></tr>
+        <tr><td>invalid</td><td>테두리와 도움말을 오류 색으로 바꾸고 메시지 표시</td><td><code>status.danger.fg</code>, <code>field.border.invalid</code></td></tr>
+        <tr><td>loading / busy</td><td>진행 표시와 <code>aria-busy</code>, 라벨 유지</td><td><code>spinner.*</code>, <code>skeleton.*</code>, <code>progress.*</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>층 불투명도</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>토큰</th><th>값</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td><code>state.hover.opacity</code></td><td>{{value.state.hover.opacity}}</td><td>콘텐츠 색 위에 겹치는 hover 층</td></tr>
+        <tr><td><code>state.focus.opacity</code></td><td>{{value.state.focus.opacity}}</td><td>포커스 층. 아웃라인과 함께 쓰지 않고 보조로만</td></tr>
+        <tr><td><code>state.pressed.opacity</code></td><td>{{value.state.pressed.opacity}}</td><td>누른 상태 층</td></tr>
+        <tr><td><code>state.dragged.opacity</code></td><td>{{value.state.dragged.opacity}}</td><td>끌고 있는 항목</td></tr>
+        <tr><td><code>state.disabled.opacity</code></td><td>{{value.state.disabled.opacity}}</td><td>비활성 컴포넌트 전체</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>선택과 포커스</h2>
+  <ul>
+    <li>체크박스와 라디오, 스위치, 기본 세그먼트는 강조색으로 선택을 표시합니다. 탭과 <code>appearance="inset"</code> 세그먼트는 <code>accent.soft.bg</code> 배경과 <code>accent.soft.fg</code> 글자색을 사용합니다.</li>
+    <li>버튼은 키보드로 이동할 때 <code>:focus-visible</code>로 위치를 표시합니다. 검색창을 클릭하거나 터치하면 기존 테두리 색만 바뀝니다. 고정 상단 바가 포커스를 가리지 않게 <code>scroll-padding</code>을 둡니다.</li>
+    <li>드래그로만 조작하는 컨트롤은 없습니다. 슬라이더는 Arrow, Home, End와 숫자 입력, ± 버튼을 함께 제공합니다.</li>
+    <li>비활성 항목에는 가능한 이유를 옆 텍스트나 도움말로 적습니다. 색만 낮춰 두고 끝내지 않습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="motion.html">Motion</a><a href="accessibility.html">Accessibility</a><a href="../components/segmented.html">SegmentedControl</a><a href="../components/tabs.html">Tabs</a></div>
+</section>

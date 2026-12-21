@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>라이브 카탈로그 — Carrot Web Design System</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cw-tokens-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../../packages/brand/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../packages/brand/assets/icons/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="../../packages/brand/fonts.css" />
+  <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css" />
+  <link rel="stylesheet" href="assets/site-chrome.css" />
+  <link rel="stylesheet" href="assets/catalog.css" />
+  <!-- live-assets:start -->
+    <link rel="stylesheet" href="dist/examples.css" />
+  <script type="module" src="dist/examples.js"></script>
+    <!-- live-assets:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="docs-topbar">
+    <div class="docs-topbar__left">
+      <a class="docs-brand" href="index.html">
+        <img class="docs-brand__mark" src="../../packages/brand/assets/mark/carrot-emblem-square.svg" alt="" width="24" height="24">
+        <span class="docs-brand__name">Carrot Web</span>
+        <span class="docs-brand__sep" aria-hidden="true">/</span>
+        <span class="docs-brand__crumb">Design System</span>
+      </a>
+    </div>
+    <nav class="docs-topbar__nav tool-switch" aria-label="도구 전환">
+      <a href="index.html">← 문서</a>
+      <span class="tool-switch__divider" aria-hidden="true"></span>
+      <a href="responsive/">Responsive Lab</a>
+      <a href="catalog.html" aria-current="page">라이브 카탈로그</a>
+      <a href="../../packages/brand/preview/index.html">브랜드 보드</a>
+    </nav>
+    <div class="docs-topbar__actions">
+      <span class="docs-version">v1.3</span>
+      <button class="docs-theme-btn" data-contrast-toggle type="button" aria-pressed="false">고대비</button>
+      <button class="docs-theme-btn" data-theme-toggle type="button">라이트로 보기</button>
+    </div>
+  </header>
+
+  <section class="tool-ws-bar" aria-label="도구 보기 전환">
+    <div class="tool-ws-bar__inner">
+      <div class="tool-ws-bar__id">
+        <h1 class="tool-ws-bar__title" id="pageTitle">라이브 카탈로그</h1>
+        <p class="tool-ws-bar__desc">Warm Graphite &amp; Ember v1.3 토큰 · <!-- catalog-stats:start -->컴포넌트 문서 47개 · Solid 실습 20종<!-- catalog-stats:end --></p>
+      </div>
+      <div class="tool-tabs" role="tablist" aria-label="라이브 카탈로그 보기" data-tool-tabs>
+        <button class="tool-tab" type="button" role="tab" id="tab-color" aria-controls="color" aria-selected="true" data-tab="color">색상</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-typography" aria-controls="typography" aria-selected="false" tabindex="-1" data-tab="typography">타이포 · 기초</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-solid" aria-controls="solid" aria-selected="false" tabindex="-1" data-tab="solid">Solid 실습</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-components" aria-controls="components" aria-selected="false" tabindex="-1" data-tab="components">기본 컴포넌트</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-extended" aria-controls="extended" aria-selected="false" tabindex="-1" data-tab="extended">확장 · 피드백</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-templates" aria-controls="templates" aria-selected="false" tabindex="-1" data-tab="templates">템플릿</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-directory" aria-controls="directory" aria-selected="false" tabindex="-1" data-tab="directory">문서 색인</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="tool-shell" id="main" tabindex="-1">
+    <!-- live-examples:start -->
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-solid" id="solid" hidden>
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2>Solid 컴포넌트 20종</h2>
+          <p>제품과 같은 패키지를 사용합니다. 이름을 누르면 사용법과 토큰을 볼 수 있습니다. 기본·확장 탭은 정적 설계 예시입니다.</p>
+        </div>
+      </div>
+      <section class="live-example">
+    <h3><a href="components/button.html#live-button">Button</a></h3>
+    <p><code>@carrot/ui</code> · alpha · primary/secondary/ghost/weak/danger 행동 버튼. 텍스트 라벨로 결과를 설명한다.</p>
+    <p>주요 API <code>variant, size, disabled, pressed, onClick, children</code></p>
+    <div data-live-demo="button">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/icon-button.html#live-icon-button">IconButton</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 아이콘 전용 제어. 접근성 이름을 필수로 받고 44px 터치 타깃을 유지한다.</p>
+    <p>주요 API <code>label, title, size, disabled, pressed, aria-haspopup, onClick, children</code></p>
+    <div data-live-demo="icon-button">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/switch.html#live-switch">Switch</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 즉시 적용되는 켜기/끄기. role=switch와 aria-checked로 상태를 노출한다.</p>
+    <p>주요 API <code>label, checked, disabled, onChange</code></p>
+    <div data-live-demo="switch">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/checkbox.html#live-checkbox">Checkbox</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 독립 선택을 위한 네이티브 체크박스. 22px 상자·44px 히트 영역과 라벨/설명 슬롯을 제공한다.</p>
+    <p>주요 API <code>label, description, checked, indeterminate, disabled, onChange</code></p>
+    <div data-live-demo="checkbox">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/radio.html#live-radio">Radio</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 여러 옵션 중 하나를 선택하는 네이티브 라디오. 모서리를 둥글린 22px 상자 안에 8px 점으로 선택을 표시하며, 터치 영역은 44px 이상이다.</p>
+    <p>주요 API <code>name, value, label, checked, disabled, onChange</code></p>
+    <div data-live-demo="radio">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/segmented.html#live-segmented">SegmentedControl</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 즉시 바뀌는 배타 선택 그룹. 항목이 2~4개로 짧을 때 사용하고 길면 Select를 쓴다.</p>
+    <p>주요 API <code>options, value, ariaLabel, size, appearance, disabled, onChange</code></p>
+    <div data-live-demo="segmented">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/number-field.html#live-number-field">NumberField</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 범위가 있는 수치 설정. −/+ 버튼과 중앙 값 탭 시 직접 입력 팝업을 함께 제공한다.</p>
+    <p>주요 API <code>value, min, max, step, unit, label, decreaseLabel, increaseLabel, cancelLabel, applyLabel, closeLabel, invalidLabel, onChange</code></p>
+    <div data-live-demo="number-field">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/search-field.html#live-search-field">SearchField</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 검색 입력. 지우기 버튼은 값이 있을 때만 보이고 입력으로 포커스를 돌려준다.</p>
+    <p>주요 API <code>value, placeholder, ariaLabel, clearLabel, onInput, inputRef</code></p>
+    <div data-live-demo="search-field">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/select.html#live-select">SelectField</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 선택지가 많을 때 쓰는 토큰화 커스텀 드롭다운. 옵션이 2~4개면 SegmentedControl을 우선한다.</p>
+    <p>주요 API <code>options, value, label, disabled, onChange</code></p>
+    <div data-live-demo="select">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/dropdown.html#live-dropdown">ActionMenu</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 목록 행이나 대화상자에서 더보기 버튼으로 명령을 실행합니다.</p>
+    <p>주요 API <code>label, menuLabel, items, class, triggerClass</code></p>
+    <div data-live-demo="dropdown">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/dialog.html#live-dialog">Dialog</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 네이티브 dialog 기반 모달. 열 때 첫 컨트롤로 포커스, 닫을 때 호출 버튼으로 복귀한다.</p>
+    <p>주요 API <code>open, onClose, title, closeLabel, describedBy, backBehavior, children, footer, wide</code></p>
+    <div data-live-demo="dialog">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/badge.html#live-badge">Badge</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 짧은 상태·위험도 라벨. 색만으로 의미를 전달하지 않고 텍스트와 함께 쓴다.</p>
+    <p>주요 API <code>tone, children</code></p>
+    <div data-live-demo="badge">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/spinner.html#live-spinner">Spinner</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 짧은 대기의 회전 표시. 상태 문구는 호출자가 role=status로 함께 제공한다.</p>
+    <p>주요 API <code>size, class</code></p>
+    <div data-live-demo="spinner">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/skeleton.html#live-skeleton">Skeleton</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 내용이 도착할 자리에 글줄이나 미디어 윤곽을 표시합니다.</p>
+    <p>주요 API <code>shape, class</code></p>
+    <div data-live-demo="skeleton">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/toast.html#live-toast">Toast</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 저장·초기화 결과를 알리는 짧은 피드백. 포커스를 가로채지 않고 부드럽게 나타났다가 퇴장한다.</p>
+    <p>주요 API <code>message, class</code></p>
+    <div data-live-demo="toast">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/tabs.html#live-tabs">Tabs</a></h3>
+    <p><code>@carrot/ui</code> · alpha · WAI-ARIA tablist + 높이 전환 애니메이션 TabPanels. 좌우 화살표·Home/End 탐색과 카운트 배지를 지원한다.</p>
+    <p>주요 API <code>items, value, ariaLabel, idPrefix, onChange, TabPanels, TabPanel</code></p>
+    <div data-live-demo="tabs">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/progress.html#live-progress">ProgressBar</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 비율·분포·진행도를 나타내는 막대. 텍스트 수치와 함께 표시한다.</p>
+    <p>주요 API <code>value, max, ariaLabel</code></p>
+    <div data-live-demo="progress">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="components/media-controls.html#live-media-controls">MediaControls</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 영상과 리플레이의 재생·일시정지, 시간 탐색, 현재 위치와 전체 길이 표시.</p>
+    <p>주요 API <code>playing, currentTime, duration, valueText, onTogglePlay, onSeek, onSeekingChange</code></p>
+    <div data-live-demo="media-controls">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="foundations/motion.html#live-sliding-indicator">SlidingIndicator</a></h3>
+    <p><code>@carrot/ui</code> · alpha · 내비 레일·하단 바·사이드바·Tabs·SegmentedControl에서 활성 배경을 GPU translate3d로 부드럽게 슬라이딩하는 공용 인디케이터.</p>
+    <p>주요 API <code>track, selector, class</code></p>
+    <div data-live-demo="sliding-indicator">예시를 불러오는 중입니다.</div>
+  </section>
+      <section class="live-example">
+    <h3><a href="foundations/accessibility.html#live-skip-link">SkipLink</a></h3>
+    <p><code>@carrot/ui</code> · alpha · Tab으로 표시하고 Enter로 상단 메뉴를 건너뜁니다. 현재 화면과 방문 기록을 유지합니다.</p>
+    <p>주요 API <code>targetId, label, linkRef</code></p>
+    <div data-live-demo="skip-link">예시를 불러오는 중입니다.</div>
+  </section>
+    </section>
+    <!-- live-examples:end -->
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-color" id="color">
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2 id="colorTitle">Color</h2>
+          <p>표면과 텍스트는 웜 그래파이트로 두고, 캐럿(ember) 오렌지는 주 행동과 현재 선택에만 사용합니다. <code>[data-contrast="high"]</code>와 <code>prefers-contrast: more</code>에서는 글자와 경계를 더 선명하게 올립니다.</p>
+        </div>
+      </div>
+      <div class="tool-panel__body">
+        <div>
+          <p class="group__title">Surfaces</p>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-bg-canvas)"></div><div class="swatch__meta"><span class="swatch__name">Canvas</span><code class="swatch__token">--cw-bg-canvas</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-bg-surface)"></div><div class="swatch__meta"><span class="swatch__name">Surface</span><code class="swatch__token">--cw-bg-surface</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-bg-raised)"></div><div class="swatch__meta"><span class="swatch__name">Raised</span><code class="swatch__token">--cw-bg-raised</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-bg-inset)"></div><div class="swatch__meta"><span class="swatch__name">Inset</span><code class="swatch__token">--cw-bg-inset</code></div></div>
+          </div>
+        </div>
+        <div>
+          <p class="group__title">Accent &amp; status</p>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-accent-bg-default)"></div><div class="swatch__meta"><span class="swatch__name">Carrot / action</span><code class="swatch__token">--cw-accent-bg-default</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-accent-fg-default)"></div><div class="swatch__meta"><span class="swatch__name">Carrot / text</span><code class="swatch__token">--cw-accent-fg-default</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-status-success-fg)"></div><div class="swatch__meta"><span class="swatch__name">Success / text</span><code class="swatch__token">--cw-status-success-fg</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-status-warning-fg)"></div><div class="swatch__meta"><span class="swatch__name">Warning / text</span><code class="swatch__token">--cw-status-warning-fg</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-danger-bg-default)"></div><div class="swatch__meta"><span class="swatch__name">Danger / action</span><code class="swatch__token">--cw-danger-bg-default</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-status-danger-fg)"></div><div class="swatch__meta"><span class="swatch__name">Danger / text</span><code class="swatch__token">--cw-status-danger-fg</code></div></div>
+            <div class="swatch"><div class="swatch__chip" style="background: var(--cw-focus-ring)"></div><div class="swatch__meta"><span class="swatch__name">Focus ring</span><code class="swatch__token">--cw-focus-ring</code></div></div>
+          </div>
+        </div>
+        <div>
+          <p class="group__title">Text roles</p>
+          <div class="text-specimens">
+            <div class="text-row"><span class="text-row__meta">fg.default</span><span class="text-row__sample text-row__sample--default">속도 58 km/h, 차간 2.4 s</span></div>
+            <div class="text-row"><span class="text-row__meta">fg.muted</span><span class="text-row__sample text-row__sample--muted">주행 보조가 대기 중입니다. 설정에서 알림을 조정할 수 있습니다.</span></div>
+            <div class="text-row"><span class="text-row__meta">fg.subtle</span><span class="text-row__sample text-row__sample--subtle">마지막 동기화 14:32</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-typography" id="typography" hidden>
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2 id="typeTitle">Typography &amp; Foundations</h2>
+          <p>Pretendard Variable 자체 호스팅, 고정폭 숫자(<code>tabular-nums</code>), 라운드 사다리·간격·모션 토큰을 확인합니다.</p>
+        </div>
+      </div>
+      <div class="tool-panel__body">
+        <div>
+          <div class="type-row">
+            <span class="type-row__meta" data-token-label="{text.size.3xl}, {text.weight.semibold}, display">44px, 600, display</span>
+            <span class="type-display tnum">58<span style="font-size: var(--cw-text-size-lg); font-weight: var(--cw-text-weight-medium); color: var(--cw-fg-muted); letter-spacing: 0;"> km/h</span></span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__meta" data-token-label="{text.size.2xl}, {text.weight.semibold}, heading">30px, 600, heading</span>
+            <span class="type-heading">주행 설정</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__meta" data-token-label="{text.size.md}, {text.weight.regular}, body">16px, 400, body</span>
+            <span class="type-body">설정 목록에서 항목을 선택하면 설명과 현재 값을 확인할 수 있습니다.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__meta" data-token-label="{text.size.xs}, {text.weight.medium}, label">14px, 500, label</span>
+            <span class="type-label">차간 거리, 최대 속도, 알림</span>
+          </div>
+        </div>
+        <div class="found-grid">
+          <div class="found-item">
+            <p class="group__title">Radius</p>
+            <div class="radius-row">
+              <span class="radius-demo" style="border-radius: var(--cw-radius-none)" data-token-label="{radius.none}">0px</span>
+              <span class="radius-demo" style="border-radius: var(--cw-radius-md)" data-token-label="{radius.md}">4px</span>
+              <span class="radius-demo" style="border-radius: var(--cw-radius-lg)" data-token-label="{radius.lg}">6px</span>
+              <span class="radius-demo" style="border-radius: var(--cw-radius-xl); box-shadow: inset 0 0 0 var(--cw-border-width-thin) var(--cw-accent-bg-default)" data-token-label="{radius.xl}">8px</span>
+              <span class="radius-demo" style="border-radius: var(--cw-radius-2xl)" data-token-label="{radius.2xl}">12px</span>
+              <span class="radius-demo" style="border-radius: var(--cw-radius-3xl)" data-token-label="{radius.3xl}">16px</span>
+            </div>
+          </div>
+          <div class="found-item">
+            <p class="group__title">Space</p>
+            <div class="space-row">
+              <div class="space-item"><span class="space-bar" style="width: var(--cw-space-1)"></span><span data-token-label="1 / {space.1}">1 / 4px</span></div>
+              <div class="space-item"><span class="space-bar" style="width: var(--cw-space-3)"></span><span data-token-label="3 / {space.3}">3 / 12px</span></div>
+              <div class="space-item"><span class="space-bar" style="width: var(--cw-space-5)"></span><span data-token-label="5 / {space.5}">5 / 20px</span></div>
+              <div class="space-item"><span class="space-bar" style="width: var(--cw-space-7)"></span><span data-token-label="7 / {space.7}">7 / 32px</span></div>
+            </div>
+          </div>
+          <div class="found-item">
+            <p class="group__title">Motion</p>
+            <div class="motion-row">
+              <span class="motion-chip" data-token-label="micro {motion.duration.micro}">micro 90ms</span>
+              <span class="motion-chip" data-token-label="fast {motion.duration.fast}">fast 120ms</span>
+              <span class="motion-chip" data-token-label="base {motion.duration.base}">base 180ms</span>
+              <span class="motion-chip" data-token-label="slow {motion.duration.slow}">slow 260ms</span>
+              <span class="motion-chip" data-token-label="nav {motion.duration.nav}">nav 320ms</span>
+              <span class="motion-chip" data-token-label="slower {motion.duration.slower}">slower 400ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-templates" id="templates" hidden>
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2 id="templateTitle">Templates</h2>
+          <p>아래는 설정 화면의 정적 구성 예시입니다. 실제 동작은 <a class="link" href="../web/dist/#/settings" target="_blank" rel="noopener">설정 열기<span class="sr-only"> (새 창)</span></a>에서 확인하세요. <a class="link" href="templates/index.html">템플릿 문서 보기</a></p>
+        </div>
+      </div>
+      <div class="tool-panel__body">
+        <div class="template-grid">
+          <article class="template-frame" aria-labelledby="tplSettingsName">
+            <div class="template-frame__head">
+              <span class="template-frame__name" id="tplSettingsName">설정 목록 화면</span>
+              <span class="badge badge--neutral">App shell + Settings</span>
+            </div>
+            <div class="template-screen">
+              <div class="top">
+                <button class="top__icon-btn" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="top__titles">
+                  <span class="top__title">설정</span>
+                  <span class="top__subtitle">프로필 / 표준</span>
+                </div>
+                <span class="badge badge--success">저장됨</span>
+              </div>
+              <div class="template-content">
+                <label class="field">
+                  <span class="field__label">설정 검색</span>
+                  <span class="field__clear-wrap">
+                    <input class="field__control field__control--clear" type="search" value="차간" />
+                    <button class="field__clear" type="button" aria-label="검색어 지우기">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </button>
+                  </span>
+                </label>
+                <div class="template-profile">
+                  <span class="template-avatar" aria-hidden="true">표</span>
+                  <div class="template-profile__text">
+                    <span class="template-profile__name">표준 프로필</span>
+                    <span class="template-profile__meta">도심, 차간 2.4 s, 최대 60 km/h</span>
+                  </div>
+                  <button class="btn btn--secondary btn--sm" type="button">전환</button>
+                </div>
+                <div class="rows">
+                  <div class="row-item">
+                    <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                    <div class="row__text"><span class="row__title" id="tpl-sw-label">자동 저장</span><span class="row__desc">변경한 설정을 즉시 기록합니다</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="tpl-sw-label"><span class="switch__track"><span class="switch__thumb"></span></span></button>
+                  </div>
+                  <button class="row-item row-item--action" type="button">
+                    <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="m12 12 4.2-4.2M12 12v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                    <span class="row__text"><span class="row__title">차간 거리</span><span class="row__desc">앞차와 유지할 시간 간격</span></span>
+                    <span class="row__value tnum">2.4 s</span>
+                    <svg class="row__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div class="row-item">
+                    <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v6c0 4.2 3 7 7 8 4-1 7-2.8 7-8V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.2 12.1 2 2 3.7-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <div class="row__text"><span class="row__title">주행 중 잠금</span><span class="row__desc">이동 중에는 안전 정책이 우선합니다</span></div>
+                    <span class="row__value"><span class="badge badge--warning">활성</span></span>
+                  </div>
+                </div>
+                <div class="template-actions">
+                  <button class="btn btn--secondary" type="button">초기화</button>
+                  <button class="btn btn--primary" type="button">저장</button>
+                </div>
+              </div>
+            </div>
+            <p class="template-note">검색창과 프로필 행, 스위치, 하단 버튼을 배치한 예시입니다. 여기서 바꾼 값은 저장되지 않습니다.</p>
+          </article>
+
+          <article class="template-frame" aria-labelledby="tplSheetName">
+            <div class="template-frame__head">
+              <span class="template-frame__name" id="tplSheetName">설정 편집 시트</span>
+              <span class="badge badge--neutral">BottomSheet</span>
+            </div>
+            <div class="sheet-stage sheet-stage--template">
+              <div class="sheet" role="group" aria-label="차간 거리 편집 예시">
+                <span class="sheet__handle" aria-hidden="true"></span>
+                <h3 class="sheet__title">차간 거리</h3>
+                <p class="sheet__desc">앞차와 유지할 시간 간격을 선택합니다.</p>
+                <div class="sheet__fields">
+                  <div class="segmented" role="group" aria-label="차간 거리 프리셋">
+                    <button class="segmented__item" type="button" aria-pressed="false">짧게</button>
+                    <button class="segmented__item" type="button" aria-pressed="true">표준</button>
+                    <button class="segmented__item" type="button" aria-pressed="false">길게</button>
+                  </div>
+                  <label class="field">
+                    <span class="field__label">사용자 지정 (초)</span>
+                    <span class="field__affix-wrap">
+                      <input class="field__control field__control--affix" type="text" value="2.4" inputmode="decimal" />
+                      <span class="field__affix" aria-hidden="true">s</span>
+                    </span>
+                  </label>
+                  <div class="switch-row">
+                    <span class="switch-row__text"><span class="switch-row__label" id="tpl-sheet-lock">주행 중 잠금</span><span class="switch-row__desc">이동 중에는 변경할 수 없습니다</span></span>
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="tpl-sheet-lock"><span class="switch__track"><span class="switch__thumb"></span></span></button>
+                  </div>
+                </div>
+                <div class="sheet__actions">
+                  <button class="btn btn--secondary" type="button">취소</button>
+                  <button class="btn btn--primary" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <p class="template-note">선택 버튼과 숫자 입력, 스위치를 함께 배치한 예시입니다. 취소와 적용 버튼은 배치만 보여 줍니다.</p>
+          </article>
+        </div>
+        <div class="found-grid">
+          <div class="found-item">
+            <p class="group__title">Template rules</p>
+            <ul class="template-list">
+              <li>간격, 글꼴, 색상은 시맨틱 토큰과 컴포넌트 토큰으로 지정</li>
+              <li>폭이 줄면 단일 열로 재배치, 검색/편집 순서 유지</li>
+              <li>상태는 색만으로 말하지 않고 텍스트, 아이콘, 형태 병행</li>
+            </ul>
+          </div>
+          <div class="found-item">
+            <p class="group__title">Solid 슬라이스 현황</p>
+            <ul class="template-list">
+              <li>Drive·Logs·Settings·System을 <code>apps/web</code>의 Solid 2 + Vite 8 슬라이스로 구현</li>
+              <li>6999 Recovery는 독립 정적 참조, Kobalte 2 복합 위젯·실제 7000 API는 후속 (<code>specs/004-app-shell</code>)</li>
+            </ul>
+          </div>
+          <div class="found-item">
+            <p class="group__title">포함 상태</p>
+            <ul class="template-list">
+              <li>다크/라이트 테마 전환, 검색 지우기, 스위치/세그먼트 조작</li>
+              <li>정책 잠금 배지, 저장됨 배지, CTA 위계(primary/secondary)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-components" id="components" hidden>
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2 id="compTitle">Components</h2>
+          <p>모든 컨트롤은 semantic·component 토큰만 참조합니다. 직접 조작해 포커스·활성·오류 상태를 확인하세요. <a class="link" href="components/index.html">컴포넌트 47개 문서 보기</a></p>
+        </div>
+      </div>
+      <div class="tool-panel__body">
+        <div class="board">
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Button &amp; IconButton</h3>
+            <p class="spec__note">Primary는 캐럿 오렌지 하나만. weak는 같은 색의 옅은 면, ghost는 배경 없음. 로딩 중에도 버튼 너비가 변하지 않습니다.</p>
+            <div class="row">
+              <button class="btn btn--primary" type="button">저장</button>
+              <button class="btn btn--weak" type="button">저장</button>
+              <button class="btn btn--secondary" type="button">취소</button>
+              <button class="btn btn--ghost" type="button">초기화</button>
+              <button class="btn btn--danger" type="button">삭제</button>
+            </div>
+            <div class="row">
+              <button class="btn btn--primary btn--sm" type="button">작은 저장</button>
+              <button class="btn btn--primary btn--lg" type="button">주행 시작</button>
+              <button class="btn btn--primary" type="button" aria-busy="true" disabled><span class="btn__dots" aria-hidden="true"><i></i><i></i><i></i></span>저장 중</button>
+              <button class="btn btn--primary" type="button" disabled>사용 불가</button>
+              <button class="btn btn--secondary" type="button" disabled>사용 불가</button>
+            </div>
+            <div class="row">
+              <button class="icon-btn icon-btn--clear" type="button" aria-label="추가"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <button class="icon-btn icon-btn--fill" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <button class="icon-btn icon-btn--border" type="button" aria-label="더 보기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg></button>
+              <button class="icon-btn icon-btn--clear icon-btn--sm" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Field</h3>
+            <p class="spec__note">기본, 오류, 단위 접미사, 지우기 버튼, 비활성. 오류는 테두리와 메시지 둘 다 바뀝니다.</p>
+            <div class="stack">
+              <div class="field">
+                <label class="field__label" for="f-speed">최대 속도</label>
+                <input class="field__control" id="f-speed" type="text" value="110" inputmode="numeric" />
+                <p class="field__help">단위: km/h</p>
+              </div>
+              <div class="field field--invalid">
+                <label class="field__label" for="f-gap">차간 거리</label>
+                <input class="field__control" id="f-gap" type="text" value="-1" aria-invalid="true" aria-describedby="f-gap-help" />
+                <p class="field__help" id="f-gap-help">0 이상의 값을 입력하세요.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-unit">제한 속도</label>
+                <span class="field__affix-wrap">
+                  <input class="field__control field__control--affix" id="f-unit" type="text" value="110" inputmode="numeric" />
+                  <span class="field__affix" aria-hidden="true">km/h</span>
+                </span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-search">검색</label>
+                <span class="field__clear-wrap">
+                  <input class="field__control field__control--clear" id="f-search" type="search" value="고속도로" />
+                  <button class="field__clear" type="button" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                </span>
+                <p class="field__help">지우기 버튼으로 한 번에 비울 수 있습니다.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-disabled">차량 선택</label>
+                <input class="field__control" id="f-disabled" type="text" value="주행 중에는 변경할 수 없음" disabled />
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Select &amp; Switch</h3>
+            <p class="spec__note">스위치의 터치 영역은 높이가 44px입니다. 손잡이 위치와 배경색으로 켜짐과 꺼짐을 구분합니다.</p>
+            <div class="stack">
+              <div class="field">
+                <label class="field__label" for="f-model">모델</label>
+                <span class="select-wrap">
+                  <select class="select" id="f-model">
+                    <option>표준 주행</option>
+                    <option>고속도로 보조</option>
+                    <option>수동</option>
+                  </select>
+                  <svg class="select-wrap__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <div class="switch-row">
+                <span class="switch-row__text"><span class="switch-row__label" id="sw1-label">자동 저장</span><span class="switch-row__desc">설정 변경을 즉시 기록</span></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw1-label"><span class="switch__track"><span class="switch__thumb"></span></span></button>
+              </div>
+              <div class="switch-row">
+                <span class="switch-row__text"><span class="switch-row__label" id="sw2-label">주행 중 알림</span><span class="switch-row__desc">상태 변화를 음성으로 안내</span></span>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw2-label"><span class="switch__track"><span class="switch__thumb"></span></span></button>
+              </div>
+              <div class="switch-row">
+                <span class="switch-row__text"><span class="switch-row__label" id="sw3-label">원격 제어</span><span class="switch-row__desc">주행 중에는 잠김</span></span>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw3-label" disabled><span class="switch__track"><span class="switch__thumb"></span></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Segmented &amp; Badge</h3>
+            <p class="spec__note">세그먼트는 현재 보기 하나만 캐럿 오렌지로 올립니다. 배지는 움푹 들어간 중립 판 위에 상태색 텍스트만 두어 의미를 전달합니다.</p>
+            <div class="stack">
+              <div class="segmented" role="group" aria-label="보기 선택">
+                <button class="segmented__item" type="button" aria-pressed="true">주행</button>
+                <button class="segmented__item" type="button" aria-pressed="false">설정</button>
+                <button class="segmented__item" type="button" aria-pressed="false">분석</button>
+              </div>
+              <div class="row">
+                <span class="badge badge--neutral">대기</span>
+                <span class="badge badge--success">순항</span>
+                <span class="badge badge--warning">주의</span>
+                <span class="badge badge--danger">오류</span>
+                <span class="badge badge--accent">프로필</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Readout</h3>
+            <p class="spec__note">주행 숫자 타일. 숫자는 tnum, 단위와 메타는 별도 토큰으로 분리합니다.</p>
+            <div class="readout">
+              <div class="readout__main">
+                <span class="readout__label">현재 속도</span>
+                <span class="readout__figure"><span class="readout__value tnum">58</span><span class="readout__unit">km/h</span></span>
+              </div>
+              <div class="readout__meta">
+                <span class="badge badge--success">순항</span>
+                <span>제한 60 km/h, 차간 2.4 s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Toast</h3>
+            <p class="spec__note">일시적인 피드백. 아이콘, 메시지, 선택적 실행 취소 버튼을 한 줄에 두고 status로 알립니다.</p>
+            <div class="toast" role="status" aria-live="polite">
+              <span class="toast__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.2 2.7 2.7L16 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="toast__message">설정이 저장되었습니다</span>
+              <button class="toast__action" type="button">실행 취소</button>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Top &amp; ListRow</h3>
+            <p class="spec__note">화면 상단 Top과 설정 행 ListRow. 왼쪽 아이콘, 두 줄 텍스트, 오른쪽 스위치, 값, 화살표 조합을 같은 규칙으로 맞춥니다.</p>
+            <div class="app-mock">
+              <div class="top">
+                <button class="top__icon-btn" type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="top__titles">
+                  <span class="top__title">주행 설정</span>
+                  <span class="top__subtitle">프로필 / 표준</span>
+                </div>
+                <button class="top__action" type="button">편집</button>
+              </div>
+              <div class="rows">
+                <div class="row-item">
+                  <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                  <div class="row__text"><span class="row__title" id="row-sw-label">자동 저장</span><span class="row__desc">설정 변경을 즉시 기록합니다</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="row-sw-label"><span class="switch__track"><span class="switch__thumb"></span></span></button>
+                </div>
+                <button class="row-item row-item--action" type="button">
+                  <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="m12 12 4.2-4.2M12 12v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                  <span class="row__text"><span class="row__title">최대 속도</span><span class="row__desc">도로 상황에 맞게 자동 조정</span></span>
+                  <span class="row__value tnum">110 km/h</span>
+                  <svg class="row__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="row-item">
+                  <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v6c0 4.2 3 7 7 8 4-1 7-2.8 7-8V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.2 12.1 2 2 3.7-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div class="row__text"><span class="row__title">주행 중 잠금</span><span class="row__desc">안전 정책으로 일부 항목을 보호합니다</span></div>
+                  <span class="row__value"><span class="badge badge--warning">활성</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">BottomSheet</h3>
+            <p class="spec__note">화면 하단에서 올라오는 패널. 핸들, 제목, 설명, 본문, 이중 CTA 순서로 읽힙니다.</p>
+            <div class="sheet-stage">
+              <div class="sheet" role="group" aria-label="바텀시트 예시">
+                <span class="sheet__handle" aria-hidden="true"></span>
+                <h4 class="sheet__title">고속도로 보조를 켤까요?</h4>
+                <p class="sheet__desc">시속 60 km/h 이상에서만 활성화됩니다.</p>
+                <p class="sheet__body">주행 중에는 설정을 바꿀 수 없습니다. 정차 후 다시 조정할 수 있어요.</p>
+                <div class="sheet__actions">
+                  <button class="btn btn--secondary" type="button">취소</button>
+                  <button class="btn btn--primary" type="button">켜기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-extended" id="extended" hidden>
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2 id="systemTitle">Feedback &amp; Extended</h2>
+          <p>로딩, 진행, 스켈레톤, 배너, 선택 컨트롤, 탭·메뉴·오버레이, 카드·칩·아바타·모션 토큰을 확인합니다.</p>
+        </div>
+      </div>
+      <div class="tool-panel__body">
+        <div class="board">
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Loading, Progress &amp; Skeleton</h3>
+            <p class="spec__note">대기 시간에 맞춰 고릅니다. 200ms 미만은 표시하지 않고, 5초 이내는 spinner/loading, 5초 이상이고 진행률을 알면 determinate progress, 레이아웃을 알면 skeleton. 상태는 role="status"로 알리고 스켈레톤은 aria-hidden 처리합니다.</p>
+            <div class="grid-2">
+              <div class="stack">
+                <div class="loading-demo">
+                  <span class="cw-spinner cw-spinner--md" aria-hidden="true"></span>
+                  <span class="loading-demo__text"><span role="status">설정을 불러오는 중…</span><small>spinner md, role=status</small></span>
+                </div>
+                <div class="loading-row">
+                  <span class="cw-spinner cw-spinner--sm" aria-hidden="true"></span>
+                  <span class="cw-spinner cw-spinner--lg" aria-hidden="true"></span>
+                  <button class="btn btn--primary" type="button" aria-busy="true" disabled><span class="btn__dots" aria-hidden="true"><i></i><i></i><i></i></span>저장 중</button>
+                </div>
+                <div class="progress-demo">
+                  <div class="progress__head"><span class="progress__label" id="progressLabel">업데이트 내려받는 중…</span></div>
+                  <div class="progress" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><span class="progress__bar" style="--progress: 0.62"></span></div>
+                </div>
+                <div class="progress-demo">
+                  <div class="progress__head"><span class="progress__label">로그 불러오는 중… (진행률 미상)</span></div>
+                  <div class="progress progress--indeterminate" role="progressbar" aria-label="로그 불러오는 중"><span class="progress__bar"></span></div>
+                </div>
+              </div>
+              <div class="loading-screen">
+                <div class="loading-screen__bar">
+                  <span role="status">설정 화면을 불러오는 중…</span>
+                </div>
+                <div aria-busy="true">
+                  <div data-loading-sample aria-hidden="true"></div>
+                </div>
+                <p class="loading-screen__note">레이아웃을 미리 잡아 CLS를 줄이고, 데이터가 준비되면 스켈레톤을 즉시 실제 콘텐츠로 교체합니다. shimmer는 <code>prefers-reduced-motion: no-preference</code>에서만 동작하고 감소 설정에서는 정적 톤으로 유지됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Banner / Inline Alert</h3>
+            <p class="spec__note">상태를 색만으로 전달하지 않고 아이콘, 제목, 설명을 함께 둡니다. 전역 토스트로 해결되지 않는 맥락 오류, 주의에 사용합니다.</p>
+            <div class="stack">
+              <div class="banner banner--success">
+                <span class="banner__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.2 2.7 2.7L16 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="banner__content"><span class="banner__title">설정이 저장되었습니다</span><span class="banner__desc">새 프로필이 기본값으로 적용됩니다.</span></div>
+              </div>
+              <div class="banner banner--warning">
+                <span class="banner__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4 3.8 18.5h16.4L12 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v4.2M12 16.4v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                <div class="banner__content"><span class="banner__title">주행 중에는 일부 설정을 바꿀 수 없습니다</span><span class="banner__desc">정차 후 다시 시도하세요.</span></div>
+                <button class="banner__action" type="button">자세히</button>
+              </div>
+              <div class="banner banner--danger">
+                <span class="banner__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                <div class="banner__content"><span class="banner__title">연결이 끊어졌습니다</span><span class="banner__desc">마지막으로 받은 값은 오래된 상태로 표시됩니다.</span></div>
+                <button class="banner__action" type="button">재연결</button>
+              </div>
+              <div class="banner banner--neutral">
+                <span class="banner__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5v5M12 7.6v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                <div class="banner__content"><span class="banner__title">새 버전이 준비되었습니다</span><span class="banner__desc">주차 중에만 설치합니다.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Checkbox, Radio &amp; Slider</h3>
+            <p class="spec__note">체크박스와 라디오는 44px 터치 영역 안에 22px 상자를 둡니다. 선택하면 체크박스에는 체크 표시가, 라디오에는 점이 나타납니다. 슬라이더는 방향키로도 조절할 수 있습니다.</p>
+            <div class="stack">
+              <label class="check">
+                <input type="checkbox" checked />
+                <span class="check__box" aria-hidden="true"><svg class="check__icon--check" viewBox="0 0 16 16" fill="none"><path d="m3.2 8.4 3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="check__icon--dash" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="check__text"><span class="check__label">자동 저장</span><span class="check__desc">변경한 설정을 즉시 기록합니다</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" />
+                <span class="check__box" aria-hidden="true"><svg class="check__icon--check" viewBox="0 0 16 16" fill="none"><path d="m3.2 8.4 3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="check__icon--dash" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="check__text"><span class="check__label">주행 로그 익명화</span><span class="check__desc">업로드 전에 위치 정보를 제거합니다</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="cbIndeterminate" />
+                <span class="check__box" aria-hidden="true"><svg class="check__icon--check" viewBox="0 0 16 16" fill="none"><path d="m3.2 8.4 3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="check__icon--dash" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="check__text"><span class="check__label">일부 항목 선택됨</span><span class="check__desc">indeterminate 상태</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" checked disabled />
+                <span class="check__box" aria-hidden="true"><svg class="check__icon--check" viewBox="0 0 16 16" fill="none"><path d="m3.2 8.4 3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="check__icon--dash" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="check__text"><span class="check__label">사용 불가</span><span class="check__desc">사유를 함께 표시합니다</span></span>
+              </label>
+              <fieldset class="radio-group">
+                <legend>차간 거리 프리셋</legend>
+                <label class="radio"><input type="radio" name="tpl-gap" checked /><span class="radio__circle" aria-hidden="true"><span class="radio__dot"></span></span><span class="radio__text"><span class="radio__label">표준</span><span class="radio__desc">2.4초</span></span></label>
+                <label class="radio"><input type="radio" name="tpl-gap" /><span class="radio__circle" aria-hidden="true"><span class="radio__dot"></span></span><span class="radio__text"><span class="radio__label">길게</span><span class="radio__desc">3.2초</span></span></label>
+              </fieldset>
+              <div class="field">
+                <label class="field__label" for="sliderGap">차간 거리</label>
+                <div class="slider-row">
+                  <input class="slider__input" id="sliderGap" type="range" min="1" max="4" step="0.1" value="2.4" style="--slider-value: 47%" data-slider-output="sliderGapOut" data-unit="s" />
+                  <output class="slider__value tnum" id="sliderGapOut" for="sliderGap">2.4 s</output>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Tabs, Menu, Tooltip &amp; Popover</h3>
+            <p class="spec__note">탭은 같은 맥락의 보기 전환, 메뉴는 명령 목록, 툴팁은 보충 설명, 팝오버는 짧은 편집, 확인에 사용합니다. 키보드 탐색과 포커스 복귀를 기본으로 합니다.</p>
+            <div class="grid-2">
+              <div class="tabs" data-tabs>
+                <div class="tabs__list" role="tablist" aria-label="설정 분류">
+                  <button class="tabs__tab" type="button" role="tab" id="tplTab1" aria-selected="true" aria-controls="tplPanel1">주행</button>
+                  <button class="tabs__tab" type="button" role="tab" id="tplTab2" aria-selected="false" aria-controls="tplPanel2" tabindex="-1">안전</button>
+                  <button class="tabs__tab" type="button" role="tab" id="tplTab3" aria-selected="false" aria-controls="tplPanel3" tabindex="-1">표시</button>
+                </div>
+                <div class="tabs__panel" role="tabpanel" id="tplPanel1" aria-labelledby="tplTab1">차간 거리와 최대 속도는 주행 프로필에 따라 달라집니다.</div>
+                <div class="tabs__panel" role="tabpanel" id="tplPanel2" aria-labelledby="tplTab2" hidden>자동 긴급 제동과 운전자 주의 알림은 안전 정책으로 보호됩니다.</div>
+                <div class="tabs__panel" role="tabpanel" id="tplPanel3" aria-labelledby="tplTab3" hidden>밝기와 알림음은 주변 환경에 맞춰 조정합니다.</div>
+              </div>
+              <div class="stack">
+                <div class="menu" role="menu" aria-label="프로필 작업">
+                  <button class="menu__item" type="button" role="menuitem">편집</button>
+                  <button class="menu__item" type="button" role="menuitem">복제</button>
+                  <div class="menu__separator" role="separator"></div>
+                  <button class="menu__item menu__item--danger" type="button" role="menuitem">삭제</button>
+                  <button class="menu__item" type="button" role="menuitem" disabled>내보내기 (사용 불가)</button>
+                </div>
+                <div class="stack">
+                  <div class="tooltip-demo">
+                    <button class="icon-btn icon-btn--clear" type="button" aria-label="도움말" aria-describedby="tplTip">?</button>
+                    <span class="tooltip" id="tplTip" role="tooltip">주행 중에는 일부 설정이 잠깁니다.</span>
+                  </div>
+                  <div class="popover" role="dialog" aria-labelledby="tplPopTitle">
+                    <span class="popover__title" id="tplPopTitle">프로필에 저장할까요?</span>
+                    <p class="popover__desc">현재 값을 표준 프로필에 저장합니다.</p>
+                    <div class="row"><button class="btn btn--secondary btn--sm" type="button">취소</button><button class="btn btn--primary btn--sm" type="button">저장</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Dropdown Menu</h3>
+            <p class="spec__note">트리거를 누르면 현재 맥락의 명령 목록이 열립니다. 바깥 클릭, Esc, Tab으로 닫고 ArrowUp/Down/Home/End로 항목을 이동하며 닫힐 때 트리거로 포커스를 돌려줍니다.</p>
+            <div class="dropdown-stage">
+              <div class="dropdown" data-dropdown>
+                <button class="btn btn--secondary dropdown__trigger" type="button" id="ddTrigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ddMenu">
+                  프로필 작업
+                  <svg class="dropdown__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="dropdown__menu" id="ddMenu" role="menu" aria-labelledby="ddTrigger" hidden>
+                  <button class="dropdown__item" type="button" role="menuitem" tabindex="-1">편집</button>
+                  <button class="dropdown__item" type="button" role="menuitem" tabindex="-1">복제</button>
+                  <button class="dropdown__item" type="button" role="menuitemcheckbox" aria-checked="true" tabindex="-1"><svg class="dropdown__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>자동 저장<span class="dropdown__shortcut">Ctrl+S</span></button>
+                  <div class="dropdown__separator" role="separator"></div>
+                  <button class="dropdown__item dropdown__item--danger" type="button" role="menuitem" tabindex="-1">삭제</button>
+                  <button class="dropdown__item" type="button" role="menuitem" tabindex="-1" disabled>내보내기 (사용 불가)</button>
+                </div>
+              </div>
+              <p class="dropdown-log" id="ddOutput" role="status" aria-live="polite">항목을 선택하면 결과가 여기에 표시됩니다.</p>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">ScrollArea</h3>
+            <p class="spec__note">긴 목록은 높이를 제한한 스크롤 영역 안에 둡니다. 영역에 <code>tabindex="0"</code>과 이름을 주어 키보드로도 스크롤하고, 스크롤바는 토큰 색과 12px 두께로 맞춥니다.</p>
+            <div class="scroll-area" tabindex="0" role="region" aria-label="최근 주행 이벤트 예시">
+              <div class="log-list">
+                  <p class="log-line"><time>14:02:11</time><span><strong>차선 유지 보조</strong> 활성화됨</span></p>
+                  <p class="log-line"><time>14:03:40</time><span><strong>고속도로 보조</strong> 진입 대기</span></p>
+                  <p class="log-line"><time>14:05:02</time><span><strong>차간 거리</strong> 2.4초 유지</span></p>
+                  <p class="log-line"><time>14:06:18</time><span><strong>운전자 주의 알림</strong> 정상</span></p>
+                  <p class="log-line"><time>14:08:55</time><span><strong>자동 긴급 제동</strong> 대기</span></p>
+                  <p class="log-line"><time>14:11:09</time><span><strong>최대 속도</strong> 110 km/h</span></p>
+                  <p class="log-line"><time>14:12:31</time><span><strong>속도 제한 알림</strong> 표시함</span></p>
+                  <p class="log-line"><time>14:15:44</time><span><strong>차선 유지 보조</strong> 설정 변경</span></p>
+                  <p class="log-line"><time>14:18:20</time><span><strong>프로필 전환</strong> 고속도로</span></p>
+                  <p class="log-line"><time>14:21:03</time><span><strong>고속도로 보조</strong> 활성화됨</span></p>
+                  <p class="log-line"><time>14:24:37</time><span><strong>운전자 주의 알림</strong> 주의 단계</span></p>
+                  <p class="log-line"><time>14:28:12</time><span><strong>자동 저장</strong> 완료</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Accordion</h3>
+            <p class="spec__note">보조 설명을 접고 펼쳐 화면 높이를 아낍니다. 트리거 전체가 52px 이상 히트 영역이고, 화살표는 장식으로 숨깁니다.</p>
+            <div class="accordion">
+              <details class="accordion__item" open>
+                <summary class="accordion__trigger"><span class="accordion__title">자동 저장 정책</span><span class="accordion__meta">기본 열림</span><svg class="accordion__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                <div class="accordion__panel"><p>값을 바꾸면 즉시 저장하고, 주행 중에는 안전 정책이 잠근 항목을 건드리지 않습니다.</p></div>
+              </details>
+              <details class="accordion__item">
+                <summary class="accordion__trigger"><span class="accordion__title">충돌 회피 알림</span><span class="accordion__meta">접힘</span><svg class="accordion__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                <div class="accordion__panel"><p>전방 충돌 위험이 감지되면 화면 경고와 소리 알림을 함께 보냅니다.</p></div>
+              </details>
+              <details class="accordion__item">
+                <summary class="accordion__trigger"><span class="accordion__title">데이터 백업</span><span class="accordion__meta">접힘</span><svg class="accordion__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                <div class="accordion__panel"><p>프로필과 설정 값은 기기 안에만 저장되며, 백업 파일은 사용자가 직접 내려받습니다.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Table</h3>
+            <p class="spec__note">여러 행을 열로 비교하는 데이터 표입니다. 숫자 열은 오른쪽 정렬과 tabular-nums를 쓰고, 넓은 표는 가로 스크롤 영역에 둡니다.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="주행 설정 값 표 예시">
+              <table class="table">
+                <caption>주행 설정 예시</caption>
+                <thead><tr><th scope="col">설정</th><th scope="col" class="is-numeric">값</th><th scope="col">단위</th><th scope="col">상태</th></tr></thead>
+                <tbody>
+                  <tr><td>최대 속도</td><td class="is-numeric">110</td><td class="is-muted">km/h</td><td><span class="badge badge--success">정상</span></td></tr>
+                  <tr><td>차간 거리</td><td class="is-numeric">2.4</td><td class="is-muted">s</td><td><span class="badge badge--success">정상</span></td></tr>
+                  <tr><td>차선 유지 보조</td><td class="is-numeric">켜짐</td><td class="is-muted">-</td><td><span class="badge badge--success">정상</span></td></tr>
+                  <tr><td>운전자 주의 알림</td><td class="is-numeric">주의</td><td class="is-muted">-</td><td><span class="badge badge--warning">확인</span></td></tr>
+                  <tr><td>자동 긴급 제동</td><td class="is-numeric">대기</td><td class="is-muted">-</td><td><span class="badge badge--neutral">대기</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Card, Chip, Avatar, Divider &amp; Link</h3>
+            <p class="spec__note">정보 컨테이너와 필터, 정체성, 구분, 링크. 카드는 정적 정보와 인터랙티브 변형을 구분하고, 칩은 필터/선택 상태를 aria-pressed로 노출합니다.</p>
+            <div class="grid-2">
+              <article class="card">
+                <div class="card__head">
+                  <span class="avatar avatar--accent avatar--md" aria-hidden="true">표</span>
+                  <div><h4 class="card__title">표준 프로필</h4><p class="card__desc">도심, 일반 도로에 맞춘 기본값</p></div>
+                </div>
+                <hr class="divider" />
+                <div class="row">
+                  <span class="chip chip--selected">고속도로 보조</span>
+                  <span class="chip">차선 유지</span>
+                </div>
+                <div class="row">
+                  <button class="btn btn--primary btn--sm" type="button">적용</button>
+                  <button class="btn btn--secondary btn--sm" type="button">편집</button>
+                </div>
+                <p class="card__desc">자세한 내용은 <a class="link" href="#compTitle">컴포넌트 문서</a>에서 확인하세요.</p>
+              </article>
+              <div class="stack">
+                <div class="row">
+                  <span class="avatar avatar--sm avatar--neutral" aria-hidden="true">가</span>
+                  <span class="avatar avatar--md avatar--accent" aria-hidden="true">나</span>
+                  <span class="avatar avatar--lg avatar--neutral" aria-hidden="true">다</span>
+                  <span class="avatar avatar--md avatar--neutral" aria-hidden="true">라</span>
+                </div>
+                <div class="row">
+                  <button class="chip" type="button" aria-pressed="false">전체</button>
+                  <button class="chip" type="button" aria-pressed="true">즐겨찾기</button>
+                  <span class="chip chip--selected">비 오는 날 <button class="chip__remove" type="button" aria-label="비 오는 날 제거"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>
+                </div>
+                <p class="card__desc"><a class="link" href="templates/index.html">적용 템플릿 보기</a>, <a class="link" href="../web/dist/#/settings" target="_blank" rel="noopener">설정 열기<span class="sr-only"> (새 창)</span></a></p>
+                <button class="card card--interactive" type="button">
+                  <span class="card__head"><span class="avatar avatar--sm avatar--accent" aria-hidden="true">설</span><span><span class="card__title">설정 백업</span><span class="card__desc">마지막 백업 14:32, 지금 백업</span></span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">NumberField &amp; Kbd</h3>
+            <p class="spec__note">−와 + 버튼으로 차간 거리는 0.1초씩, 최대 속도는 5km/h씩 조절합니다. 값이 바뀌어도 숫자 폭은 일정합니다.</p>
+            <div class="stack">
+              <div class="row">
+                <div class="numfield" data-numfield data-min="1.0" data-max="4.0" data-step="0.1" data-decimals="1" data-value="2.4">
+                  <button class="numfield__btn" type="button" data-numfield-dec aria-label="차간 거리 감소">−</button>
+                  <span class="numfield__readout"><span data-numfield-value>2.4</span><span class="numfield__unit">s</span></span>
+                  <button class="numfield__btn" type="button" data-numfield-inc aria-label="차간 거리 증가">+</button>
+                </div>
+                <div class="numfield" data-numfield data-min="30" data-max="150" data-step="5" data-decimals="0" data-value="110">
+                  <button class="numfield__btn" type="button" data-numfield-dec aria-label="최대 속도 감소">−</button>
+                  <span class="numfield__readout"><span data-numfield-value>110</span><span class="numfield__unit">km/h</span></span>
+                  <button class="numfield__btn" type="button" data-numfield-inc aria-label="최대 속도 증가">+</button>
+                </div>
+              </div>
+              <div class="row">
+                <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+                <span class="kbd-group"><kbd class="kbd">/</kbd></span>
+                <span class="kbd-group"><kbd class="kbd">Esc</kbd></span>
+                <nav aria-label="예시 현재 위치">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb__item"><a class="breadcrumb__link" href="#components">설정</a><span class="breadcrumb__sep" aria-hidden="true">/</span></li>
+                    <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">주행 제어</span></li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">EmptyState &amp; CodeBlock</h3>
+            <p class="spec__note">빈 목록 안내와 원클릭 복사 터미널·로그 블록(평문 HTTP 폴백 포함).</p>
+            <div class="stack">
+              <div class="empty-state">
+                <span class="empty-state__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <p class="empty-state__title">일치하는 설정이 없습니다</p>
+                <p class="empty-state__desc">다른 검색어를 입력하거나 필터를 초기화하세요.</p>
+              </div>
+              <div class="codeblock">
+                <div class="codeblock__head">
+                  <span>git status — openpilot</span>
+                  <button class="codeblock__copy" type="button" data-code-copy>복사</button>
+                </div>
+                <pre class="codeblock__pre"><code>On branch jominki354/web_token
+nothing to commit, working tree clean</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">CommandPalette</h3>
+            <p class="spec__note">앱에서는 <code>Ctrl/⌘+K</code>로 전체 검색을 엽니다. 검색어를 입력하면 일치하는 항목이 나타납니다.</p>
+            <div class="cmdp" data-cmdp>
+              <div class="cmdp__input-wrap">
+                <span class="cmdp__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg></span>
+                <input class="cmdp__input" type="search" data-cmdp-input placeholder="설정, 페이지, 도구 검색 (예: 차간, 업데이트, 로그…)" aria-label="명령 팔레트 검색" />
+                <kbd class="kbd" aria-hidden="true">Esc</kbd>
+              </div>
+              <div class="cmdp__list" role="group" aria-label="검색 결과" hidden>
+                <p class="cmdp__group">검색 결과</p>
+                <button class="cmdp__item" type="button" data-cmdp-item="차간 거리 (CruiseOnDist)"><span>차간 거리 (CruiseOnDist)</span><span class="cmdp__meta">Settings › 주행 제어</span></button>
+                <button class="cmdp__item" type="button" data-cmdp-item="화면 테마 전환"><span>화면 테마 전환</span><span class="cmdp__meta">Settings › 화면·웹</span></button>
+                <button class="cmdp__item" type="button" data-cmdp-item="업데이트 · Git 확인"><span>업데이트 · Git 확인</span><span class="cmdp__meta">System › 업데이트</span></button>
+                <button class="cmdp__item" type="button" data-cmdp-item="대시캠 로그 보기"><span>대시캠 로그 보기</span><span class="cmdp__meta">Logs › 대시캠</span></button>
+              </div>
+              <div class="cmdp__foot" hidden>
+                <span data-cmdp-status aria-live="polite"></span>
+                <span class="kbd-group"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 이동 · <kbd class="kbd">Enter</kbd> 열기</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">SearchField, Textarea &amp; ToggleGroup</h3>
+            <p class="spec__note">즉시 지우기 검색창, 멀티라인 입력, Drive 무대 패널 다중 토글 그룹입니다.</p>
+            <div class="stack">
+              <div class="searchfield" data-searchfield>
+                <span class="searchfield__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg></span>
+                <input class="searchfield__input" type="search" value="CruiseOnDist" placeholder="설정 검색…" aria-label="설정 검색 예시" />
+                <button class="searchfield__clear" type="button" data-searchfield-clear aria-label="검색어 지우기">×</button>
+                <kbd class="kbd" aria-hidden="true">/</kbd>
+              </div>
+              <textarea class="textarea" rows="2" placeholder="설정 JSON 또는 지원 메모를 입력하세요" aria-label="멀티라인 입력 예시"></textarea>
+              <div class="togglegroup" role="group" aria-label="Drive 보조 패널" data-togglegroup>
+                <button class="togglegroup__btn" type="button" aria-pressed="true">Vision</button>
+                <button class="togglegroup__btn" type="button" aria-pressed="true">Carrot Navi</button>
+                <button class="togglegroup__btn" type="button" aria-pressed="false">Insights</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <h3 class="spec__title">Drawer, AlertDialog &amp; Pagination</h3>
+            <p class="spec__note">L2 측면 시트(Drawer), 파괴적 확인(AlertDialog), 로그 목록 페이지네이션입니다.</p>
+            <div class="stack">
+              <div class="row">
+                <button class="btn btn--secondary btn--sm" type="button" data-open-dialog="demoDrawer">Drawer 열기</button>
+                <button class="btn btn--danger btn--sm" type="button" data-open-dialog="demoAlert">AlertDialog 열기</button>
+              </div>
+              <nav aria-label="로그 페이지 예시">
+                <ul class="pagination" data-pagination>
+                  <li><button class="pagination__btn" type="button" data-page-prev aria-label="이전 페이지">‹</button></li>
+                  <li><button class="pagination__btn" type="button" data-page="1" aria-current="page">1</button></li>
+                  <li><button class="pagination__btn" type="button" data-page="2">2</button></li>
+                  <li><button class="pagination__btn" type="button" data-page="3">3</button></li>
+                  <li><button class="pagination__btn" type="button" data-page="4">4</button></li>
+                  <li><button class="pagination__btn" type="button" data-page-next aria-label="다음 페이지">›</button></li>
+                </ul>
+              </nav>
+            </div>
+            <dialog class="drawer-dialog" id="demoDrawer" aria-labelledby="demoDrawerTitle">
+              <div class="drawer-dialog__head">
+                <strong id="demoDrawerTitle">화면 구성 시트 (Drawer)</strong>
+                <button class="btn btn--ghost btn--sm" type="button" data-close-dialog>닫기</button>
+              </div>
+              <div class="drawer-dialog__body">
+                <p class="spec__note">현재 주행 화면 문맥을 유지한 채 보조 레이아웃·차량 선택·항목 상세를 조절하는 L2 시트입니다.</p>
+              </div>
+              <div class="drawer-dialog__foot">
+                <button class="btn btn--secondary btn--sm" type="button" data-close-dialog>취소</button>
+                <button class="btn btn--primary btn--sm" type="button" data-close-dialog>적용</button>
+              </div>
+            </dialog>
+            <dialog class="alert-dialog" id="demoAlert" role="alertdialog" aria-labelledby="demoAlertTitle" aria-describedby="demoAlertDesc">
+              <div class="alert-dialog__head">
+                <span class="alert-dialog__icon" aria-hidden="true">!</span>
+                <h4 class="alert-dialog__title" id="demoAlertTitle">모든 대시캠 로그를 삭제할까요?</h4>
+              </div>
+              <p class="alert-dialog__desc" id="demoAlertDesc">저장된 42개 주행 세그먼트(18.4 GB)가 즉시 삭제되며 되돌릴 수 없습니다.</p>
+              <div class="alert-dialog__actions">
+                <button class="btn btn--secondary btn--sm" type="button" data-close-dialog>취소</button>
+                <button class="btn btn--danger btn--sm" type="button" data-close-dialog>삭제</button>
+              </div>
+            </dialog>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">StatCard &amp; Timeline</h3>
+            <p class="spec__note">고정폭 텔레메트리 지표 카드(StatCard)와 시간순 시스템·복구 이력(Timeline)입니다.</p>
+            <div class="grid-2">
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <span class="stat-card__label">CPU 온도</span>
+                  <span class="stat-card__value">54<span class="stat-card__unit">°C</span></span>
+                  <span class="stat-card__delta stat-card__delta--pos">정상 범위</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__label">디스크 여유</span>
+                  <span class="stat-card__value">38.2<span class="stat-card__unit">GB</span></span>
+                  <span class="stat-card__delta stat-card__delta--warn">72% 사용 중</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__label">WS 지연</span>
+                  <span class="stat-card__value">14<span class="stat-card__unit">ms</span></span>
+                  <span class="stat-card__delta stat-card__delta--pos">20 Hz 안정</span>
+                </div>
+              </div>
+              <ol class="timeline">
+                <li class="timeline__item">
+                  <span class="timeline__node timeline__node--active" aria-hidden="true"></span>
+                  <div class="timeline__head"><span class="timeline__title">7000 웹 서비스 기동 완료</span><span class="timeline__meta">12:18:04</span></div>
+                  <p class="timeline__desc">release-20261218 심볼릭 링크 전환 후 헬스체크 통과</p>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__node timeline__node--success" aria-hidden="true"></span>
+                  <div class="timeline__head"><span class="timeline__title">Git 업데이트 적용 (d572736)</span><span class="timeline__meta">12:17:42</span></div>
+                  <p class="timeline__desc">jominki354/web_token 브랜치 fast-forward 완료</p>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__node" aria-hidden="true"></span>
+                  <div class="timeline__head"><span class="timeline__title">자동 설정 백업 저장</span><span class="timeline__meta">12:15:00</span></div>
+                  <p class="timeline__desc">/data/carrot/state/backup-20261218.json</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="spec spec--wide">
+            <h3 class="spec__title">Motion &amp; Transitions</h3>
+            <p class="spec__note">같은 거리를 이동할 때 전환 시간과 가속 곡선에 따른 차이를 비교합니다. 기기에서 모션 줄이기를 켜면 각 표시가 즉시 끝으로 이동합니다.</p>
+            <div class="motion-demo" data-motion-demo>
+              <div class="motion-demo__row">
+                <span class="motion-demo__label" data-token-label="micro, {motion.duration.micro}, spring">micro, 90ms, spring</span>
+                <div class="motion-demo__track"><div class="motion-demo__chip" style="--motion-duration: var(--cw-motion-duration-micro); --motion-ease: var(--cw-motion-ease-spring)" data-token-label="{motion.duration.micro}">90ms</div></div>
+              </div>
+              <div class="motion-demo__row">
+                <span class="motion-demo__label" data-token-label="fast, {motion.duration.fast}, enter">fast, 120ms, enter</span>
+                <div class="motion-demo__track"><div class="motion-demo__chip" style="--motion-duration: var(--cw-motion-duration-fast); --motion-ease: var(--cw-motion-ease-enter)" data-token-label="{motion.duration.fast}">120ms</div></div>
+              </div>
+              <div class="motion-demo__row">
+                <span class="motion-demo__label" data-token-label="base, {motion.duration.base}, standard">base, 180ms, standard</span>
+                <div class="motion-demo__track"><div class="motion-demo__chip" style="--motion-duration: var(--cw-motion-duration-base); --motion-ease: var(--cw-motion-ease-standard)" data-token-label="{motion.duration.base}">180ms</div></div>
+              </div>
+              <div class="motion-demo__row">
+                <span class="motion-demo__label" data-token-label="slow, {motion.duration.slow}, emphasized">slow, 260ms, emphasized</span>
+                <div class="motion-demo__track"><div class="motion-demo__chip" style="--motion-duration: var(--cw-motion-duration-slow); --motion-ease: var(--cw-motion-ease-emphasized)" data-token-label="{motion.duration.slow}">260ms</div></div>
+              </div>
+              <div class="motion-demo__row">
+                <span class="motion-demo__label" data-token-label="nav, {motion.duration.nav}, emphasized">nav, 320ms, emphasized</span>
+                <div class="motion-demo__track"><div class="motion-demo__chip" style="--motion-duration: var(--cw-motion-duration-nav); --motion-ease: var(--cw-motion-ease-emphasized)" data-token-label="{motion.duration.nav}">320ms</div></div>
+              </div>
+              <div class="motion-demo__row">
+                <span class="motion-demo__label" data-token-label="slower, {motion.duration.slower}, exit">slower, 400ms, exit</span>
+                <div class="motion-demo__track"><div class="motion-demo__chip" style="--motion-duration: var(--cw-motion-duration-slower); --motion-ease: var(--cw-motion-ease-exit)" data-token-label="{motion.duration.slower}">400ms</div></div>
+              </div>
+              <div class="motion-demo__foot">
+                <p class="motion-demo__hint">버튼을 누를 때는 micro, 하위 화면으로 이동할 때는 nav를 사용합니다. <a href="foundations/motion.html">모션 가이드</a>에서 화면별 예시를 확인하세요.</p>
+                <button class="btn btn--secondary btn--sm" type="button" data-motion-play>애니메이션 재생</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel" role="tabpanel" aria-labelledby="tab-directory" id="directory" hidden>
+      <div class="tool-panel__head">
+        <div class="tool-panel__head-main">
+          <h2 id="directoryTitle">전체 페이지</h2>
+          <p>Foundations 14개, Components 47개, Templates 9개와 적용 템플릿·도구로 바로 이동하는 색인입니다.</p>
+        </div>
+      </div>
+      <div class="tool-panel__body">
+        <!-- docs-directory:start -->
+          <div class="directory-grid">
+            <section class="directory-card" aria-labelledby="dir-foundations">
+              <h3 id="dir-foundations">Foundations <span class="directory-count">14</span></h3>
+              <ul class="directory-list"><li><a href="foundations/principles.html">Principles</a></li><li><a href="foundations/color.html">Color</a></li><li><a href="foundations/typography.html">Typography</a></li><li><a href="foundations/tokens.html">Design Tokens</a></li><li><a href="foundations/spacing.html">Spacing &amp; Density</a></li><li><a href="foundations/layout.html">Layout &amp; Responsive</a></li><li><a href="foundations/motion.html">Motion</a></li><li><a href="foundations/shape-elevation.html">Shape &amp; Elevation</a></li><li><a href="foundations/icons.html">Iconography</a></li><li><a href="foundations/states.html">Interaction States</a></li><li><a href="foundations/theming.html">Theming</a></li><li><a href="foundations/accessibility.html">Accessibility</a></li><li><a href="foundations/language-bidi.html">Language &amp; Bidi</a></li><li><a href="foundations/content-voice.html">Content &amp; Voice</a></li></ul>
+            </section>
+            <section class="directory-card directory-card--wide" aria-labelledby="dir-components">
+              <h3 id="dir-components">Components <span class="directory-count">47</span></h3>
+              <div class="directory-groups"><div class="directory-subgroup"><p class="directory-sub">입력과 선택</p><ul class="directory-list"><li><a href="components/button.html">Button</a></li><li><a href="components/icon-button.html">IconButton</a></li><li><a href="components/field.html">Field</a></li><li><a href="components/number-field.html">NumberField</a></li><li><a href="components/textarea.html">Textarea</a></li><li><a href="components/search-field.html">SearchField</a></li><li><a href="components/select.html">Select</a></li><li><a href="components/switch.html">Switch</a></li><li><a href="components/checkbox.html">Checkbox</a></li><li><a href="components/radio.html">Radio</a></li><li><a href="components/media-controls.html">MediaControls</a></li><li><a href="components/slider.html">Slider</a></li><li><a href="components/segmented.html">SegmentedControl</a></li><li><a href="components/toggle-group.html">ToggleGroup</a></li><li><a href="components/chip.html">Chip</a></li></ul></div><div class="directory-subgroup"><p class="directory-sub">내비게이션과 오버레이</p><ul class="directory-list"><li><a href="components/tabs.html">Tabs</a></li><li><a href="components/breadcrumb.html">Breadcrumb</a></li><li><a href="components/pagination.html">Pagination</a></li><li><a href="components/menu.html">Menu</a></li><li><a href="components/dropdown.html">Dropdown Menu</a></li><li><a href="components/command-palette.html">CommandPalette</a></li><li><a href="components/tooltip.html">Tooltip</a></li><li><a href="components/popover.html">Popover</a></li><li><a href="components/dialog.html">Dialog</a></li><li><a href="components/drawer.html">Drawer</a></li><li><a href="components/alert-dialog.html">AlertDialog</a></li></ul></div><div class="directory-subgroup"><p class="directory-sub">피드백과 로딩</p><ul class="directory-list"><li><a href="components/badge.html">Badge</a></li><li><a href="components/banner.html">Banner</a></li><li><a href="components/toast.html">Toast</a></li><li><a href="components/empty-state.html">EmptyState</a></li><li><a href="components/progress.html">Progress</a></li><li><a href="components/spinner.html">Spinner</a></li><li><a href="components/skeleton.html">Skeleton</a></li></ul></div><div class="directory-subgroup"><p class="directory-sub">레이아웃과 데이터</p><ul class="directory-list"><li><a href="components/top.html">Top</a></li><li><a href="components/row.html">ListRow</a></li><li><a href="components/readout.html">Readout</a></li><li><a href="components/stat-card.html">StatCard</a></li><li><a href="components/card.html">Card</a></li><li><a href="components/divider.html">Divider</a></li><li><a href="components/avatar.html">Avatar</a></li><li><a href="components/link.html">Link</a></li><li><a href="components/kbd.html">Kbd</a></li><li><a href="components/code-block.html">CodeBlock</a></li><li><a href="components/timeline.html">Timeline</a></li><li><a href="components/scroll-area.html">ScrollArea</a></li><li><a href="components/accordion.html">Accordion</a></li><li><a href="components/table.html">Table</a></li></ul></div></div>
+            </section>
+            <section class="directory-card" aria-labelledby="dir-templates">
+              <h3 id="dir-templates">Templates <span class="directory-count">9</span></h3>
+              <ul class="directory-list"><li><a href="templates/index.html">템플릿 개요</a></li><li><a href="templates/intro.html">Intro</a></li><li><a href="templates/drive.html">Drive</a></li><li><a href="templates/logs.html">Logs</a></li><li><a href="templates/settings.html">Settings</a></li><li><a href="templates/system.html">System</a></li><li><a href="templates/recovery.html">6999 Recovery</a></li><li><a href="templates/states.html">Shared States</a></li><li><a href="templates/loading.html">Loading Screen</a></li></ul>
+              <h3 class="directory-card__subhead">도구 · 적용 템플릿</h3>
+              <ul class="directory-list"><li><a href="responsive/">Responsive Lab</a></li><li><a href="../intro/dist/">인트로 템플릿 (intro)</a></li><li><a href="../web/dist/">Carrot Web 슬라이스 (Solid 2 · Drive·Logs·Settings·System)</a></li><li><a href="../web-static/index.html">6999 Recovery 정적 참조 (web-static)</a></li><li><a href="../../packages/brand/preview/index.html">브랜드 보드</a></li></ul>
+            </section>
+          </div>
+          <!-- docs-directory:end -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="tool-foot">
+    <div class="tool-foot__inner">
+      <span>Carrot Web Design System · Live Catalog · Warm Graphite &amp; Ember v1.3</span>
+      <nav class="tool-foot__links" aria-label="참고 문서">
+        <a href="index.html">문서 개요</a>
+        <a href="resources.html">Resources</a>
+        <a href="foundations/tokens.html">Design Tokens</a>
+        <a href="components/index.html">Components</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/tool-chrome.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</body>
+</html>

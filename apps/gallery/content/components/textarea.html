@@ -1,0 +1,26 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Textarea</h1>
+  <p class="doc-lead">여러 줄 텍스트(설정 JSON, SSH 공개키, 원격 지원 메모, APN 입력)를 안전하게 입력하는 멀티라인 필드입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">&lt;textarea&gt;</span><span class="doc-tag">resize: vertical</span><span class="doc-tag">invalid</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>한 줄로 담기 어려운 설정 JSON 가져오기, SSH 키 등록, 진단 메모 입력에 사용합니다.</li>
+    <li>단일 값 입력은 <a href="field.html">Field</a>, 정밀 숫자 조절은 <a href="number-field.html">NumberField</a>를 씁니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Surface</td><td><code>textarea.bg.default/disabled</code>, <code>min-height</code>(64px), <code>padding-x/y</code>, <code>radius</code>(8px)</td><td><code>bg.inset</code> 배경에 세로 리사이즈만 허용합니다.</td></tr>
+        <tr><td>Border &amp; Text</td><td><code>textarea.border.default/hover/focus/invalid</code>, <code>fg.*</code>, <code>font-size</code>, <code>leading</code></td><td>오류 시 <code>textarea.border.invalid</code>와 하단 오류 문구를 함께 표시합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="field.html">Field</a></div>
+</section>

@@ -1,0 +1,371 @@
+{
+  "gettingStarted": [
+    {
+      "slug": "index",
+      "title": "Overview",
+      "summary": "디자인 시스템 개요, 도구·리소스, 가이드라인, 전체 목차"
+    },
+    {
+      "slug": "resources",
+      "title": "Resources",
+      "summary": "Responsive Lab, 라이브 카탈로그, 브랜드 보드, 템플릿과 프로토타입"
+    }
+  ],
+  "foundations": [
+    {
+      "slug": "principles",
+      "title": "Principles",
+      "summary": "Graphite & Ember 원칙과 설계 기준"
+    },
+    {
+      "slug": "color",
+      "title": "Color",
+      "summary": "근백색·근흑색 웜 뉴트럴 표면과 단일 캐럿(ember) 오렌지, 상태색·고대비 규칙"
+    },
+    {
+      "slug": "typography",
+      "title": "Typography",
+      "summary": "Pretendard 자체 호스팅, 13~56px 스케일과 숫자·조판"
+    },
+    {
+      "slug": "tokens",
+      "title": "Design Tokens",
+      "summary": "토큰 이름·CSS 변수·값 검색, 테마와 고대비 값, DTCG 3계층과 빌드"
+    },
+    {
+      "slug": "spacing",
+      "title": "Spacing & Density",
+      "summary": "4px 그리드 간격과 컨트롤 높이에 따른 화면 밀도"
+    },
+    {
+      "slug": "layout",
+      "title": "Layout & Responsive",
+      "summary": "컨테이너 우선 레이아웃, 폭 구간, 레일·하단 내비와 문서 메뉴"
+    },
+    {
+      "slug": "motion",
+      "title": "Motion",
+      "summary": "누름·화면 전환·로딩·주행 대기 배경과 모션 감소 설정"
+    },
+    {
+      "slug": "shape-elevation",
+      "title": "Shape & Elevation",
+      "summary": "4/6/8/12/16px 역할별 라운드 사다리, 3층 그림자(raised·floating·overlay), 그룹 표면과 컨트롤 고도"
+    },
+    {
+      "slug": "icons",
+      "title": "Iconography",
+      "summary": "24px 그리드 자체 SVG, 크기 18/22/26, 배치 규칙"
+    },
+    {
+      "slug": "states",
+      "title": "Interaction States",
+      "summary": "hover, focus, pressed, selected, disabled, invalid, loading 계약"
+    },
+    {
+      "slug": "theming",
+      "title": "Theming",
+      "summary": "다크·라이트 semantic 교체, 고대비 오버레이, FOUC 방지와 CSP"
+    },
+    {
+      "slug": "accessibility",
+      "title": "Accessibility",
+      "summary": "WCAG 2.2 AA 체크리스트, 키보드 계약, 폼 오류와 타깃 크기"
+    },
+    {
+      "slug": "language-bidi",
+      "title": "Language & Bidi",
+      "summary": "ko, en, zh-Hans 조판과 논리 속성, RTL 준비"
+    },
+    {
+      "slug": "content-voice",
+      "title": "Content & Voice",
+      "summary": "짧고 사실적인 UI 문구, 오류 메시지, 로케일과 숫자 표현"
+    }
+  ],
+  "components": [
+    {
+      "slug": "button",
+      "title": "Button",
+      "summary": "주요·보조·위험 행동과 선택 상태"
+    },
+    {
+      "slug": "icon-button",
+      "title": "IconButton",
+      "summary": "접근성 이름과 터치 영역, 설정 코드·주행 요약 대화상자와 토글"
+    },
+    {
+      "slug": "field",
+      "title": "Field",
+      "summary": "라벨, 도움말, 오류, 접미사, 지우기 입력 필드"
+    },
+    {
+      "slug": "select",
+      "title": "Select",
+      "summary": "값 선택을 여는 셀렉트 트리거"
+    },
+    {
+      "slug": "switch",
+      "title": "Switch",
+      "summary": "즉시 적용되는 켜기, 끄기 토글"
+    },
+    {
+      "slug": "segmented",
+      "title": "SegmentedControl",
+      "summary": "하나의 보기나 값을 선택하는 버튼 그룹과 inset 표시"
+    },
+    {
+      "slug": "badge",
+      "title": "Badge",
+      "summary": "상태와 범주를 짧게 표시하는 비대화형 라벨"
+    },
+    {
+      "slug": "top",
+      "title": "Top",
+      "summary": "화면 상단 제목, 부제, 뒤로, 행동 영역"
+    },
+    {
+      "slug": "row",
+      "title": "ListRow",
+      "summary": "설정 목록 행의 아이콘, 텍스트, 값, 스위치 조합"
+    },
+    {
+      "slug": "dialog",
+      "title": "Dialog",
+      "summary": "확인과 편집을 위한 오버레이 패널"
+    },
+    {
+      "slug": "readout",
+      "title": "Readout",
+      "summary": "속도, 센서 숫자와 단위, 메타 표시 타일"
+    },
+    {
+      "slug": "toast",
+      "title": "Toast",
+      "summary": "결과를 짧게 알리는 상태 메시지"
+    },
+    {
+      "slug": "checkbox",
+      "title": "Checkbox",
+      "summary": "전체·일부 선택과 다운로드 파일 종류 선택"
+    },
+    {
+      "slug": "radio",
+      "title": "Radio",
+      "summary": "상호 배타적 단일 선택과 fieldset, legend"
+    },
+    {
+      "slug": "media-controls",
+      "tokenGroup": "media",
+      "title": "MediaControls",
+      "summary": "영상과 리플레이의 재생, 일시정지, 시간 탐색"
+    },
+    {
+      "slug": "slider",
+      "title": "Slider",
+      "summary": "범위 조절과 2.5.7 대체 조작"
+    },
+    {
+      "slug": "tabs",
+      "title": "Tabs",
+      "summary": "설정 상세 패널 전환, 방향키 이동과 선택 상태"
+    },
+    {
+      "slug": "menu",
+      "title": "Menu",
+      "summary": "명령 목록과 위험 항목, 포커스 복귀"
+    },
+    {
+      "slug": "tooltip",
+      "title": "Tooltip",
+      "summary": "짧은 보충 설명과 hover, focus, Esc"
+    },
+    {
+      "slug": "popover",
+      "title": "Popover",
+      "summary": "비모달 오버레이 컨테이너"
+    },
+    {
+      "slug": "progress",
+      "title": "Progress",
+      "summary": "진행률을 알고 있는 작업의 상태 막대"
+    },
+    {
+      "slug": "spinner",
+      "title": "Spinner",
+      "summary": "진행률을 모르는 작업의 대기 표시와 모션 감소 설정"
+    },
+    {
+      "slug": "skeleton",
+      "title": "Skeleton",
+      "summary": "글줄과 미디어 영역, 로딩 지연, 모션 감소와 상태 안내"
+    },
+    {
+      "slug": "banner",
+      "title": "Banner",
+      "summary": "인라인 상태, 주의, 오류 알림"
+    },
+    {
+      "slug": "card",
+      "title": "Card",
+      "summary": "일반 카드와 녹화 카드의 재생 영역, 보조 동작 구분"
+    },
+    {
+      "slug": "divider",
+      "title": "Divider",
+      "summary": "콘텐츠 구분선"
+    },
+    {
+      "slug": "chip",
+      "title": "Chip",
+      "summary": "필터, 선택, 제거 가능한 컴팩트 라벨"
+    },
+    {
+      "slug": "avatar",
+      "title": "Avatar",
+      "summary": "프로필 식별자와 크기, 이니셜 대체"
+    },
+    {
+      "slug": "link",
+      "title": "Link",
+      "summary": "텍스트 내비게이션 링크"
+    },
+    {
+      "slug": "dropdown",
+      "title": "Dropdown Menu",
+      "summary": "트리거와 오버레이 명령 목록, 키보드와 포커스 복귀"
+    },
+    {
+      "slug": "scroll-area",
+      "title": "ScrollArea",
+      "summary": "토큰 스크롤바와 키보드 스크롤 영역"
+    },
+    {
+      "slug": "accordion",
+      "title": "Accordion",
+      "summary": "접기와 펼치기로 긴 설명을 나누는 공개 패널"
+    },
+    {
+      "slug": "table",
+      "title": "Table",
+      "summary": "정렬 가능한 머리글과 숫자 열 맞춤이 있는 데이터 표"
+    },
+    {
+      "slug": "number-field",
+      "title": "NumberField",
+      "summary": "−/+ 버튼과 고정폭 숫자로 정밀 파라미터를 조절하는 수치 입력"
+    },
+    {
+      "slug": "command-palette",
+      "title": "CommandPalette",
+      "summary": "Ctrl/⌘+K로 메뉴, 설정, 주행 기록과 녹화 파일 검색"
+    },
+    {
+      "slug": "breadcrumb",
+      "title": "Breadcrumb",
+      "summary": "L0 → L1 계층 경로를 보여 주는 위치 표시 내비게이션"
+    },
+    {
+      "slug": "empty-state",
+      "title": "EmptyState",
+      "summary": "빈 목록·검색 결과 없음의 이유와 복구 행동을 안내하는 컨테이너"
+    },
+    {
+      "slug": "kbd",
+      "title": "Kbd",
+      "summary": "키보드 단축키와 조합 키를 표시하는 인라인 키캡"
+    },
+    {
+      "slug": "code-block",
+      "title": "CodeBlock",
+      "summary": "터미널·Git 로그·코드 스니펫과 원클릭 복사 헤더"
+    },
+    {
+      "slug": "textarea",
+      "title": "Textarea",
+      "summary": "JSON·SSH 키·지원 메모용 멀티라인 텍스트 입력"
+    },
+    {
+      "slug": "search-field",
+      "title": "SearchField",
+      "summary": "검색 아이콘과 지우기 버튼이 있는 검색 입력"
+    },
+    {
+      "slug": "toggle-group",
+      "title": "ToggleGroup",
+      "summary": "여러 보기 옵션을 독립적으로 켜고 끄는 버튼 그룹"
+    },
+    {
+      "slug": "pagination",
+      "title": "Pagination",
+      "summary": "긴 목록에서 이전·다음 페이지와 현재 위치를 표시하는 내비게이션"
+    },
+    {
+      "slug": "drawer",
+      "title": "Drawer",
+      "summary": "문맥을 유지하며 측면·하단에서 열리는 L2 시트 패널"
+    },
+    {
+      "slug": "alert-dialog",
+      "title": "AlertDialog",
+      "summary": "파괴적 작업 전 명시적 확인을 받는 위험 경고 다이얼로그"
+    },
+    {
+      "slug": "stat-card",
+      "title": "StatCard",
+      "summary": "고정폭 숫자와 변화 상태로 핵심 텔레메트리를 요약하는 지표 카드"
+    },
+    {
+      "slug": "timeline",
+      "title": "Timeline",
+      "summary": "업데이트·주행 이벤트·복구 단계를 시간순으로 보여 주는 목록"
+    }
+  ],
+  "templates": [
+    {
+      "slug": "index",
+      "title": "Templates",
+      "summary": "적용 템플릿 현황과 화면별 문서·라이브 경로 지도"
+    },
+    {
+      "slug": "intro",
+      "title": "Intro",
+      "summary": "최초 설치 환영·언어, 차량, HDA, 주행 제어, 검토·적용 — Solid 2 적용 슬라이스"
+    },
+    {
+      "slug": "drive",
+      "title": "Drive",
+      "summary": "테마별 주행 작업공간, 공통 3버튼 툴바(화면 구성·소리·녹화), Vision 로비·상태, 화면 구성 시트"
+    },
+    {
+      "slug": "logs",
+      "title": "Logs",
+      "summary": "주행 요약과 영상 분석, 구간과 파일 종류 선택 다운로드, 녹화 재생"
+    },
+    {
+      "slug": "settings",
+      "title": "Settings",
+      "summary": "즐겨찾기와 전체 검색, 설정 코드, 항목별 편집과 프로필 관리"
+    },
+    {
+      "slug": "system",
+      "title": "System",
+      "summary": "기기 상태와 유지·관리, 진단·지원, 환경 설정의 작업 순서와 확인 절차"
+    },
+    {
+      "slug": "recovery",
+      "title": "6999 Recovery",
+      "summary": "앱 셸 없이 동작하는 독립 6999 복구 화면과 확인 흐름"
+    },
+    {
+      "slug": "states",
+      "title": "Shared States",
+      "summary": "로딩, 빈 상태, 토스트, 선택 모드, 확인 대화상자, 테마 준비 공통 규칙"
+    },
+    {
+      "slug": "loading",
+      "title": "Loading Screen",
+      "summary": "스켈레톤과 진행 표시로 기다림을 설명하는 로딩 화면 데모"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Popover</h1>
+  <p class="doc-lead">짧은 편집, 확인, 추가 정보를 담는 비모달 오버레이 컨테이너입니다. 모달 차단이 필요하면 Dialog를 사용합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">non-modal overlay</span><span class="doc-tag">focus management</span><span class="doc-tag">floating shadow</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>작은 편집 폼, 추가 정보, 컨텍스트 작업을 현재 흐름을 막지 않고 보여줄 때 사용합니다.</li>
+    <li>결정이 필요하거나 흐름을 차단해야 하면 <a href="dialog.html">Dialog &amp; BottomSheet</a>를 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li>surface 배경, 보더, floating 그림자, 12px 모서리(<code>radius.2xl</code>), 패딩 16px. 제목 16px semibold, 설명 14px muted.</li>
+    <li>화면 경계에 맞춰 위치를 뒤집고, 최대 높이를 넘으면 내부 스크롤합니다.</li>
+    <li>열 때 포커스는 첫 입력/제목으로 이동, 닫힐 때 트리거로 복귀합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>팝오버 안에 조작 요소가 있으면 <code>role="dialog"</code> 또는 비모달 내용에 맞는 구조로 <code>aria-labelledby</code>를 연결합니다.</li>
+    <li>Esc와 바깥 클릭으로 닫되, 저장되지 않은 입력이 있으면 확인 절차를 둡니다. 포커스 트랩은 모달 Dialog에만 적용합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="tooltip.html">Tooltip</a></div>
+</section>

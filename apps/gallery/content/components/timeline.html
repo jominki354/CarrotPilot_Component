@@ -1,0 +1,25 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Timeline</h1>
+  <p class="doc-lead">Git 업데이트 내역, 주행 리플레이 이벤트, 6999 복구 단계처럼 시간 순서가 중요한 기록을 세로 축으로 나열하는 목록입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">&lt;ol&gt;</span><span class="doc-tag">chronological</span><span class="doc-tag">status node</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>System > 업데이트·Git 커밋 이력, Logs > 주행 이벤트 타임라인, 6999 롤백/복구 단계 기록에 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Rail &amp; Node</td><td><code>timeline.line.bg/width</code>, <code>node.size</code>(8px), <code>bg-default/active/success/danger</code></td><td>2px 세로 연결선과 8px 상태 노드. 현재 단계만 <code>accent.bg.default</code>.</td></tr>
+        <tr><td>Content</td><td><code>timeline.title.*</code>, <code>meta.*</code>, <code>desc.*</code>, <code>gap</code>(16px)</td><td>제목 + 시각/커밋 메타(<code>tabular-nums</code>) + 1줄 요약.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="row.html">ListRow</a></div>
+</section>

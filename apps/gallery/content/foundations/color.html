@@ -1,0 +1,50 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Color</h1>
+  <p class="doc-lead">표면은 거의 흰색·거의 검정에 가까운 웜 뉴트럴로 두고, 캐럿(ember) 오렌지는 주 행동과 현재 선택, 링크에 사용합니다. 성공, 주의, 위험은 서로 다른 의미를 갖는 세 상태색으로만 구분하고, 색만으로 상태를 말하지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">OKLCH 출력 · 대비 계산용 hex</span><span class="doc-tag">neutral · carrot · green · amber · red · transparent</span><span class="doc-tag">대비 {{token.contrastPairs}}쌍 × 4 변형 = {{token.contrasts}}건</span><span class="doc-tag">고대비 오버레이</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>역할</h2>
+  <div class="doc-swatches">
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-bg-canvas)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Canvas</span><code class="doc-swatch__token">--cw-bg-canvas</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-bg-surface)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Surface</span><code class="doc-swatch__token">--cw-bg-surface</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-bg-raised)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Raised</span><code class="doc-swatch__token">--cw-bg-raised</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-bg-inset)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Inset</span><code class="doc-swatch__token">--cw-bg-inset</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-accent-bg-default)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Carrot action</span><code class="doc-swatch__token">--cw-accent-bg-default</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-accent-soft-bg)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Ember soft (선택)</span><code class="doc-swatch__token">--cw-accent-soft-bg</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-accent-fg-default)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Carrot text</span><code class="doc-swatch__token">--cw-accent-fg-default</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-status-success-fg)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Success text, icon</span><code class="doc-swatch__token">--cw-status-success-fg</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-status-warning-fg)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Warning text, icon</span><code class="doc-swatch__token">--cw-status-warning-fg</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-status-danger-fg)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Danger text, icon</span><code class="doc-swatch__token">--cw-status-danger-fg</code></div></div>
+    <div class="doc-swatch"><div class="doc-swatch__chip" style="background: var(--cw-focus-ring)"></div><div class="doc-swatch__meta"><span class="doc-swatch__name">Focus ring</span><code class="doc-swatch__token">--cw-focus-ring</code></div></div>
+  </div>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>역할</th><th>Semantic 토큰</th><th>규칙</th></tr></thead>
+      <tbody>
+        <tr><td>표면</td><td><code>bg.canvas / surface / raised / inset</code></td><td>웜 뉴트럴 계층은 명도 차 + 얕은 보더(<code>border.subtle</code>)로 구분. 다크 캔버스 <code>neutral.950</code>(#080707)·표면 <code>neutral.900</code>(#100f0e), 라이트 캔버스 <code>neutral.50</code>(#f7f5f3)·표면 <code>neutral.0</code>(#fdfcfb)로 거의 검정·거의 흰색에 가깝게 두고 그림자만으로 경계를 만들지 않음</td></tr>
+        <tr><td>텍스트</td><td><code>fg.default / muted / subtle</code></td><td>모든 표면(canvas/surface/raised/inset)에서 4.5:1 이상. 라이트 보조 텍스트는 <code>neutral.600/550</code></td></tr>
+        <tr><td>행동</td><td><code>accent.bg.* / accent.fg.default / accent.soft.*</code></td><td>한 화면의 primary는 하나. ember 오렌지는 선택, 주요 CTA, 링크에만. <code>accent.soft.*</code>는 ember 틴트 표면 + ember 텍스트(활성 내비·타일, 약한 버튼)</td></tr>
+        <tr><td>상태</td><td><code>status.success / warning / danger</code></td><td>넓은 배경을 칠하지 않고 배지 텍스트, 배너 아이콘, 오류 텍스트에만 사용. <code>status.*.bg</code>는 표면색 별칭. blue/info 역할 없음</td></tr>
+        <tr><td>주행·시각화</td><td><code>hud.*</code>, <code>stage.*</code>, <code>viz.*</code>, <code>selection.*</code></td><td>HUD/stage는 두 테마 모두 어두운 오버레이 고정값. viz 시리즈 5색은 같은 팔레트(ember·amber·sage·red·neutral)를 테마별 명도로만 조정하고, 그래프는 색과 함께 라벨·형태로 구분</td></tr>
+        <tr><td>반전</td><td><code>bg.inverse / fg.inverse</code></td><td>주변 표면과 밝기를 뒤집는 면에서 함께 사용. 탭 선택에는 <code>accent.soft.*</code> 사용</td></tr>
+        <tr><td>포커스</td><td><code>focus.ring</code>, <code>stage.focus</code></td><td>일반 표면에서는 테마에 맞는 캐럿 색을 쓰고, 영상 위에서는 <code>stage.focus</code>를 씁니다. 배경과 3:1 이상 대비를 유지합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>규칙</h2>
+  <ul>
+    <li>색상 원본은 <a href="tokens.html">토큰 목록</a>에서 확인합니다. 표면과 본문에는 웜 뉴트럴을 쓰고, 성공·주의·위험은 작은 텍스트와 아이콘으로 구분합니다.</li>
+    <li><strong>OKLCH 직접 출력:</strong> 원본은 <code>{colorSpace:"oklch", components, alpha, hex}</code> 구조화 값이고 CSS는 <code>oklch(...)</code>를 출력합니다. 지원 매트릭스(Chromium 120+/Safari 16.4+)가 모두 지원하므로 별도 sRGB fallback/legacy 빌드는 두지 않습니다. <code>hex</code>는 대비 계산, 도구 호환용입니다.</li>
+    <li><strong>테마:</strong> <code>[data-theme="dark|light"]</code>로 semantic 값만 교체하고 component 토큰은 자동 추종합니다. <code>light-dark()</code>는 사용하지 않습니다. <code>[data-contrast="high"]</code>와 <code>prefers-contrast: more</code>에서는 <code>semantic.high.tokens.json</code> 오버레이가 글자와 보더를 더 선명하게 올립니다.</li>
+    <li><strong>대비/가시성:</strong> 텍스트 4.5:1, 큰 텍스트/UI 경계/포커스 3:1. <code>tokens/check.mjs</code>가 semantic 쌍과 컴포넌트 조합 {{token.contrastPairs}}쌍을 4개 변형(dark/light/dark-high/light-high)에서 총 {{token.contrasts}}건 검사합니다. 추가로 경계선(<code>border.default</code>), hover/active/inset, skeleton 대비를 1.05~1.5:1 가시성 하한으로 검사합니다.</li>
+    <li><strong>라이트 모드 보정:</strong> 라이트 캔버스는 <code>neutral.50</code>(#f7f5f3), 표면은 <code>neutral.0</code>(#fdfcfb)로 거의 흰색에 가깝게 두고, <code>border.default</code>를 <code>neutral.350</code>으로 올려 surface/canvas/inset에서 경계가 보이게 했고, <code>bg.hover</code>는 <code>neutral.200</code>, <code>bg.active</code>는 <code>neutral.300</code>, scrim 알파는 0.44로 강화했습니다. <code>fg.subtle</code>은 <code>neutral.550</code>으로 inset에서 AA 4.5:1을 충족합니다.</li>
+    <li><strong>강제 색상:</strong> Windows 고대비(<code>forced-colors: active</code>)에서는 시스템 컬러, 보더, <code>currentColor</code> 아이콘으로 경계를 유지합니다. <code>prefers-contrast: more</code>는 토큰 오버레이로 구현되어 있습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#colorTitle" target="_blank" rel="noopener">라이브 카탈로그 Color 보드<span class="sr-only"> (새 창)</span></a><a href="tokens.html">Design Tokens 구조</a></div>
+</section>

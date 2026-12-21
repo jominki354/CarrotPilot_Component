@@ -1,0 +1,30 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Tabs</h1>
+  <p class="doc-lead">같은 맥락의 여러 보기/패널 중 하나를 선택해 전환합니다. 페이지 내비게이션에는 사용하지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">role=tablist/tab/tabpanel</span><span class="doc-tag">roving tabindex</span><span class="doc-tag">accent.soft</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>설정 상세의 설명, 인기값, 이력처럼 같은 화면에서 관련된 패널을 전환할 때 사용합니다.</li>
+    <li>페이지 간 이동은 내비게이션(레일/바텀 내비/링크)을 사용하고, 탭을 내비게이션처럼 쓰지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ol class="doc-steps">
+    <li><strong>Tablist</strong>: <code>tabs.list.bg</code>(<code>bg.inset</code>) 트랙, 1px 보더(<code>tabs.list.border</code>), 12px 모서리(<code>radius.2xl</code>), 내부 패딩·탭 간격 <code>space.1</code>, 가로 스크롤 가능.</li>
+    <li><strong>Tab</strong>의 최소 높이는 기본 52px(<code>control.height.md</code>), 작은 탭은 44px(<code>control.height.sm</code>)입니다. 선택한 탭은 <code>tabs.tab.bg.selected</code> 배경과 <code>tabs.tab.fg.selected</code> 글자색, <code>tabs.tab.shadow.selected</code> 그림자로 구분합니다.</li>
+    <li><strong>Panel</strong>: 선택된 탭에 연결(<code>aria-controls</code>/<code>aria-labelledby</code>)되고 나머지는 <code>hidden</code>. <code>tabs.panel.bg</code>는 <code>bg.inset</code>을 사용합니다. 모서리는 <code>tabs.panel.radius</code>(8px), 안쪽 여백은 <code>tabs.panel.padding</code>(16px)이며 패널 내부 항목의 간격은 <code>space.3</code>입니다.</li>
+  </ol>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>Tab으로 활성 탭에 진입합니다. 선택한 탭이 사라졌거나 비활성화되면 첫 번째 사용 가능한 탭으로 진입합니다. 좌우 방향키와 Home, End는 사용 가능한 탭 사이에서 이동합니다. Alt와 방향키를 함께 누르면 브라우저의 이동 단축키를 유지합니다.</li>
+    <li>선택 상태는 <code>aria-selected</code>로 알립니다. 탭을 전환한 뒤 Tab 키를 누르면 선택한 패널로 이동합니다. 시스템이 색을 강제로 바꾸는 환경에서도 선택한 탭의 글자 아래에 밑줄이 남습니다.</li>
+    <li>동작 줄이기를 켜면 패널이 즉시 바뀝니다. 평소에는 <code>tabs.panel.enter-duration</code>과 <code>tabs.panel.resize-duration</code>에 맞춰 내용과 높이가 바뀝니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="segmented.html">SegmentedControl</a></div>
+</section>

@@ -1,0 +1,30 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Radio</h1>
+  <p class="doc-lead">여러 선택지 중 하나만 고르는 상호 배타적 선택 컨트롤입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">single choice</span><span class="doc-tag">fieldset/legend</span><span class="doc-tag">44px hit</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>2~5개의 선택지 중 하나를 골라야 할 때(예: 차간 거리 프리셋). 선택지가 더 많거나 라벨이 길면 <a href="select.html">Select</a>를 사용합니다.</li>
+    <li>구간 전송 범위처럼 하나만 고르는 항목에는 Radio를 사용합니다. 다운로드할 파일 종류처럼 여러 개를 함께 고를 수 있으면 <a href="checkbox.html">Checkbox</a>를 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li><code>circle</code>: 22px 둥근 사각(6px 상한, <code>radius.full</code>), 미선택 surface + border.strong, 선택 시 accent 면 + 8px 내부 점(<code>radio.mark.size</code>, <code>radius.sm</code> 2px).</li>
+    <li>그룹은 <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>로 묶고, 각 항목은 44px 이상 히트 영역을 가진 <code>&lt;label&gt;</code>입니다.</li>
+    <li>키보드: Tab으로 그룹 진입, ArrowUp/Down/Left/Right로 선택 이동. 포커스 링은 원에 2px.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>각 선택지에는 <code>label</code>이나 <code>ariaLabel</code>이 필요합니다. 그룹 이름과 개별 선택지 이름을 구분합니다.</li>
+    <li>네이티브 <code>&lt;input type="radio" name="..."&gt;</code>를 사용해 선택 상태와 그룹 관계를 보장합니다.</li>
+    <li>기본 선택값이 있으면 명확히 표시하고, 선택 해제가 필요하면 별도 “선택 안 함” 옵션을 제공합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../../web/dist/#/logs" target="_blank" rel="noopener">로그의 구간 전송에서 파일 범위 확인<span class="sr-only"> (새 창)</span></a><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="segmented.html">SegmentedControl</a></div>
+</section>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrot Web 기능 비교</title>
+<link href="../../packages/brand/fonts.css" rel="stylesheet">
+<link href="../../packages/tokens/dist/tokens.css" rel="stylesheet">
+<script>
+const scheme=matchMedia('(prefers-color-scheme: dark)');
+const useTheme=()=>document.documentElement.dataset.theme=scheme.matches?'dark':'light';
+useTheme();scheme.addEventListener('change',useTheme);
+</script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cw-bg-canvas);color:var(--cw-fg-default);font:var(--cw-text-size-md)/var(--cw-text-leading-normal) var(--cw-text-family);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:86rem;margin:auto;padding:var(--cw-space-5)}
+h1{font-size:var(--cw-text-size-2xl);margin:var(--cw-space-2) 0;letter-spacing:var(--cw-text-tracking-tight)}
+p{margin:var(--cw-space-2) 0;color:var(--cw-fg-muted)}
+a{color:var(--cw-accent-soft-fg);text-underline-offset:var(--cw-space-1);text-decoration-thickness:var(--cw-border-width-thin)}
+nav,form,div,header{display:flex;gap:var(--cw-space-2);align-items:center;flex-wrap:wrap}
+nav{column-gap:var(--cw-space-5)}
+nav a,summary{display:inline-flex;align-items:center;min-height:var(--cw-size-touch);font-size:var(--cw-text-size-sm);font-weight:var(--cw-text-weight-semibold)}
+summary{cursor:pointer}
+summary::after{content:'＋';margin-left:var(--cw-space-2)}
+details[open]>summary::after{content:'−'}
+details ul{margin:0;padding-left:var(--cw-space-5);font-size:var(--cw-text-size-sm)}
+form{margin-top:var(--cw-space-4);border-top:var(--cw-border-width-thin) solid var(--cw-border-default);padding-top:var(--cw-space-3);justify-content:space-between}
+button,input,select{font:inherit;font-size:var(--cw-text-size-sm);color:inherit;background:var(--cw-bg-surface);min-height:var(--cw-size-touch);border:var(--cw-border-width-thin) solid var(--cw-border-default);border-radius:var(--cw-radius-lg);padding:var(--cw-space-2) var(--cw-space-3)}
+button,select{cursor:pointer}button span{font-variant-numeric:tabular-nums;margin-left:var(--cw-space-1)}
+button[aria-pressed=true]{background:var(--cw-accent-bg-default);color:var(--cw-fg-on-accent);border-color:transparent}
+:focus-visible{outline:var(--cw-focus-width) solid var(--cw-focus-ring);outline-offset:var(--cw-space-1)}
+input{width:14rem;min-width:0;flex:auto}
+output{display:block;font-size:var(--cw-text-size-sm);margin-block:var(--cw-space-3);color:var(--cw-fg-muted)}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:var(--cw-text-size-sm);line-height:1.55}
+td,th{text-align:left;vertical-align:top;padding:var(--cw-space-4) var(--cw-space-3);border-bottom:var(--cw-border-width-thin) solid var(--cw-border-subtle)}
+thead th{position:sticky;top:0;background:var(--cw-bg-inset);padding-block:var(--cw-space-3);font-weight:var(--cw-text-weight-semibold)}
+thead th:first-child{width:16%}thead th:nth-child(2){width:10%}thead th:nth-child(3){width:19%}thead th:nth-child(4){width:30%}
+tbody tr{background:var(--cw-bg-surface)}
+tbody tr:hover,tbody tr:focus-within{background:var(--cw-bg-inset)}
+small{display:block;color:var(--cw-fg-muted);font-weight:normal;margin-bottom:var(--cw-space-1)}
+[data-s="미구현"] strong{color:var(--cw-status-danger-fg)}[data-s="일부"] strong{color:var(--cw-status-warning-fg)}[data-s="브라우저"] strong{color:var(--cw-status-success-fg)}
+td:nth-child(3),td:last-child{color:var(--cw-fg-muted)}
+footer{margin:var(--cw-space-5) 0;font-size:var(--cw-text-size-sm)}
+@media(max-width:54rem){
+ main{padding:var(--cw-space-3)}
+ h1{font-size:var(--cw-text-size-xl)}
+ nav{column-gap:var(--cw-space-3)}
+ form div{width:100%}button{flex:auto;padding-inline:var(--cw-space-2)}
+ input{width:9rem}
+ table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr auto;gap:var(--cw-space-3);border:var(--cw-border-width-thin) solid var(--cw-border-subtle);border-radius:var(--cw-radius-lg);margin-bottom:var(--cw-space-3);padding:var(--cw-space-4)}
+ th,td{padding:0;border:0}
+ th[scope=row]{font-size:var(--cw-text-size-md)}
+ td:nth-child(2){align-self:end}
+ td[data-label]{grid-column:1/-1}
+ td[data-label]::before{content:attr(data-label);display:block;color:var(--cw-fg-default);font-weight:var(--cw-text-weight-semibold);font-size:var(--cw-text-size-xs);margin-bottom:var(--cw-space-1)}
+}
+</style>
+<main>
+<h1>Carrot Web 기능 비교</h1>
+<p>openpilot 04c3bc808 기준으로 7000 웹의 49가지 작업을 정리했습니다. 모의 기기에서 화면과 동작을 확인할 수 있습니다. 일부 설정은 이 브라우저에 저장됩니다.</p>
+<nav aria-label="바로가기"><a href="./templates/index.html">템플릿</a><a href="../../apps/web/dist/#/drive?demo=1">모의 주행</a><a href="../../apps/web/dist/#/logs?video=seg-2&amp;analysis=1&amp;at=18">영상 분석</a><a href="../../apps/web/dist/#/settings?panel=fingerprint">설정 코드</a><a href="../../apps/web/dist/#/system">시스템</a><a href="../../apps/intro/dist/#/intro?preview=1">첫 설정</a><a href="./responsive/">기기별 화면</a></nav>
+<details><summary>구현 상태를 나눈 기준</summary><ul><li><b>브라우저</b> 화면에서 직접 조작하고 결과를 확인할 수 있습니다. 저장 범위는 이 브라우저입니다.</li><li><b>모의</b> 예시 데이터나 모의 기기로 작업 순서를 확인할 수 있습니다.</li><li><b>일부</b> 일부 자료나 입력 방식에 제한이 있습니다. 마지막 열에서 범위를 확인하세요.</li></ul></details>
+<form role="search"><div role="group" aria-label="구현 상태"><button type="button" aria-pressed="true" data-state="전체">전체 <span>49</span></button><button type="button" aria-pressed="false" data-state="브라우저">브라우저 <span>12</span></button><button type="button" aria-pressed="false" data-state="모의">모의 <span>31</span></button><button type="button" aria-pressed="false" data-state="일부">일부 <span>6</span></button></div>
+<div><select aria-label="메뉴"><option value="">모든 메뉴</option><option>주행</option><option>로그</option><option>설정</option><option>시스템</option><option>공통</option><option>첫 설정</option></select>
+<input type="search" placeholder="기능이나 작업 검색" aria-label="기능이나 작업 검색"></div></form>
+<output aria-live="polite"></output>
+<table aria-label="이전 버전과 워크스페이스 비교"><thead><tr><th scope="col">기능</th><th scope="col">구현 상태</th><th scope="col">이전 Carrot Web</th><th scope="col">워크스페이스에서 할 수 있는 일</th><th scope="col">확인 범위와 제한</th></tr></thead><tbody><tr data-g="주행" data-s="모의"><th scope="row"><small>주행</small><a href="../../apps/web/dist/#/drive?demo=1">모의 주행과 기본 HUD</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">Vision 영상에 속도와 경로, 주행 상태 표시</td><td data-label="워크스페이스에서 할 수 있는 일">모의 주행이 열리면 상단에서 일시 정지, 표시 모드, 연결 끊김과 재연결을 확인하세요.</td><td data-label="확인 범위와 제한">로컬 영상과 별도로 생성한 신호를 사용합니다. 실제 WebRTC와 차량 신호는 연결하지 않았습니다.</td></tr>
+<tr data-g="주행" data-s="브라우저"><th scope="row"><small>주행</small><a href="../../apps/web/dist/#/drive?panel=layout">화면 구성과 도구</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">가로·세로별 화면 분할, 표시 영역과 비율 지정</td><td data-label="워크스페이스에서 할 수 있는 일">영상이나 지도를 누르면 두 영역과 도구를 그대로 둔 채 주행 전체화면으로 전환합니다. 분할선을 직접 끌거나 화면 구성에서 비율을 조절할 수 있습니다.</td><td data-label="확인 범위와 제한">차량의 웹 설정과 동기화</td></tr>
+<tr data-g="주행" data-s="모의"><th scope="row"><small>주행</small><a href="../../apps/web/dist/#/drive?demo=1">주행 지표와 지도</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">주행 영역에서 실시간 지표나 내비게이션을 선택</td><td data-label="워크스페이스에서 할 수 있는 일">모의 주행에서 지표로 전환해 15·30·60초 그래프를 탐색하세요. 분할 화면의 보조 영역에서는 Mapbox를 선택할 수 있습니다.</td><td data-label="확인 범위와 제한">Carrot Navi 우선 표시와 상태 변화를 재현합니다. 실시간 지도와 MSE 수신은 미연동입니다.</td></tr>
+<tr data-g="주행" data-s="모의"><th scope="row"><small>주행</small><a href="../../apps/web/dist/#/drive?panel=destination">Carrot 내비게이션</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">지도에서 목적지를 정해 기기로 전달</td><td data-label="워크스페이스에서 할 수 있는 일">주행에서 목적지 팝업을 열고 장소를 검색하거나 지도에서 찾습니다. 선택 후 주행을 바로 이어갑니다. 진단·연결에서는 별도 화면으로 열립니다.</td><td data-label="확인 범위와 제한">장소 5개와 예시 지도입니다. 실제 길 안내와 GPS 전송은 없습니다.</td></tr>
+<tr data-g="주행" data-s="일부"><th scope="row"><small>주행</small><a href="../../apps/web/dist/#/drive?demo=1">주행 표시와 음량</a></th><td><strong>일부</strong></td><td data-label="이전 Carrot Web">표시 모드, 음량과 실험 기능</td><td data-label="워크스페이스에서 할 수 있는 일">모의 주행 상단에서 표시 방식을 전환하세요. 모의 주행 버튼을 누르면 음량과 HUD 표시를 바꿀 수 있습니다.</td><td data-label="확인 범위와 제한">표시와 음량 설정은 브라우저에 저장됩니다. 실제 오디오 출력과 실험 메뉴는 제외했습니다.</td></tr>
+<tr data-g="주행" data-s="모의"><th scope="row"><small>주행</small><a href="../../apps/web/dist/#/drive">소리와 녹화</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">스트림 음소거와 화면 녹화 제어</td><td data-label="워크스페이스에서 할 수 있는 일">아래 도구를 펼쳐 소리를 바꾸고 녹화 상태와 상단 표시를 확인하세요.</td><td data-label="확인 범위와 제한">녹화 파일 생성이나 실시간 오디오 수신은 지원하지 않습니다.</td></tr>
+<tr data-g="로그" data-s="브라우저"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs">대시캠과 구간</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">주행 단위로 묶은 폴더와 하위 구간 목록</td><td data-label="워크스페이스에서 할 수 있는 일">제목 옆 메뉴에서 정렬하고 목록 끝까지 내려보세요. 구간을 펼치면 선택 도구를 유지하며 목록 안에서 이동합니다.</td><td data-label="확인 범위와 제한">예시 주행 12건을 사용합니다. 실제 폴더는 읽지 않습니다.</td></tr>
+<tr data-g="로그" data-s="모의"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs">주행 요약</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">한 번의 주행에 속한 여러 구간을 합산</td><td data-label="워크스페이스에서 할 수 있는 일">구간 목록 위 요약 아이콘이나 카드 ⋮에서 엽니다. 구간을 일부만 골라도 주행 전체의 시간, 거리와 운전자 개입이 표시됩니다.</td><td data-label="확인 범위와 제한">일부 이벤트 유형과 신호를 재현했습니다. 실제 로그 집계는 남아 있습니다.</td></tr>
+<tr data-g="로그" data-s="모의"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs?video=seg-2&amp;analysis=1&amp;at=18">영상과 구간 분석</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">영상 플레이어와 리플레이에서 구간 탐색</td><td data-label="워크스페이스에서 할 수 있는 일">영상 ⋮에서 HUD와 분석을 켜세요. 이벤트, 그래프, 전방, 구간 정보를 탐색하고 위쪽 번호로 구간을 바꿀 수 있습니다.</td><td data-label="확인 범위와 제한">원본 HUD 그래픽에 모의 데이터를 공급합니다. 원본 센서와의 프레임 동기화는 남아 있습니다.</td></tr>
+<tr data-g="로그" data-s="모의"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs">구간 전송과 대기열</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">선택한 주행 파일의 범위와 작업 상태 확인</td><td data-label="워크스페이스에서 할 수 있는 일">구간 체크 후 전송에서 파일을 검토하세요. 진행률, 대기 작업, 취소와 재시도, 최근 결과 12건을 확인할 수 있습니다.</td><td data-label="확인 범위와 제한">전송 대상은 웹 설정에 따릅니다. 파일을 외부로 보내지 않습니다.</td></tr>
+<tr data-g="로그" data-s="모의"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs">최근 구간 빠른 전송</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">최근 N개 구간을 수집해 업로드</td><td data-label="워크스페이스에서 할 수 있는 일">로그 제목 옆 ⋮에서 최근 2·5·10개 구간을 선택하고 전송할 파일을 검토하세요.</td><td data-label="확인 범위와 제한">모의 작업 대기열에 추가됩니다.</td></tr>
+<tr data-g="로그" data-s="일부"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs">선택 다운로드</a></th><td><strong>일부</strong></td><td data-label="이전 Carrot Web">단일 파일이나 지정 범위의 묶음 내려받기</td><td data-label="워크스페이스에서 할 수 있는 일">체크한 구간에서 전방 영상·광각 영상·전체 로그를 고릅니다. 받을 수 있는 파일 한 개는 그대로, 여러 개는 파일 목록과 함께 TAR로 받습니다.</td><td data-label="확인 범위와 제한">예시는 전방 MP4와 로그 JSON입니다. 광각 영상이 없는 구간은 안내합니다. 비연속 구간을 그대로 받으려면 이식할 때 기존 시간 범위 API 외의 방법이 필요합니다.</td></tr>
+<tr data-g="로그" data-s="브라우저"><th scope="row"><small>로그</small><a href="../../apps/web/dist/#/logs?filter=screen">화면 녹화</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">녹화 파일 재생·저장·삭제</td><td data-label="워크스페이스에서 할 수 있는 일">녹화 카드에서 날짜, 파일명, 미리보기나 빈 곳을 누르면 재생됩니다. 오른쪽에서 MP4를 받거나 ⋮에서 파일 정보와 삭제를 확인하세요.</td><td data-label="확인 범위와 제한">예시 MP4입니다. 삭제 상태는 현재 탭에만 남습니다.</td></tr>
+<tr data-g="설정" data-s="브라우저"><th scope="row"><small>설정</small><a href="../../apps/web/dist/#/settings">목록과 값 편집</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">기기 설정 카탈로그에서 항목 편집</td><td data-label="워크스페이스에서 할 수 있는 일">5개 카테고리, 25개 그룹에서 설정을 변경하고 즐겨찾기를 확인하세요. 값 가운데를 눌러 숫자를 직접 입력할 수 있습니다.</td><td data-label="확인 범위와 제한">232개 중 기본 행 218개, 세부 12개, 검색 전용 2개입니다. 기본 차량은 215개 행을 표시합니다.</td></tr>
+<tr data-g="설정" data-s="일부"><th scope="row"><small>설정</small><a href="../../apps/web/dist/#/settings/ATC?group=ATC_GENERAL">세부 설정과 가이드</a></th><td><strong>일부</strong></td><td data-label="이전 Carrot Web">항목 설명과 인기값, 변경 이력 보기</td><td data-label="워크스페이스에서 할 수 있는 일">항목 이름을 눌러 설명·인기값·이력 탭을 열고 부모 행에서 세부 설정으로 이동하세요.</td><td data-label="확인 범위와 제한">추가 가이드는 7건입니다. 인기값 분포는 합성 자료입니다.</td></tr>
+<tr data-g="설정" data-s="브라우저"><th scope="row"><small>설정</small><a href="../../apps/web/dist/#/settings?profiles=1">설정 프로필</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">프로필 생성과 옵션 수정, 선택 적용</td><td data-label="워크스페이스에서 할 수 있는 일">추가로 저장한 뒤 설정을 바꾸고 적용을 눌러 차이를 고르세요. ⋮에서 편집·이름 변경·덮어쓰기·삭제를 엽니다. 기본은 삭제할 수 없습니다.</td><td data-label="확인 범위와 제한">기기와 동기화하지 않습니다. 일부 실패 시 해당 항목만 다시 적용할 수 있습니다.</td></tr>
+<tr data-g="설정" data-s="브라우저"><th scope="row"><small>설정</small><a href="../../apps/web/dist/#/settings?panel=fingerprint">설정 코드와 기록</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">설정 코드로 값 비교 및 변경 기록 확인</td><td data-label="워크스페이스에서 할 수 있는 일">설정 제목 옆 정보 아이콘에서 현재 설정과 기준을 비교하거나 새 기준을 저장합니다. 최근 변경과 모의 실행은 펼쳐서 볼 수 있습니다.</td><td data-label="확인 범위와 제한">브라우저에 저장한 기준값과 모의 기기 값을 사용합니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system?panel=info">상태와 기기 정보</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">소프트웨어, 모델, 온도와 기기 정보 조회</td><td data-label="워크스페이스에서 할 수 있는 일">버전과 주행 모델, 부팅 후 경과 시간을 확인하세요. 기기 정보의 전체 복사는 IMEI 일부를 가립니다.</td><td data-label="확인 범위와 제한">기기 식별자와 주소는 예시입니다. 경과 시간은 모의 기기의 부팅 시각을 기준으로 계산합니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/update">업데이트와 Git</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">업데이트 확인·설치, 브랜치 관리와 복구</td><td data-label="워크스페이스에서 할 수 있는 일">업데이트 확인·설치와 자동 업데이트·재부팅 조건을 확인하세요. 고급 Git에서는 선택한 작업에 필요한 옵션만 표시합니다.</td><td data-label="확인 범위와 제한">작업은 세션의 모의 저장소에서만 진행됩니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/models?panel=library">모델 라이브러리</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">주행 모델 선택·검증·재시작</td><td data-label="워크스페이스에서 할 수 있는 일">모델을 검색하고 다운로드, 캐시 관리, 적용과 재시작을 확인하세요. 실패를 선택하면 재시도가 가능합니다.</td><td data-label="확인 범위와 제한">파일이나 모델을 설치하지 않습니다. 캐시 작업은 별도 예시입니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/models?panel=gpu">eGPU 진단</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">GPU 상태 확인과 재시작</td><td data-label="워크스페이스에서 할 수 있는 일">장치 상태를 확인하고 재시작과 실패 복구를 살펴보세요.</td><td data-label="확인 범위와 제한">하드웨어와 연결하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/models?panel=onnx">ONNX 진단</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">영상 추론 상태와 결과 확인</td><td data-label="워크스페이스에서 할 수 있는 일">카메라와 인식 결과를 비교하세요. 차선 설정, 사각지대 설정, 감지 영역 편집, 진단 데이터를 각각 열 수 있습니다.</td><td data-label="확인 범위와 제한">카메라 입력과 실제 추론은 사용하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="브라우저"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/backup">파일 백업과 복원</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">설정을 파일로 내보내고 검토 후 복원</td><td data-label="워크스페이스에서 할 수 있는 일">현재 값을 JSON으로 저장하세요. 파일을 다시 고르고 차이와 제외 항목을 검토해 선택 복원할 수 있습니다.</td><td data-label="확인 범위와 제한">현재 브라우저의 모의 설정이 바뀝니다. 기본 차량에서 백업 가능한 키는 227개입니다.</td></tr>
+<tr data-g="시스템" data-s="일부"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/backup">QR 백업과 복원</a></th><td><strong>일부</strong></td><td data-label="이전 Carrot Web">QR 표시와 읽기, 값 보기와 복사</td><td data-label="워크스페이스에서 할 수 있는 일">QR을 PNG로 저장하고 이미지나 텍스트로 불러오세요. CQR1·2·4를 읽을 수 있습니다.</td><td data-label="확인 범위와 제한">CQR3는 브라우저 Brotli 지원이 필요합니다. 실시간 카메라는 검증하지 않았습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics?focus=upload">업로드 서버</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">서버 주소 저장과 연결 확인</td><td data-label="워크스페이스에서 할 수 있는 일">진단·연결에서 서버 주소를 바꾸고 연결을 확인하세요. 주소를 비우면 기본값으로 돌아갑니다.</td><td data-label="확인 범위와 제한">주소 검사는 브라우저에서 동작합니다. 서버 연결 성공·실패는 모의 결과입니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics/bluetooth">블루투스 리모컨</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">기기 등록과 버튼별 차량 동작 설정</td><td data-label="워크스페이스에서 할 수 있는 일">검색·페어링, B1 자동 연결, 추가 키 학습, 짧게·두 번·길게 매핑, 입력 시험을 확인하세요.</td><td data-label="확인 범위와 제한">물리 버튼과 차량 명령은 연결하지 않았습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics/obd">OBD2 동글과 진단기</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">동글 선택과 차량 진단 데이터 조회</td><td data-label="워크스페이스에서 할 수 있는 일">블루투스에서 BLE 또는 시리얼 동글을 선택한 뒤 진단기에서 고장 코드, PID와 ECU 등 7개 항목을 확인하세요.</td><td data-label="확인 범위와 제한">진단 응답과 타이어 공기압은 예시입니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics/assistant">도우미 연결</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">계정 연결과 권한별 명령 승인</td><td data-label="워크스페이스에서 할 수 있는 일">연결 코드와 만료, 권한 변경, 명령 예시와 정비 요청 확인, 연결 해제를 확인하세요.</td><td data-label="확인 범위와 제한">실제 계정과 마이크는 사용하지 않습니다. 도우미 내부 예시 값만 변경합니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics?focus=ssh-keys">SSH 키 관리</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">키 조회·등록·삭제</td><td data-label="워크스페이스에서 할 수 있는 일">예시 계정을 선택하고 키 검토, 적용과 삭제를 확인하세요.</td><td data-label="확인 범위와 제한">예시만 사용하며 실제 키는 가져오지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics?focus=mapbox-token">Mapbox 설정</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">지도 사용 상태와 토큰 관리</td><td data-label="워크스페이스에서 할 수 있는 일">모의 토큰 설정을 바꾸고 목적지 화면의 상태를 확인하세요.</td><td data-label="확인 범위와 제한">실제 토큰은 필요하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics?focus=system-console">콘솔과 진단 보고서</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">기기 로그 확인과 진단 결과 저장</td><td data-label="워크스페이스에서 할 수 있는 일">예시 콘솔을 열고 진단 보고서를 다운로드하세요.</td><td data-label="확인 범위와 제한">저장되는 보고서에는 실제 로그와 식별자가 없습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics?focus=tmux-send">tmux 캡처와 전송</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">터미널 세션 출력 저장·전송</td><td data-label="워크스페이스에서 할 수 있는 일">캡처한 내용을 검토해 저장하세요. 전송 항목에서 확인과 취소를 살펴보세요.</td><td data-label="확인 범위와 제한">예시 출력만 사용하며 서버로 전송하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/diagnostics?focus=time-sync">시간 동기화</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">기기 시각 확인과 보정</td><td data-label="워크스페이스에서 할 수 있는 일">모의 기기와의 시간 차이와 동기화 결과를 확인하세요.</td><td data-label="확인 범위와 제한">PC와 기기의 시각은 변경하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/terminal">터미널과 원격 지원</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">터미널 명령과 게스트 지원 세션</td><td data-label="워크스페이스에서 할 수 있는 일">예시 명령과 화면 키를 눌러 보고 게스트 참여, 승인·거절, 만료와 종료를 확인하세요.</td><td data-label="확인 범위와 제한">가상 터미널입니다. 실제 명령과 원격 접속은 실행하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/danger">전원과 초기화</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">재부팅·보정 초기화·데이터 삭제 등 8개 작업</td><td data-label="워크스페이스에서 할 수 있는 일">작업별 설명과 확인 단계를 살펴보세요. 실패 모의 실행을 켜면 실패 후 복구도 확인할 수 있습니다.</td><td data-label="확인 범위와 제한">작업 결과만 표시합니다. 기기 전원·영상·로그는 그대로 유지됩니다.</td></tr>
+<tr data-g="시스템" data-s="브라우저"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/">최근 메뉴 복귀</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">마지막 메뉴 또는 지정한 첫 화면으로 시작</td><td data-label="워크스페이스에서 할 수 있는 일">기본 주소로 열면 최근 메뉴가 표시됩니다. 방문 기록이 없으면 설정이 열립니다.</td><td data-label="확인 범위와 제한">첫 화면을 직접 지정하는 옵션은 제외했습니다.</td></tr>
+<tr data-g="시스템" data-s="브라우저"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system?panel=vehicle">차량 선택</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">차량 지문을 지정한 뒤 재시작</td><td data-label="워크스페이스에서 할 수 있는 일">제조사 21개, 차량 342개에서 이름으로 검색하고 선택·취소·적용 후 다시 시작 단계를 확인하세요.</td><td data-label="확인 범위와 제한">브랜치의 차량 목록을 사용합니다. 실제 차량 인식과 재시작은 하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="일부"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/device">기기와 안내서</a></th><td><strong>일부</strong></td><td data-label="이전 Carrot Web">기기 언어·보정·전원과 사용 안내</td><td data-label="워크스페이스에서 할 수 있는 일">콤마 순정 메뉴 다섯 가지 중 기기 정보에서 언어와 보정 상태, 전원 확인창, 19쪽의 안내서를 확인하세요.</td><td data-label="확인 범위와 제한">안내서는 원본 이미지입니다. 인증 문서는 모의 기기에 없습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/device?group=network">네트워크</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">네트워크와 Wi-Fi 상태 조회</td><td data-label="워크스페이스에서 할 수 있는 일">접속 상태, 보안과 신호 세기, IP와 핫스팟 설정을 확인하세요.</td><td data-label="확인 범위와 제한">읽기 전용입니다. 네트워크를 변경하지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/device?group=toggles">주행 기능</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">단위·주행 성향·보조 기능 설정</td><td data-label="워크스페이스에서 할 수 있는 일">미터법과 주행 성향을 바꿔 보고 조건부 기능의 확인 단계를 살펴보세요.</td><td data-label="확인 범위와 제한">브라우저 모의 기기에 저장합니다. 차량 제어에는 반영되지 않습니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/device?group=software">기기 소프트웨어</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">현재 소프트웨어 정보 확인</td><td data-label="워크스페이스에서 할 수 있는 일">기기 버전과 브랜치 정보를 확인하세요. 업데이트 작업은 시스템의 업데이트에서 엽니다.</td><td data-label="확인 범위와 제한">기기 설정 탭은 읽기 전용입니다.</td></tr>
+<tr data-g="시스템" data-s="모의"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/device?group=developer">개발자</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">개발자 옵션과 SSH 키 설정</td><td data-label="워크스페이스에서 할 수 있는 일">ADB 사용 확인창과 취소, SSH 키 관리로 이동하는 경로를 확인하세요.</td><td data-label="확인 범위와 제한">실제 ADB는 실행되지 않습니다. 조이스틱 디버깅은 비활성 상태입니다.</td></tr>
+<tr data-g="시스템" data-s="브라우저"><th scope="row"><small>시스템</small><a href="../../apps/web/dist/#/system/navigation">내비 표시</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">내비게이션 표시와 지도 기본값 지정</td><td data-label="워크스페이스에서 할 수 있는 일">시스템의 내비 표시에서 지도 종류와 테마를 선택하고, 다시 열어 저장된 값을 확인하세요.</td><td data-label="확인 범위와 제한">외부 지도 렌더링은 연결하지 않았습니다.</td></tr>
+<tr data-g="공통" data-s="브라우저"><th scope="row"><small>공통</small><a href="../../apps/web/dist/#/settings">메뉴와 검색</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">주행·차량·설정·도구·로그, 설정 위주의 검색</td><td data-label="워크스페이스에서 할 수 있는 일">주행·로그·설정·시스템 네 메뉴. 전체 검색에서 설정과 프로필, 날짜·구간·파일, 목적지와 리모컨까지 이동</td><td data-label="확인 범위와 제한">실제 기기 기록을 검색 색인에 연결</td></tr>
+<tr data-g="공통" data-s="브라우저"><th scope="row"><small>공통</small><a href="../../apps/web/dist/#/drive">테마와 언어</a></th><td><strong>브라우저</strong></td><td data-label="이전 Carrot Web">웹 환경설정에서 언어와 화면 스타일 관리</td><td data-label="워크스페이스에서 할 수 있는 일">라이트·다크·시스템 테마, 한국어·영어·중국어 간체 전환과 로컬 저장</td><td data-label="확인 범위와 제한">기기 언어·웹 설정 동기화</td></tr>
+<tr data-g="공통" data-s="모의"><th scope="row"><small>공통</small><a href="../../apps/web/dist/#/system">알림과 작업 기록</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">기기 작업 결과·로그와 업데이트 알림</td><td data-label="워크스페이스에서 할 수 있는 일">업데이트나 유지 관리 후 상단 종을 눌러 결과를 확인하세요. 개별·전체 읽음, 관련 화면 이동과 기록 삭제를 지원합니다.</td><td data-label="확인 범위와 제한">최근 20개 작업은 세션에 남고 읽음·삭제 상태는 브라우저에 저장합니다.</td></tr>
+<tr data-g="첫 설정" data-s="모의"><th scope="row"><small>첫 설정</small><a href="../../apps/intro/dist/#/intro?preview=1">처음부터 체험</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">최초 실행 시 차량과 주행 설정 선택</td><td data-label="워크스페이스에서 할 수 있는 일">언어와 차량을 정하고 HDA, 주행 제어, 동의와 검토를 거쳐 보세요.</td><td data-label="확인 범위와 제한">미리보기에서는 실제 기기에 기록하지 않습니다.</td></tr>
+<tr data-g="첫 설정" data-s="일부"><th scope="row"><small>첫 설정</small><a href="../../apps/intro/dist/#/intro/restore?preview=1">백업으로 시작</a></th><td><strong>일부</strong></td><td data-label="이전 Carrot Web">백업을 읽고 최초 설정 복원</td><td data-label="워크스페이스에서 할 수 있는 일">백업 예시를 선택해 파일 검증과 지원 항목 수를 확인하고 검토까지 진행하세요.</td><td data-label="확인 범위와 제한">첫 설정은 파일명과 지원 항목 수만 확인합니다. 값 복원은 시스템의 백업·복원에서 체험하세요.</td></tr>
+<tr data-g="첫 설정" data-s="모의"><th scope="row"><small>첫 설정</small><a href="../../apps/intro/dist/#/intro/review?preview=1&amp;sample=hkg">설정 검토</a></th><td><strong>모의</strong></td><td data-label="이전 Carrot Web">완료 전 입력값 검토와 수정</td><td data-label="워크스페이스에서 할 수 있는 일">현대 차량 예시에서 변경을 누르고 선택을 취소하거나 수정한 뒤 검토로 돌아오세요.</td><td data-label="확인 범위와 제한">예시 초안을 사용합니다. 실제 설정을 저장하지 않습니다.</td></tr></tbody></table>
+<footer>6999 복구 화면과 미니 HUD는 이번 검토에서 제외했습니다. 작업 수는 개발 진척률을 의미하지 않습니다. 기기나 외부 서버에 연결하지 않았습니다.</footer>
+</main>
+<script>
+const all=s=>[...document.querySelectorAll(s)], buttons=all('button'), rows=all('tbody tr'), field=document.querySelector('input'), menu=document.querySelector('select');
+const normal=s=>s.replace(/\s+/g,'').toLowerCase();
+function filter(){
+ const state=buttons.find(b=>b.ariaPressed==='true').dataset.state;
+ for(const row of rows)row.hidden=(menu.value&&menu.value!==row.dataset.g)||(state!=='전체'&&state!==row.dataset.s)||!normal(row.textContent).includes(normal(field.value));
+ const n=rows.filter(r=>!r.hidden).length;
+ document.querySelector('output').textContent=n?n+'개 표시 · 기능 이름을 누르면 해당 화면이 열립니다.':'해당하는 기능이 없습니다. 검색어나 필터를 바꿔 보세요.';
+}
+for(const btn of buttons)btn.onclick=()=>{for(const b of buttons)b.ariaPressed=String(btn===b);filter()};
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+field.oninput=menu.onchange=filter;
+filter();
+</script>
+</html>

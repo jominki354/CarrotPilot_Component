@@ -1,0 +1,31 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Chip</h1>
+  <p class="doc-lead">짧은 라벨, 필터, 선택 상태를 나타내는 컴팩트한 컨트롤입니다. 클릭 가능한 Chip과 정적 태그를 구분합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">filter chip</span><span class="doc-tag">aria-pressed</span><span class="doc-tag">remove button</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>필터 토글(전체/즐겨찾기/카테고리), 선택된 태그 표시, 짧은 범주 라벨에 사용합니다.</li>
+    <li>선택지가 서로 배타적이면 <a href="segmented.html">SegmentedControl</a>, 상태 배지는 <a href="badge.html">Badge</a>를 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li>높이 44px(<code>control.height.sm</code>), 8px 모서리(<code>chip.radius</code> = <code>radius.xl</code>), <code>chip.border-width</code> 보더, 좌우 패딩 12px, 14px medium 텍스트. 즐겨찾기 필터처럼 아이콘이 붙는 칩도 같은 둥근 형태를 씁니다.</li>
+    <li>선택 시 <code>accent.bg.default</code> + <code>fg.on-accent</code>(hover <code>accent.bg.hover</code>, active <code>accent.bg.active</code>), 미선택은 surface + <code>fg.muted</code> + <code>border.strong</code>.</li>
+    <li>제거 버튼이 있는 칩은 별도 <code>button</code>으로 두고 칩 높이 안에서 24px 이상 히트 영역(<code>chip.remove.button-size</code>)을 확보합니다(내부 클릭 전파 방지).</li>
+    <li>제거 버튼은 미선택 칩에서 <code>chip.remove.fg</code>(<code>fg.subtle</code>)·<code>chip.remove.hover-bg</code>(<code>bg.hover</code>), 선택 칩에서 <code>chip.remove.fg-selected</code>(<code>fg.on-accent</code>)·<code>chip.remove.hover-bg-selected</code>(<code>accent.bg.active</code>)를 써서 배경에 따른 <code>×</code> 대비를 유지합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>토글 칩은 <code>aria-pressed</code>로 선택 상태를 노출하고 Space/Enter로 전환합니다.</li>
+    <li>필터 그룹에는 이름을 붙이고, 제거 버튼 라벨은 “비 오는 날 제거”처럼 대상을 명시합니다.</li>
+    <li>선택 상태를 색만으로 표현하지 않고 보더/배경/텍스트 대비를 함께 사용합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="badge.html">Badge</a><a href="segmented.html">SegmentedControl</a></div>
+</section>

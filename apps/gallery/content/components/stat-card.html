@@ -1,0 +1,26 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>StatCard</h1>
+  <p class="doc-lead">주행·기기 텔레메트리 핵심 지표(CPU 온도, 디스크 여유 공간, FPS, 업로드 진행, 6999 상태)를 고정폭 숫자와 변화 상태로 요약하는 타일입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">KPI tile</span><span class="doc-tag">tabular-nums</span><span class="doc-tag">telemetry</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>Drive Insights 요약, System 기기 상태, 6999 복구 상태 카드에서 핵심 숫자 1개를 즉시 판독할 때 사용합니다.</li>
+    <li>값 수신이 끊기거나 무효(stale)이면 <code>0</code> 대신 <code>—</code>와 만료 상태를 표시합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Card</td><td><code>stat-card.bg</code>, <code>border</code>, <code>radius</code>(12px), <code>shadow</code>, <code>padding</code>(16px)</td><td>표면 카드 위에 라벨 → 수치+단위 → 보조 상태 순으로 배치합니다.</td></tr>
+        <tr><td>Value &amp; Delta</td><td><code>stat-card.value.*</code>, <code>unit.*</code>, <code>delta.positive/warning/negative/neutral</code></td><td>수치는 30px <code>tabular-nums</code>, 상태 변화는 텍스트·아이콘으로만 표시합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="readout.html">Readout</a><a href="card.html">Card</a></div>
+</section>

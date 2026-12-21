@@ -1,0 +1,39 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Checkbox</h1>
+  <p class="doc-lead">여러 항목을 독립적으로 선택하거나 해제할 수 있습니다. 부분 선택은 정적 보드에서만 다룹니다.</p>
+  <div class="doc-tags"><span class="doc-tag">checked, indeterminate, disabled</span><span class="doc-tag">44px hit</span><span class="doc-tag">label + desc</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>대시캠 구간처럼 여러 항목을 선택하고 나중에 작업을 실행할 때 사용합니다. 목록 위에 선택 개수를 표시하고, 선택이 없으면 전송과 다운로드를 비활성화합니다.</li>
+    <li>선택 다운로드에서는 구간 목록에서 고른 구간을 그대로 사용합니다. 대화상자에서 <strong>전방 영상</strong>, <strong>광각 영상</strong>, <strong>전체 로그</strong> 중 필요한 항목을 체크합니다. 시작 시각이나 종료 시각을 따로 입력하지 않습니다.</li>
+    <li>‘전체 로그’는 선택한 구간에서 받을 파일의 종류입니다. 주행 전체를 보려면 같은 카드의 주행 요약 아이콘을 누릅니다.</li>
+    <li>즉시 적용되는 단일 기능 토글은 <a href="switch.html">Switch</a>, 상호 배타적 선택은 <a href="radio.html">Radio</a>를 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ol class="doc-steps">
+    <li><strong>Box</strong>: 22px, 6px 모서리(<code>radius.lg</code>), 미선택은 surface + <code>border.strong</code>, 선택은 <code>accent.bg.default</code> + 체크 마크.</li>
+    <li><strong>Label &amp; Description</strong>: 라벨은 클릭 가능한 <code>&lt;label&gt;</code>로 연결하고 설명은 보조 텍스트로 둡니다.</li>
+    <li><strong>Hit area</strong>: 행 전체 높이 최소 44px. 포커스는 박스에 2px 링으로 표시합니다.</li>
+    <li><strong>Disabled</strong>: 배경, 보더, 마크를 낮추고 라벨 색을 subtle로 바꾸며, 사유를 별도 텍스트로 제공합니다.</li>
+  </ol>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>항목 이름은 <code>label</code>로 전달합니다. 구간 선택처럼 이름이 행에 따로 보이면 <code>ariaLabel</code>로 선택 대상을 알려 주세요.</li>
+    <li>일부 항목만 선택한 경우 전체 선택 상자에 <code>indeterminate</code>를 전달합니다. 가로선은 일부 선택, 체크 표시는 전체 선택을 뜻합니다. 일부 선택 상태에서 Space를 누르면 모두 선택합니다.</li>
+    <li>실제 <code>&lt;input type="checkbox"&gt;</code>를 사용해 Space로 토글하고 스크린리더에 선택 상태를 전달합니다.</li>
+    <li>그룹에는 <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code> 또는 <code>role="group"</code>과 이름을 제공합니다.</li>
+    <li>체크박스가 곧 제출 버튼이 되지 않게 하고(즉시 적용은 Switch), 오류는 필드 하단에 텍스트로 안내합니다.</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>Do</h3><ul><li>라벨을 명확한 명사/행동으로</li><li>부분 선택은 “일부 선택됨”처럼 텍스트로도 표현</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>Don't</h3><ul><li>아이콘/색만으로 선택 상태 표현</li><li>비활성 사유를 숨기기</li></ul></div>
+  </div>
+  <div class="doc-links"><a href="../../web/dist/#/logs" target="_blank" rel="noopener">Logs 구간 선택에서 확인<span class="sr-only"> (새 창)</span></a><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a></div>
+</section>

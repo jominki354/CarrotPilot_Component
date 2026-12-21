@@ -1,0 +1,33 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Select</h1>
+  <p class="doc-lead">옵션 목록에서 하나를 고르는 선택 컨트롤입니다. 선택지가 5개 이하이고 즉시 비교가 중요하면 SegmentedControl을 검토합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">single select</span><span class="doc-tag">keyboard listbox</span><span class="doc-tag">disabled</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>선택지가 많거나(5개 이상) 라벨이 길 때 사용합니다. 예: 프로필, 모델, 언어, 단위.</li>
+    <li>즉시 켜고 끄는 이진 설정은 <code>Switch</code>, 소수 선택지 즉시 전환은 <code>SegmentedControl</code>이 더 적합합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ol class="doc-steps">
+    <li><strong>Trigger</strong>: <code>button[role="combobox"]</code> 커스텀 트리거. 현재 선택값과 회전하는 오른쪽 chevron 아이콘(<code>--cw-select-icon-fg</code>)을 표시하며 44px(<code>--cw-select-height-sm</code>) 이상 터치 높이를 보장합니다. <code>triggerLabel</code>로 닫힌 상태에만 짧은 이름을 쓸 수 있습니다. <a href="../../web/dist/#/logs?video=seg-200">로그 재생창</a>은 현재 번호와 전체 개수를 표시하고 메뉴에서 구간별 시각을 보여 줍니다.</li>
+    <li><strong>Top-layer Listbox</strong>: <code>popover="manual"</code> + <code>role="listbox"</code>로 렌더링되어 <code>&lt;dialog&gt;</code> 내부에서도 잘리지 않고, <code>--cw-dropdown-*</code> 토큰과 선택 체크 아이콘(<code>--cw-dropdown-check-fg</code>)을 적용합니다. 하단 공간이 부족하면 자동으로 위로 펼쳐집니다.</li>
+    <li>목록은 버튼 너비에서 시작해 가장 긴 항목과 체크 표시, 스크롤바가 들어갈 만큼 넓어집니다. 화면 가장자리에서 여백을 남기고, 더 긴 문구는 줄을 바꿉니다. 닫힌 버튼도 선택값을 말줄임 없이 표시합니다.</li>
+    <li><strong>States</strong>: default/hover/focus/open/disabled. Popover를 지원하지 않는 브라우저에서는 고정 위치 목록을 사용합니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>ARIA combobox/listbox 패턴(<code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-selected</code>)을 준수합니다.</li>
+    <li>키보드: Tab으로 진입, Space/Enter/ArrowDown으로 열기, ArrowUp/Down/Home/End로 이동, Enter/Space로 선택, Esc로 메뉴만 닫고 트리거에 포커스 복귀.</li>
+    <li>방향키로 이동하면 목록 안에서만 스크롤합니다. 포커스가 밖으로 이동하거나 선택란이 비활성화되면 목록을 닫습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그 Select 보드<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">적용 템플릿<span class="sr-only"> (새 창)</span></a></div>
+</section>

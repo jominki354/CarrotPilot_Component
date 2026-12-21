@@ -1,0 +1,28 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Top</h1>
+  <p class="doc-lead">화면 상단의 제목, 부제, 뒤로 가기, 주요 행동을 담는 헤더입니다. 스크롤 중에도 현재 위치와 맥락을 유지합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">height 64</span><span class="doc-tag">sticky</span><span class="doc-tag">focus ring</span></div>
+</header>
+<section class="doc-section">
+  <h2>제목과 동작</h2>
+  <p>설정 화면은 제목 옆의 <a href="icon-button.html">아이콘 버튼</a>으로 설정 코드를 열고, 오른쪽에는 프로필을 둡니다. 대시캠 분석 패널에는 플레이어에 이미 표시된 제목과 시각을 반복하지 않습니다.</p>
+</section>
+<section class="doc-section">
+  <h2>Anatomy</h2>
+  <ol class="doc-steps">
+    <li><strong>Leading icon button</strong>: 뒤로 가기 등. 논리 속성 <code>inline-start</code>에 배치합니다.</li>
+    <li><strong>Titles</strong>: 제목(<code>top.title.*</code>) + 선택적 부제(<code>top.subtitle.*</code>). 제목은 화면의 h1과 일치시킵니다.</li>
+    <li><strong>Action</strong>: 텍스트 행동(편집 등) 또는 상태 배지. 주요 CTA를 여러 개 두지 않습니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>Behavior &amp; Accessibility</h2>
+  <ul>
+    <li>높이는 64px(<code>--cw-top-height</code> = <code>layout.appbar</code>), 배경 <code>--cw-top-bg</code>, 하단 보더. 스크롤 컨테이너에 <code>scroll-padding-block-start</code>를 주어 포커스가 헤더에 가리지 않게 합니다(2.4.11).</li>
+    <li>뒤로 가기 버튼은 52px 히트 영역과 접근성 이름을 가집니다. 뒤로 갈 곳이 없으면 표시하지 않습니다.</li>
+    <li>긴 제목은 줄바꿈 또는 말줄임 처리하되, 전체 제목은 접근성 이름으로 유지합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그 Top &amp; ListRow 보드<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">적용 템플릿<span class="sr-only"> (새 창)</span></a></div>
+</section>

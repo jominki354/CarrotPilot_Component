@@ -1,0 +1,37 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>EmptyState</h1>
+  <p class="doc-lead">목록이 비어 있거나 검색 결과가 없을 때, 현재 이유와 다음 행동을 짧고 사실적으로 안내하는 빈 상태 컨테이너입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">zero-data</span><span class="doc-tag">recovery action</span><span class="doc-tag">surface</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>대시캠·화면녹화 목록이 비어 있을 때, 설정 검색 결과가 0건일 때, 즐겨찾기나 작업 이력이 없을 때 사용합니다.</li>
+    <li>오류나 장애를 알릴 때는 EmptyState 대신 <a href="banner.html">Banner</a>(위험/경고 톤)와 복구 액션을 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>주행 대기 화면</h2>
+  <p><a href="../../web/dist/#/drive" target="_blank" rel="noopener">주행 화면<span class="sr-only"> (새 창)</span></a>의 대기 영역은 입력에 반응하는 배경을 기본으로 사용합니다. 준비 상태와 가능한 동작은 텍스트와 버튼으로 구분합니다. 모션을 줄여도 안내를 읽고 버튼을 사용할 수 있습니다.</p>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Container</td><td><code>empty-state.bg</code>, <code>border</code>, <code>radius</code>(12px), <code>padding-x/y</code>, <code>gap</code></td><td><code>bg.surface</code> 위에 중앙 정렬하며 과한 일러스트나 장식 그라데이션을 넣지 않습니다.</td></tr>
+        <tr><td>Icon box</td><td><code>empty-state.icon.size</code>(44px), <code>bg</code>, <code>fg</code>, <code>radius</code>(8px)</td><td><code>bg.inset</code> 판 위에 단색 22px SVG 아이콘 1개만 배치합니다.</td></tr>
+        <tr><td>Copy &amp; Action</td><td><code>empty-state.title.*</code>, <code>empty-state.desc.*</code></td><td>제목 1줄 + 이유/안내 1줄 + 필요한 경우에만 보조 버튼 1개(예: 필터 초기화).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>장식 아이콘은 <code>aria-hidden="true"</code>로 숨기고, 검색 결과 없음처럼 동적으로 바뀔 때는 <code>role="status"</code> 또는 <code>aria-live="polite"</code>로 알립니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="banner.html">Banner</a><a href="skeleton.html">Skeleton</a></div>
+</section>

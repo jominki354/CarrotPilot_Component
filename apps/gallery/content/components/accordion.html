@@ -1,0 +1,37 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Accordion</h1>
+  <p class="doc-lead">같은 주제의 보조 설명을 접고 펼쳐 화면 높이를 아낍니다. 트리거 전체가 클릭 영역이고 화살표는 장식으로 숨깁니다.</p>
+  <div class="doc-tags"><span class="doc-tag">details, summary</span><span class="doc-tag">disclosure</span><span class="doc-tag">aria-expanded</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>설정 그룹의 고급 옵션, 정책 설명, 도움말처럼 기본 화면에서 접어 둘 수 있는 보조 내용에 사용합니다.</li>
+    <li>필수 입력이나 오류 메시지는 접지 않습니다. 서로 다른 보기를 전환할 때는 <a href="tabs.html">Tabs</a>, 한 흐름 안에서 설명을 접을 때는 Accordion을 씁니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Container</td><td><code>accordion.bg</code>, <code>border</code>, <code>border-width</code>, <code>radius</code></td><td>표면 배경, 1px 보더, 12px 모서리(<code>radius.2xl</code>), raised 그림자. 항목 사이는 <code>accordion.item.border</code>로 나눕니다.</td></tr>
+        <tr><td>Trigger</td><td><code>accordion.trigger.height</code>(52px), <code>padding-x</code>(16px), <code>padding-y</code>(12px), <code>gap</code>(12px), <code>bg</code>, <code>bg-hover</code>, <code>fg</code>, <code>fg-hover</code>, <code>fg-disabled</code></td><td>제목 전체가 버튼입니다. hover에서 배경과 글자색을 바꾸고, 포커스는 안쪽 2px 아웃라인으로 표시합니다.</td></tr>
+        <tr><td>Icon</td><td><code>accordion.icon.size</code>(18px), <code>fg</code>, <code>duration</code>, <code>ease</code></td><td>열림 상태에서 180도 회전합니다. 모션 감소 설정에서는 즉시 회전합니다.</td></tr>
+        <tr><td>Panel</td><td><code>accordion.panel.bg</code>, <code>fg</code>, <code>size</code>, <code>leading</code>, <code>padding-x</code>, <code>padding-y</code></td><td>설명은 <code>fg.muted</code>, 15px, 행간 1.65. 문단 사이에만 8px 간격을 둡니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>네이티브 <code>&lt;details&gt;</code>와 <code>&lt;summary&gt;</code>를 쓰면 Enter와 Space, 열림 상태 노출을 브라우저가 처리합니다. Kobalte 2 Accordion을 쓸 때는 트리거에 <code>aria-expanded</code>와 <code>aria-controls</code>를 연결합니다.</li>
+    <li>화살표 아이콘은 <code>aria-hidden="true"</code>로 두고, 트리거 제목만으로 펼칠 내용을 설명합니다.</li>
+    <li>접힌 패널 안의 포커스 가능한 요소는 <code>hidden</code> 상태로 두어 탭 순서에서 빠지게 합니다.</li>
+    <li>기본으로 열어 둘 항목은 사용자가 가장 먼저 찾는 것 하나만 엽니다. 모든 항목을 열어 둘 거면 Accordion을 쓰지 않습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그 Accordion 보드<span class="sr-only"> (새 창)</span></a><a href="tabs.html">Tabs</a><a href="../foundations/states.html">Interaction States</a></div>
+</section>

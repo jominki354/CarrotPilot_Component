@@ -1,0 +1,38 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Switch</h1>
+  <p class="doc-lead">이진 설정을 즉시 켜고 끄는 컨트롤입니다. 저장 버튼을 기다리지 않고 변경 즉시 효과가 나타나는 설정에 사용합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">role=switch</span><span class="doc-tag">52×28, thumb 22</span><span class="doc-tag">immediate apply</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>자동 저장, 알림, 기능 온/오프처럼 <strong>즉시 적용</strong>되는 켜기/끄기에 사용합니다.</li>
+    <li>제출 후에만 반영되는 폼 값에는 <code>Checkbox</code> 또는 <code>SegmentedControl</code>이 맞습니다. 주행 중 변경 금지 항목은 스위치를 잠그고 사유를 표시합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>파트</th><th>토큰</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td>Track</td><td><code>switch.track.*</code></td><td>52×28px, off <code>border.strong</code>, on <code>accent.bg.default</code>, 8px 모서리(<code>radius.xl</code>)</td></tr>
+        <tr><td>Thumb</td><td><code>switch.thumb.*</code></td><td>22px, 6px 둥근 모서리(<code>radius.full</code>), off <code>fg.default</code>, on <code>fg.on-accent</code></td></tr>
+        <tr><td>Focus</td><td><code>switch.focus.ring</code></td><td>2px 고대비 링</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>비주얼 트랙은 28px 높이지만 실제 버튼 히트 영역은 최소 44px로 확장합니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>Behavior &amp; Accessibility</h2>
+  <ul>
+    <li><code>role="switch"</code> + <code>aria-checked</code>, 보이는 제목과 같은 문구를 <code>label</code>에 전달합니다. 공용 Switch는 이 값을 <code>aria-label</code>로 사용합니다.</li>
+    <li>Space/Enter로 토글합니다. 비동기 저장 중에는 낙관적 표시 후 실패 시 원복하고 토스트/오류 텍스트로 알립니다.</li>
+    <li>강제 색상 모드에서는 시스템 색으로 트랙의 경계와 손잡이를 표시합니다. 켰을 때와 껐을 때 손잡이 위치도 달라집니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그 Switch 보드<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">설정 적용 템플릿<span class="sr-only"> (새 창)</span></a></div>
+</section>

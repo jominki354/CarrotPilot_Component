@@ -1,0 +1,59 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Content &amp; Voice</h1>
+  <p class="doc-lead">문구는 짧고 사실적으로 씁니다. 사용자가 무엇을 할 수 있는지, 무엇이 일어났는지 먼저 말하고, 과장, 감탄, 이모지, 슬로건식 문장은 쓰지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">ko, en, zh-Hans</span><span class="doc-tag">plain and direct</span><span class="doc-tag">errors with next step</span></div>
+</header>
+<section class="doc-section">
+  <h2>원칙</h2>
+  <ul>
+    <li><strong>행동과 대상을 붙입니다</strong>: “확인” 대신 “설정 저장”, “백업 만들기”처럼 동사와 대상을 함께 씁니다.</li>
+    <li><strong>오류는 원인과 다음 행동을 적습니다</strong>: “연결이 끊어졌습니다. 재연결을 누르세요.”처럼 두 문장 안에 끝냅니다. “문제가 발생했습니다”만 남기지 않습니다.</li>
+    <li><strong>과장과 채움말을 뺍니다</strong>: “완벽한”, “강력한”, “손쉽게” 같은 수식어와 감탄 부호를 쓰지 않습니다.</li>
+    <li><strong>기호로 꾸미지 않습니다</strong>: 라벨 끝 화살표, 가운데 점으로 이어 붙인 메타, 강조용 이모지, 이탤릭을 쓰지 않습니다.</li>
+    <li><strong>같은 말을 반복하지 않습니다</strong>: 제목이 이미 말한 내용을 설명문에서 다시 설명하지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>예시</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>피하기</th><th>쓰기</th></tr></thead>
+      <tbody>
+        <tr><td>앗, 문제가 발생했어요!</td><td>설정을 저장하지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.</td></tr>
+        <tr><td>지금 바로 시작하기 →</td><td>설정 열기</td></tr>
+        <tr><td>강력하고 빠른 완벽한 주행</td><td>차간 거리와 최대 속도는 프로필마다 다릅니다.</td></tr>
+        <tr><td>주행 / 안전 / 표시 / 시스템</td><td>주행, 안전, 표시, 시스템</td></tr>
+        <tr><td>확인</td><td>변경 적용</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>상단 알림 말풍선 문구</h2>
+  <p>앱 바 내부 알림 아이콘 왼쪽에 인라인으로 붙는 콤팩트 말풍선(<code>.app-tip</code>)은 닫기 버튼(×) 없이 한 줄 상태 문구만 표시하고, 누르면 알림 대화상자를 엽니다. 본문 콘텐츠(주행·로그·설정·시스템)를 가리지 않도록 앱 바 내부에 배치하며, 배경은 <code>--cw-accent-bg-default</code>, 글자는 <code>--cw-fg-on-accent</code>를 써서 오른쪽 꼬리 삼각형과 경계선 없이 이어지게 합니다(380px 이하 초소형 폭에서는 자동 숨김).</p>
+  <p>여러 상태가 겹칠 때는 <strong>재부팅 필요 → 업데이트 가능 → 업데이트 완료 → 당근 설정 추가·삭제·변경</strong> 순으로 한 건만 노출합니다.</p>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상황</th><th>키</th><th>한국어</th><th>English</th><th>简体中文</th></tr></thead>
+      <tbody>
+        <tr><td>재부팅 필요</td><td><code>appTipRebootRequired</code></td><td>재부팅 필요</td><td>Reboot required</td><td>需要重启</td></tr>
+        <tr><td>업데이트 있음</td><td><code>appTipUpdateAvailable</code></td><td>업데이트 가능</td><td>Update available</td><td>有可用更新</td></tr>
+        <tr><td>업데이트 완료</td><td><code>appTipUpdateComplete</code></td><td>업데이트 완료</td><td>Update complete</td><td>更新完成</td></tr>
+        <tr><td>당근 설정 항목 추가</td><td><code>appTipSettingsAdded</code></td><td>설정 추가됨</td><td>Settings added</td><td>已添加设置</td></tr>
+        <tr><td>당근 설정 항목 삭제</td><td><code>appTipSettingsRemoved</code></td><td>설정 삭제됨</td><td>Settings removed</td><td>已删除设置</td></tr>
+        <tr><td>당근 설정 변경</td><td><code>appTipSettingsChanged</code></td><td>설정 변경됨</td><td>Settings changed</td><td>已更改设置</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>로케일과 숫자</h2>
+  <ul>
+    <li>한국어 UI는 “합니다”체로 쓰고, 문장 끝 마침표는 도움말과 오류에만 붙입니다. 버튼과 라벨에는 붙이지 않습니다.</li>
+    <li>영어는 sentence case를 쓰고, 중국어 간체는 짧은 동사구로 씁니다. 세 언어 모두 같은 정보 순서를 유지합니다.</li>
+    <li>숫자, 단위, 날짜, 상대 시간은 <code>Intl.NumberFormat</code>, <code>Intl.DateTimeFormat</code>, <code>Intl.RelativeTimeFormat</code>으로 만듭니다. 단위를 문자열에 직접 붙이지 않습니다.</li>
+    <li>타이머, 속도, 거리처럼 빠르게 바뀌는 값은 <code>tnum</code>으로 고정폭 숫자를 쓰고, 단위는 본문보다 작게 둡니다.</li>
+  </ul>
+  <div class="doc-links"><a href="typography.html">Typography</a><a href="language-bidi.html">Language &amp; Bidirectionality</a><a href="../components/banner.html">Banner</a></div>
+</section>

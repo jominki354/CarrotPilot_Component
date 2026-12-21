@@ -1,0 +1,26 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Drawer</h1>
+  <p class="doc-lead">현재 화면 문맥을 유지한 채 측면(데스크톱) 또는 하단(모바일)에서 미끄러져 열리는 L2 시트 패널입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">L2 sheet</span><span class="doc-tag">focus trap</span><span class="doc-tag">responsive</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>Drive 화면 구성 시트, 전역 차량 변경 시트, Settings 항목 자세히 시트, 모바일 문서 메뉴처럼 현재 컨텍스트를 유지한 보조 작업(ADR 0007 L2)에 사용합니다.</li>
+    <li>짧은 파괴적 확인은 <a href="alert-dialog.html">AlertDialog</a>를 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Sheet</td><td><code>drawer.bg</code>, <code>border</code>, <code>radius</code>(16px), <code>shadow</code>(overlay), <code>width</code>(320px), <code>scrim</code></td><td>데스크톱은 우측 슬라이드, 모바일은 하단 시트 + 상단 <code>drawer.handle.bg</code>와 <code>drawer.handle.radius</code>.</td></tr>
+        <tr><td>Header &amp; Footer</td><td><code>drawer.header.*</code>, <code>drawer.footer.*</code></td><td>본문만 스크롤하고 헤더(제목·닫기)와 푸터(적용·취소)를 고정합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="dialog.html">Dialog &amp; BottomSheet</a></div>
+</section>

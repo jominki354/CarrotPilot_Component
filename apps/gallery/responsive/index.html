@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Responsive Lab · Carrot Design System</title>
+  <script>
+    (() => {
+      try {
+        const asked = new URLSearchParams(location.search).get('ui');
+        const saved = localStorage.getItem('cw-tokens-theme');
+        const theme = asked === 'light' || asked === 'dark' ? asked : saved;
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="icon" href="../../../packages/brand/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../packages/tokens/dist/tokens.css">
+  <link rel="stylesheet" href="../../../packages/brand/fonts.css">
+  <link rel="stylesheet" href="../assets/site-chrome.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="docs-topbar">
+    <div class="docs-topbar__left">
+      <a class="docs-brand" href="../index.html">
+        <img class="docs-brand__mark" src="../../../packages/brand/assets/mark/carrot-emblem-square.svg" alt="" width="24" height="24">
+        <span class="docs-brand__name">Carrot Web</span>
+        <span class="docs-brand__sep" aria-hidden="true">/</span>
+        <span class="docs-brand__crumb">Design System</span>
+      </a>
+    </div>
+    <nav class="docs-topbar__nav tool-switch" aria-label="도구 전환">
+      <a href="../index.html">← 문서</a>
+      <span class="tool-switch__divider" aria-hidden="true"></span>
+      <a href="./" aria-current="page">Responsive Lab</a>
+      <a href="../catalog.html">라이브 카탈로그</a>
+      <a href="../../../packages/brand/preview/index.html">브랜드 보드</a>
+    </nav>
+    <div class="docs-topbar__actions">
+      <span class="docs-version">v1.3</span>
+      <button class="docs-theme-btn" data-theme-toggle type="button">라이트로 보기</button>
+    </div>
+  </header>
+
+  <section class="tool-ws-bar" aria-label="도구 보기 전환">
+    <div class="tool-ws-bar__inner">
+      <div class="tool-ws-bar__id">
+        <h1 class="tool-ws-bar__title" id="lab-title">Responsive Lab</h1>
+        <p class="tool-ws-bar__desc">기기 CSS 뷰포트 · 폴드 상태 연속성 · 가로 넘침 검사</p>
+      </div>
+      <div class="tool-tabs" role="tablist" aria-label="Responsive Lab 보기" data-tool-tabs>
+        <button class="tool-tab" type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="true" data-tab="preview">미리보기</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-devices" aria-controls="panel-devices" aria-selected="false" tabindex="-1" data-tab="devices">기기 목록 <span class="tool-tab__count" id="device-count"></span></button>
+        <button class="tool-tab" type="button" role="tab" id="tab-references" aria-controls="panel-references" aria-selected="false" tabindex="-1" data-tab="references">기준 · 출처</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="tool-shell">
+    <div class="tool-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+      <section class="toolbar" id="lab-top" aria-label="검증 설정">
+      <div class="toolbar__row">
+        <div class="field-inline">
+          <label for="target-select">대상 페이지</label>
+          <select class="select" id="target-select" name="target"></select>
+        </div>
+        <div class="field-inline field-inline--grow">
+          <label for="device-select">기기 프리셋</label>
+          <select class="select" id="device-select" name="device"></select>
+        </div>
+        <div class="toolbar__buttons">
+          <button class="btn btn--secondary" id="rotate-btn" type="button" aria-pressed="false">회전</button>
+          <div class="seg" role="group" aria-label="미리보기 테마">
+            <button class="seg__btn" type="button" data-preview-theme="light" aria-pressed="false">라이트</button>
+            <button class="seg__btn" type="button" data-preview-theme="dark" aria-pressed="true">다크</button>
+          </div>
+          <button class="btn btn--secondary" id="reload-btn" type="button">새로고침</button>
+        </div>
+      </div>
+      <div class="toolbar__row toolbar__row--sub">
+        <form class="custom-size" id="custom-form">
+          <span class="custom-size__label">직접 크기</span>
+          <label class="sr-only" for="custom-w">가로 CSS px</label>
+          <input id="custom-w" name="custom-w" type="number" inputmode="numeric" min="120" max="5120" step="1" value="480" required>
+          <span aria-hidden="true">×</span>
+          <label class="sr-only" for="custom-h">세로 CSS px</label>
+          <input id="custom-h" name="custom-h" type="number" inputmode="numeric" min="120" max="2880" step="1" value="800" required>
+          <button class="btn btn--secondary" type="submit">적용</button>
+        </form>
+        <p class="toolbar__hint" id="target-note"></p>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="미리보기와 검사">
+      <div class="workbench__main">
+        <div class="stage-head">
+          <div class="stage-head__title">
+            <strong id="stage-name" tabindex="-1">불러오는 중</strong>
+            <span id="stage-meta"></span>
+          </div>
+          <div class="stage-actions">
+            <span class="zoom-readout" id="zoom-readout"></span>
+            <button class="link-btn" id="zoom-btn" type="button" aria-pressed="false">100%로 보기</button>
+            <button class="link-btn" id="rescan-btn" type="button">다시 검사</button>
+            <a class="link-btn" id="open-target" href="../../../apps/web/dist/#/drive" target="_blank" rel="noopener">새 탭에서 열기</a>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="frame-box" id="frame-box">
+            <iframe id="preview-frame" title="선택한 페이지 미리보기" src="about:blank"></iframe>
+          </div>
+        </div>
+        <div class="fold-bar" id="fold-bar" hidden>
+          <span class="fold-bar__label" id="fold-label">화면 상태</span>
+          <div class="fold-bar__buttons" id="fold-buttons" role="group" aria-label="폴더블 화면 상태"></div>
+          <span class="fold-bar__hint">같은 iframe의 크기만 바꾼다. 페이지는 리로드하지 않는다.</span>
+        </div>
+      </div>
+
+      <aside class="inspector" aria-label="기기 정보와 넘침 검사">
+        <section class="inspector__section">
+          <h2>기기 정보</h2>
+          <dl class="info-list" id="info-list"></dl>
+        </section>
+        <section class="inspector__section">
+          <div class="inspector__head">
+            <h2>넘침 검사</h2>
+            <span class="inspect-state" id="inspect-state">대기</span>
+          </div>
+          <div class="overflow-result is-idle" id="overflow-result" aria-live="polite">페이지를 불러오는 중이다.</div>
+          <ul class="offender-list" id="offender-list"></ul>
+          <p class="inspector__hint">문서의 가로 스크롤 폭과 가용 폭을 비교하고, 오른쪽으로 넘친 요소를 최대 6개 보여 준다.</p>
+        </section>
+        <section class="inspector__section">
+          <h2>검증 메모</h2>
+          <p class="device-note" id="device-note"></p>
+        </section>
+      </aside>
+    </section>
+    </div>
+
+    <section class="tool-panel" id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" hidden>
+      <div class="tool-panel__head" id="devices">
+        <div class="tool-panel__head-main">
+          <h2 id="devices-title">기기 · 물리 크기 조사</h2>
+          <p>기기 이름을 누르면 미리보기 탭으로 바로 전환해 해당 뷰포트를 검사합니다.</p>
+        </div>
+      </div>
+      <div class="filters" id="table-filters" role="group" aria-label="기기 그룹 필터"></div>
+      <div class="table-wrap" role="region" aria-label="기기·물리 크기 조사 표" tabindex="0">
+        <table class="device-table">
+          <thead>
+            <tr>
+              <th scope="col">기기 · 상태</th>
+              <th scope="col">그룹</th>
+              <th scope="col">CSS 뷰포트</th>
+              <th scope="col">DPR</th>
+              <th scope="col">패널 px</th>
+              <th scope="col">화면</th>
+              <th scope="col">PPI</th>
+              <th scope="col">근거</th>
+              <th scope="col">비고</th>
+            </tr>
+          </thead>
+          <tbody id="device-table-body"></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="table-foot"></p>
+    </section>
+
+    <section class="tool-panel" id="panel-references" role="tabpanel" aria-labelledby="tab-references" hidden>
+      <div class="tool-panel__head" id="references">
+        <div class="tool-panel__head-main">
+          <h2 id="references-title">기준과 출처</h2>
+          <p>레이아웃 전환은 Material 3 다섯 폭 구간을 기준으로 삼으며, 기기 프리셋은 이 구간과 실제 화면 폭의 경계를 검증하는 용도입니다.</p>
+        </div>
+      </div>
+      <div class="breakpoint-grid" id="breakpoint-list"></div>
+      <ul class="source-list" id="source-list"></ul>
+      <p class="table-foot">한계: 이 페이지의 iframe 프리셋은 CSS 뷰포트, DPR 표시, 테마, 오버레이 스크롤바, 리사이즈 연속성을 검사한다. 실제 UA, <code>hover</code>·<code>pointer</code> 미디어 쿼리, iOS WebKit·MSE, Android WebView, 소프트 키보드·세이프 에어리어, 폴드 힌지 각도는 Playwright·실기기에서 따로 확인해야 한다. 같은 날 공개된 신형 기기의 CSS 값은 One UI 화면 확대 설정과 브라우저 버전에 따라 ±1~2px 또는 그 이상 달라질 수 있다.</p>
+    </section>
+  </main>
+
+  <footer class="tool-foot">
+    <div class="tool-foot__inner">
+      <span>Carrot Web Design System · Responsive Lab · <span id="footer-counts">프리셋 불러오는 중</span></span>
+      <nav class="tool-foot__links" aria-label="참고 문서">
+        <a href="../index.html">문서 개요</a>
+        <a href="../resources.html">Resources</a>
+        <a href="../templates/index.html">템플릿</a>
+        <a href="./devices.md">기기 조사 노트</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/tool-chrome.js" defer></script>
+  <script src="responsive.js" defer></script>
+</body>
+</html>

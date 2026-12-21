@@ -1,0 +1,130 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Motion</h1>
+  <p class="doc-lead">모션은 상태 변화의 인과를 설명할 때만 씁니다. 위치와 투명도만 움직이고, 감소 모션 설정에서는 즉시 전환합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">transform, opacity</span><span class="doc-tag">reduced motion</span><span class="doc-tag">{{value.motion.duration.micro}}~{{value.motion.duration.slower}}</span></div>
+</header>
+<section class="doc-section">
+  <h2>5단계 뎁스(D0~D4) 모션 체계</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>뎁스</th><th>계층</th><th>대상</th><th>표준 규칙</th></tr></thead>
+      <tbody>
+        <tr><td><code>D0</code></td><td>글로벌 환경</td><td>라이트↔다크 테마</td><td><code>startViewTransition</code> <code>root</code> 크로스페이드(<code>slow {{value.motion.duration.slow}}</code>), <code>scrollbar-gutter: stable</code></td></tr>
+        <tr><td><code>D1</code></td><td>상위 메뉴</td><td>주행·로그·설정·시스템</td><td>본문은 즉시 바꾸고 레일·하단 메뉴의 <code>SlidingIndicator</code>만 이동합니다(<code>base {{value.motion.duration.base}} · ease.enter</code>). 로그 카드를 포함해 목록을 처음 그릴 때 페이드를 넣지 않습니다.</td></tr>
+        <tr><td><code>D2</code></td><td>하위 뎁스 Push/Pop · 사이드바</td><td>시스템 작업·리플레이·모바일 설정 2단계</td><td>100% 불투명 시트 Push/Pop (<code>cw-main</code> 스코프드 View Transition <code>slow {{value.motion.duration.slow}}</code> · 모바일 설정 <code>.cw-drill-host</code> <code>nav {{value.motion.duration.nav}}</code>, 단일 <code>ease.enter</code>, 반투명 잔상 없음), 데스크톱 사이드바 <code>&lt;SlidingIndicator&gt;</code></td></tr>
+        <tr><td><code>D3</code></td><td>오버레이·탭</td><td>Dialog, SelectField, Toast, Tabs</td><td>정중앙 Dialog/Toast 열림(<code>slow {{value.motion.duration.slow}}</code>)+닫힘(<code>base {{value.motion.duration.base}} · standard</code>, 닫힘 중 콘텐츠 유지), <code>SelectField</code> 탑레이어 팝오버, <code>0fr↔1fr</code> 조건부 행 접힘, Tabs <code>&lt;SlidingIndicator&gt;</code></td></tr>
+        <tr><td><code>D4</code></td><td>컨트롤·마이크로</td><td>Segmented, Button, Switch, Row</td><td>Segmented <code>&lt;SlidingIndicator&gt;</code>, Hover(<code>fast {{value.motion.duration.fast}}</code>), Press(<code>micro {{value.motion.duration.micro}} · scale.press</code>), 넛지(<code>{{value.motion.offset.nudge}}</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>토큰</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>토큰</th><th>값</th><th>용도</th></tr></thead>
+      <tbody>
+        <tr><td><code>motion.duration.instant</code></td><td>{{value.motion.duration.instant}}</td><td>즉시 반영해야 하는 상태 변경</td></tr>
+        <tr><td><code>motion.duration.micro</code></td><td>{{value.motion.duration.micro}}</td><td>버튼·세그먼트·탭 눌림(<code>:active</code>) 촉각 피드백</td></tr>
+        <tr><td><code>motion.duration.fast</code></td><td>{{value.motion.duration.fast}}</td><td>hover, 색과 배경 전환, 메뉴 진입</td></tr>
+        <tr><td><code>motion.duration.base</code></td><td>{{value.motion.duration.base}}</td><td>토스트, 팝오버, 진행 바, 스위치 썸, 일반 전환</td></tr>
+        <tr><td><code>motion.duration.slow</code></td><td>{{value.motion.duration.slow}}</td><td>시트, 다이얼로그 진입, 테마 크로스페이드, 패널 변화</td></tr>
+        <tr><td><code>motion.duration.nav</code></td><td>{{value.motion.duration.nav}}</td><td>모바일 2단계 드릴다운 듀얼 페인 GPU 슬라이드</td></tr>
+        <tr><td><code>motion.duration.slower</code></td><td>{{value.motion.duration.slower}}</td><td>큰 표면 전환, 긴 레이아웃 변화</td></tr>
+        <tr><td><code>motion.ease.standard</code></td><td><code>{{value.motion.ease.standard}}</code></td><td>일반 전환</td></tr>
+        <tr><td><code>motion.ease.emphasized</code></td><td><code>{{value.motion.ease.emphasized}}</code></td><td>다이얼로그·시트 등 집중을 끄는 감속 진입</td></tr>
+        <tr><td><code>motion.ease.spring</code></td><td><code>{{value.motion.ease.spring}}</code></td><td>스위치 썸·토스트 등 짧은 탄성 피드백</td></tr>
+        <tr><td><code>motion.ease.enter / exit</code></td><td>decelerate, accelerate</td><td>진입, 종료</td></tr>
+        <tr><td><code>motion.ease.linear</code></td><td>{{value.motion.ease.linear}}</td><td>스피너, shimmer, 반복 이동</td></tr>
+        <tr><td><code>motion.scale.press</code></td><td><code>{{value.motion.scale.press}}</code></td><td>인터랙티브 컨트롤 <code>:active</code> 촉각 눌림 축소</td></tr>
+        <tr><td><code>motion.scale.dialog</code></td><td><code>{{value.motion.scale.dialog}}</code></td><td>다이얼로그·시트 열림/닫힘 미세 스케일 전환</td></tr>
+        <tr><td><code>motion.offset.enter</code></td><td><code>{{value.motion.offset.enter}}</code></td><td>진입·퇴장 모션 이동 거리</td></tr>
+        <tr><td><code>motion.offset.nudge</code></td><td><code>{{value.motion.offset.nudge}}</code></td><td>드릴다운 화살표·뒤로가기 아이콘 호버 방향 힌트</td></tr>
+        <tr><td><code>motion.loading.spin / shimmer / pulse / indeterminate</code></td><td>{{value.motion.loading.spin}} / {{value.motion.loading.shimmer}} / {{value.motion.loading.pulse}} / {{value.motion.loading.indeterminate}}</td><td>Spinner, Skeleton, 주기 표시, 진행률 미상 바</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>적용 규칙</h2>
+  <ul>
+    <li>이동과 페이드는 <code>transform</code>과 <code>opacity</code>를 우선 사용합니다. 공용 <a href="../components/progress.html">ProgressBar</a>는 전달받은 값과 최댓값의 비율을 막대 너비로 표시합니다.</li>
+    <li>hover는 배경색·테두리색·글자색만 빠르게 바꾸고, 눌림(<code>:active</code>)에는 <code>motion.scale.press</code>({{value.motion.scale.press}})와 <code>motion.duration.micro</code>({{value.motion.duration.micro}})로 짧은 촉각 피드백만 줍니다. 카드나 버튼을 확대하지 않습니다.</li>
+    <li>테마(라이트/다크) 전환에 <code>* { transition: ... !important }</code> 전역 보간을 쓰지 않습니다. <code>document.startViewTransition()</code> 점진적 향상과 공용 <code>::view-transition-old/new(root)</code> 크로스페이드만 사용합니다.</li>
+    <li>정적 상태 선택자(<code>[aria-pressed="true"]</code>, <code>[data-active="true"]</code>)에 CSS <code>animation</code>을 걸지 않습니다. 마운트·그룹 전환마다 이미 켜진 요소가 반복 재생되므로 상태 전환은 <code>transition</code>으로만 처리합니다.</li>
+    <li><strong>반응형 모션 분기(Adaptive Motion)</strong>: 좁은 화면(<code>&lt; 820px</code>)에서는 2단계 드릴다운·하위 라우트(<code>.cw-drill-host</code> 듀얼 페인 및 <code>/logs/trips/:id</code>, <code>/system/:task</code>, <code>/logs/replay/:segment</code>의 <code>cw-main</code> View Transition)에 100% 불투명 Push/Pop 가로 슬라이드를 적용합니다. 반면 넓은 PC 화면(<code>&gt;= 820px</code>)에서는 고정 크롬(앱 바·레일·사이드바)과의 이질감을 막기 위해 페이지·하위 라우트 가로 슬라이드를 끄고 즉시 전환하며, <code>SlidingIndicator</code>·다이얼로그·드롭다운·버튼 눌림 등 국소 마이크로 인터랙션에만 모션을 집중합니다.</li>
+    <li>전체 페이지(상위 라우트·설정 본문)에는 <code>opacity: 0</code> 진입 애니메이션을 걸지 않고(빈 화면 번쩍임 방지), <code>html { scrollbar-gutter: stable }</code>로 스크롤바 유무에 따른 가로 흔들림을 막습니다. 스티키 바에는 <code>backdrop-filter</code> 대신 불투명 표면 토큰(<code>bg.canvas</code>)을 써 컴포지터 깜박임을 방지합니다. 모션은 실제 새로 나타나는 오버레이(다이얼로그·토스트·탭 패널)와 컨트롤 피드백에만 집중합니다.</li>
+    <li>스크롤 연속성: 데스크톱 그룹 전환이나 모바일 드릴다운 진입 시 본문을 즉시 상단(<code>scrollTo(0, 0)</code>)으로 맞추고, 모바일 뒤로가기 시에는 직전 목록의 스크롤 위치를 복원합니다. 상세 시트 열기·닫기 등 화면 내부 쿼리 <code>navigate()</code>에는 반드시 <code>{ scroll: false }</code>를 명시하고, 동일 화면의 하위 파라미터는 옵셔널 라우트(<code>settings/:category?</code>)로 통합해 불필요한 페이지 재마운트를 막습니다.</li>
+    <li>오버레이(다이얼로그·시트·토스트)는 열릴 때(<code>slow {{value.motion.duration.slow}} · emphasized/spring</code>)뿐 아니라 닫힐 때도 <code>@starting-style</code> + <code>allow-discrete</code>로 <code>motion.duration.base</code>({{value.motion.duration.base}}) · <code>motion.ease.standard</code> 퇴장 전환을 적용합니다. 닫히는 동안 내부 데이터가 <code>null</code>이 되어도 직전 콘텐츠를 유지해 빈 띠로 찌그러지지 않게 하고, 조건부 행이 있는 모달은 상단 고정 축 + <code>grid-template-rows: 0fr ↔ 1fr</code> 접힘으로 조작 버튼 흔들림을 막습니다.</li>
+    <li><code>&lt;SlidingIndicator&gt;</code>는 <code>Dialog</code>의 <code>scale({{value.motion.scale.dialog}})</code> 열림 중 좌표 오차를 막기 위해 <code>getBoundingClientRect()</code>의 결과를 <code>offsetWidth</code>·<code>offsetHeight</code>로 구한 배율에 맞게 보정하며, 공용 Read→Write 배치 스케줄러로 다수의 컨트롤이 한 번에 마운트되어도 강제 리플로우를 1회로 묶습니다.</li>
+    <li>열림 상태에 따라 화살표를 회전할 때는 <code>transform</code>과 <code>motion.duration.base</code>를 쓰고, 회전축이 흔들리지 않게 아이콘 크기를 고정합니다.</li>
+    <li>반복 모션은 로딩 표시에만 씁니다. 배지, 점, 아이콘을 맥박 뛰게 하지 않습니다.</li>
+    <li>스위치 썸, 스피너, 진행 바처럼 상태를 나타내는 짧은 모션은 <code>prefers-reduced-motion</code>에서도 의미가 남도록 정적 표현을 함께 둡니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>감소 모션</h2>
+  <p><code>prefers-reduced-motion: reduce</code>에서 일반 전환 시간은 0ms입니다. 로딩 상태는 움직임 없이도 알 수 있게 표시합니다.</p>
+  <ul>
+    <li>주행 대기 화면의 기본 배경은 입력에 반응합니다. 모션 감소 설정에서는 배경 애니메이션을 멈추고, 탭이 숨겨진 동안에도 프레임을 요청하지 않습니다. 대기 상태와 가능한 동작은 배경과 별도로 표시합니다.</li>
+    <li>Spinner는 회전을 멈추고 진행 상태를 문장으로 알립니다.</li>
+    <li>Skeleton shimmer는 정적 <code>skeleton.bg</code> 톤으로 바뀝니다.</li>
+    <li>Indeterminate progress는 애니메이션 없이 40% 폭 바로 표시합니다.</li>
+    <li>그 밖의 전환은 즉시 적용됩니다.</li>
+  </ul>
+  <div class="doc-links"><a href="states.html">Interaction States</a><a href="layout.html">Layout &amp; Responsive</a><a href="../components/progress.html">Progress</a></div>
+</section>
+<section class="doc-section">
+  <h2>라이브 모션 데모</h2>
+  <p>실제 토큰(<code>--cw-motion-duration-nav</code>, <code>--cw-motion-ease-emphasized</code>, <code>--cw-motion-scale-press</code>, <code>--cw-motion-offset-nudge</code>)으로 동작하는 D2 드릴다운과 D4 촉각 피드백을 직접 눌러 확인할 수 있습니다.</p>
+  <style>
+    .motion-demo-grid { display: grid; gap: var(--cw-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .motion-demo-card { display: grid; gap: var(--cw-space-3); padding: var(--cw-space-4); background: var(--cw-bg-surface); border: var(--cw-border-width-thin) solid var(--cw-border-subtle); border-radius: var(--cw-radius-2xl); box-shadow: var(--cw-shadow-raised); }
+    .motion-demo-card__title { margin: 0; font-size: var(--cw-text-size-xs); font-weight: var(--cw-text-weight-semibold); color: var(--cw-fg-muted); }
+    .motion-drill-stage { position: relative; display: grid; min-height: 148px; overflow: clip; border: var(--cw-border-width-thin) solid var(--cw-border-subtle); border-radius: var(--cw-radius-xl); background: var(--cw-bg-canvas); }
+    .motion-drill-pane { grid-area: 1 / 1; min-width: 0; display: grid; align-content: center; justify-items: start; gap: var(--cw-space-2); padding: var(--cw-space-4); background: var(--cw-bg-canvas); transition: transform var(--cw-motion-duration-nav) var(--cw-motion-ease-emphasized), filter var(--cw-motion-duration-nav) var(--cw-motion-ease-emphasized); }
+    .motion-drill-pane--back { z-index: 1; transform: translate3d(0, 0, 0); }
+    .motion-drill-pane--front { z-index: 2; transform: translate3d(100%, 0, 0); box-shadow: none; }
+    .motion-drill-stage[data-open="true"] .motion-drill-pane--back { transform: translate3d(-26%, 0, 0); filter: brightness(0.88); }
+    .motion-drill-stage[data-open="true"] .motion-drill-pane--front { transform: translate3d(0, 0, 0); box-shadow: var(--cw-shadow-overlay); }
+    .motion-demo-btn { display: inline-flex; align-items: center; gap: var(--cw-space-2); min-height: var(--cw-control-height-sm); padding-inline: var(--cw-space-3); background: var(--cw-bg-surface); color: var(--cw-fg-default); border: var(--cw-border-width-thin) solid var(--cw-border-default); border-radius: var(--cw-radius-xl); font-size: var(--cw-text-size-xs); font-weight: var(--cw-text-weight-medium); cursor: pointer; transition: background-color var(--cw-motion-duration-fast) var(--cw-motion-ease-standard), transform var(--cw-motion-duration-micro) var(--cw-motion-ease-standard); }
+    .motion-demo-btn:hover { background: var(--cw-bg-hover); }
+    .motion-demo-btn:active { transform: scale(var(--cw-motion-scale-press)); }
+    .motion-demo-btn__arrow { display: inline-block; transition: transform var(--cw-motion-duration-fast) var(--cw-motion-ease-standard); }
+    .motion-demo-btn:hover .motion-demo-btn__arrow--next { transform: translateX(var(--cw-motion-offset-nudge)); }
+    .motion-demo-btn:hover .motion-demo-btn__arrow--back { transform: translateX(calc(-1 * var(--cw-motion-offset-nudge))); }
+    .motion-demo-btn:focus-visible { outline: var(--cw-focus-width) solid var(--cw-focus-ring); outline-offset: var(--cw-focus-offset); }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-drill-pane, .motion-demo-btn, .motion-demo-btn__arrow { transition: none; }
+      .motion-demo-btn:active, .motion-demo-btn:hover .motion-demo-btn__arrow { transform: none; }
+    }
+  </style>
+  <div class="motion-demo-grid">
+    <div class="motion-demo-card">
+      <p class="motion-demo-card__title">D2 · 듀얼 페인 GPU Push/Pop ({{value.motion.duration.nav}})</p>
+      <div class="motion-drill-stage" id="motionDemoDrill" data-open="false">
+        <div class="motion-drill-pane motion-drill-pane--back">
+          <strong>1단계 · 그룹 목록</strong>
+          <button type="button" class="motion-demo-btn" data-drill-open="true">
+            <span>상세로 진입</span><span class="motion-demo-btn__arrow motion-demo-btn__arrow--next" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="motion-drill-pane motion-drill-pane--front" inert>
+          <strong>2단계 · 세부 설정</strong>
+          <button type="button" class="motion-demo-btn" data-drill-open="false">
+            <span class="motion-demo-btn__arrow motion-demo-btn__arrow--back" aria-hidden="true">‹</span><span>목록으로 복귀</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="motion-demo-card">
+      <p class="motion-demo-card__title">D4 · 촉각 눌림 ({{value.motion.duration.micro}} · {{value.motion.scale.press}}) · 방향 넛지 ({{value.motion.offset.nudge}})</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--cw-space-2);align-items:center;">
+        <button type="button" class="motion-demo-btn">눌러보기 (Press {{value.motion.scale.press}})</button>
+        <button type="button" class="motion-demo-btn"><span>다음</span><span class="motion-demo-btn__arrow motion-demo-btn__arrow--next" aria-hidden="true">›</span></button>
+        <button type="button" class="motion-demo-btn"><span class="motion-demo-btn__arrow motion-demo-btn__arrow--back" aria-hidden="true">‹</span><span>이전</span></button>
+      </div>
+    </div>
+  </div>
+</section>

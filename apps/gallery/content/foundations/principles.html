@@ -1,0 +1,30 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Principles</h1>
+  <p class="doc-lead">Carrot Web 디자인 시스템은 주행 중에도 한눈에 읽히는 계기판을 기준으로 합니다. 장식을 줄이고, 표면과 위계로 정보를 나누며, 색은 의미가 있을 때만 씁니다.</p>
+  <div class="doc-tags"><span class="doc-tag">Warm Graphite &amp; Ember v1</span><span class="doc-tag">2026-12-18</span></div>
+</header>
+<section class="doc-section">
+  <h2>다섯 가지 기준</h2>
+  <ol class="doc-steps">
+    <li><strong>한눈에 읽기</strong>: 운전자가 시선을 오래 두지 않아도 현재 상태와 다음 행동을 구분할 수 있어야 합니다. 큰 숫자, 짧은 라벨, 분명한 대비를 먼저 봅니다.</li>
+    <li><strong>조용한 기본값</strong>: 표면, 텍스트, 경계는 그래파이트 무채색을 씁니다. 색은 행동과 현재 선택을 가리킬 때만 등장합니다.</li>
+    <li><strong>하나의 강조색</strong>: 캐럿 오렌지는 primary 버튼, 선택된 컨트롤, 링크, 현재 위치 표시에만 씁니다. 성공, 주의, 위험은 배지 텍스트, 배너 아이콘, 오류 문구처럼 작은 표시에만 사용합니다.</li>
+    <li><strong>말로 하는 상태</strong>: 상태를 색만으로 전달하지 않습니다. 텍스트, 아이콘, 형태(채움, 테두리, 반전)를 함께 씁니다.</li>
+    <li><strong>손에 잡히는 크기</strong>: 터치 타깃은 최소 44px, 포인터 타깃은 24px 이상을 유지하고, 컨트롤 높이와 글자 크기는 토큰 스케일 안에서만 고릅니다.</li>
+  </ol>
+</section>
+<section class="doc-section">
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>장식용 그라디언트, 유리 효과, 빛나는 강조선, 그림자만으로 만든 경계를 쓰지 않습니다.</li>
+    <li>의미 없는 상태 점, 아이콘 타일, 캡션 눈썹 라벨 같은 관습적 장식을 반복하지 않습니다.</li>
+    <li>한 화면에 primary 행동을 두 개 이상 두지 않습니다.</li>
+    <li>토큰 밖의 임의 px, hex, ms 값을 컴포넌트 CSS에 쓰지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>적용 순서</h2>
+  <p>새 화면은 토큰, Foundations, 컴포넌트 문서, 적용 템플릿 순으로 확인합니다. 컴포넌트로 표현할 수 없는 예외가 생기면 먼저 semantic 토큰으로 해결하고, 반복되는 지점만 컴포넌트 토큰으로 올립니다.</p>
+  <div class="doc-links"><a href="color.html">Color</a><a href="typography.html">Typography</a><a href="tokens.html">Design Tokens</a><a href="states.html">Interaction States</a></div>
+</section>

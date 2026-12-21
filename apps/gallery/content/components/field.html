@@ -1,0 +1,45 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Field</h1>
+  <p class="doc-lead">라벨, 입력, 도움말, 오류를 한 묶음으로 관리하는 텍스트 입력입니다. 입력 전에 무엇을 왜 넣는지 알 수 있게 합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">label</span><span class="doc-tag">help/error</span><span class="doc-tag">adornment, clear</span><span class="doc-tag">invalid, disabled</span></div>
+</header>
+<section class="doc-section">
+  <h2>Anatomy</h2>
+  <ol class="doc-steps">
+    <li><strong>Label</strong>: 항상 연결(<code>for</code>/<code>id</code>). 플레이스홀더를 라벨 대신 쓰지 않습니다.</li>
+    <li><strong>Control</strong>: inset 배경, 기본 52px 높이, 크기 변형 <code>field.height.sm</code>(44px)과 <code>field.height.lg</code>(60px). 포커스 시 <code>--cw-field-border-focus</code> + 포커스 링.</li>
+    <li><strong>Adornment / Clear</strong>: 단위 접미사(예: <code>km/h</code>) 또는 지우기 버튼. 지우기 버튼은 44px 히트 영역과 접근성 이름을 가집니다.</li>
+    <li><strong>Help / Error</strong>: 도움말은 <code>aria-describedby</code>로 연결, 오류는 색+텍스트+<code>aria-invalid</code>를 함께 사용합니다.</li>
+  </ol>
+</section>
+
+<section class="doc-section">
+  <h2>States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>상태</th><th>표현</th></tr></thead>
+      <tbody>
+        <tr><td>default / hover / focus</td><td>보더 <code>--cw-field-border-default/hover/focus</code>, 포커스 링</td></tr>
+        <tr><td>invalid</td><td>보더 + 오류 텍스트 + <code>aria-invalid="true"</code>. 색만으로 표현하지 않음</td></tr>
+        <tr><td>disabled / read-only</td><td>비활성은 편집 불가 사유를 별도 설명, 읽기 전용은 복사 가능한 값을 유지</td></tr>
+        <tr><td>placeholder</td><td><code>fg.subtle</code> 계열이지만 라벨과 inset 배경에서 AA 4.5:1 충족</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="doc-section">
+  <h2>Behavior &amp; Accessibility</h2>
+  <ul>
+    <li>숫자 입력은 <code>inputmode</code>를 지정하고, 범위, 형식 오류는 제출 전/후 일관된 위치에 표시합니다.</li>
+    <li>지우기 버튼은 값이 있을 때만 노출하고 지운 뒤 입력에 포커스를 돌려줍니다.</li>
+    <li>한 줄 입력은 Enter로 제출할 수 있게 하되, 여러 줄 입력과 혼동하지 않습니다.</li>
+    <li>IME 조합 중 값 변경을 중간 저장하지 않도록 <code>compositionend</code> 이후 반영합니다(한국어, 중국어 입력).</li>
+  </ul>
+  <div class="doc-grid-2">
+    <div class="doc-card doc-card--do"><h3>Do</h3><ul><li>라벨, 단위, 오류를 한눈에 읽히게 배치</li><li>긴 값은 말줄임 대신 스크롤/편집 가능</li></ul></div>
+    <div class="doc-card doc-card--dont"><h3>Don't</h3><ul><li>플레이스홀더만으로 라벨 대체</li><li>오류를 빨간 보더만으로 표시</li></ul></div>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그 Field 보드<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">적용 템플릿<span class="sr-only"> (새 창)</span></a></div>
+</section>

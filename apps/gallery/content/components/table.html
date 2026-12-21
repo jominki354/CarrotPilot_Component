@@ -1,0 +1,40 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Table</h1>
+  <p class="doc-lead">설정 값, 로그, 파라미터처럼 여러 행을 열로 비교하는 데이터 표입니다. 숫자는 오른쪽 정렬과 tabular-nums를 쓰고, 넓은 표는 자체 가로 스크롤 영역에 둡니다.</p>
+  <div class="doc-tags"><span class="doc-tag">caption</span><span class="doc-tag">th scope</span><span class="doc-tag">numeric alignment</span><span class="doc-tag">aria-sort</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>세 개 이상의 열을 가진 값을 한눈에 비교할 때 사용합니다. 항목이 적고 설명이 길면 <a href="row.html">ListRow</a>가 읽기 쉽습니다.</li>
+    <li>행을 편집할 때는 행 전체를 버튼으로 두거나 별도 편집 <a href="dialog.html">Dialog</a>를 엽니다. 표 안에 입력 컨트롤을 과도하게 섞지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Container</td><td><code>table.bg</code>, <code>border</code>, <code>border-width</code>, <code>radius</code></td><td>1px 보더와 12px 모서리(<code>radius.2xl</code>), raised 그림자. 넘치는 표는 <code>.table-scroll</code> 안에서 가로 스크롤합니다.</td></tr>
+        <tr><td>Caption</td><td><code>table.caption.*</code></td><td>표가 무엇을 나타내는지 한 줄로 적습니다. 시각적으로 숨겨야 하면 <code>aria-labelledby</code>로 제목을 연결합니다.</td></tr>
+        <tr><td>Head</td><td><code>table.head.bg</code>(<code>bg.inset</code>), <code>fg</code>, <code>size</code>, <code>weight</code>, <code>height</code>(44px), <code>padding-*</code></td><td>열 제목은 <code>th scope="col"</code>, 14px semibold, 줄바꿈 금지. 정렬 버튼은 머리글 안에 두고 현재 정렬된 열의 <code>th</code>에 <code>aria-sort</code>를 둡니다.</td></tr>
+        <tr><td>Row</td><td><code>table.row.bg</code>, <code>bg-hover</code>, <code>border</code>, <code>border-width</code></td><td>행 hover에서 배경을 바꾸고, 행 사이는 1px 구분선으로 나눕니다.</td></tr>
+        <tr><td>Cell</td><td><code>table.cell.fg</code>, <code>fg-muted</code>, <code>size</code>(15px), <code>leading</code>, <code>padding-x</code>(16px), <code>padding-y</code>(12px)</td><td>숫자와 단위는 <code>.is-numeric</code>으로 끝 정렬하고 tabular-nums를 씁니다. 단위는 <code>.is-muted</code>.</td></tr>
+        <tr><td>Empty</td><td><code>table.empty.*</code></td><td>행이 없으면 표 본문 대신 한 줄 안내를 둡니다. 필터 결과 없음과 오류를 문구로 구분합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Behavior &amp; Accessibility</h2>
+  <ul>
+    <li>표에는 <code>&lt;caption&gt;</code>이나 <code>aria-labelledby</code>로 이름을 주고, 머리글은 <code>&lt;th scope="col"&gt;</code>, 행 머리글이 필요하면 <code>scope="row"</code>를 씁니다.</li>
+    <li>오름차순이면 <code>aria-sort="ascending"</code>, 내림차순이면 <code>aria-sort="descending"</code>으로 알립니다. 정렬 열을 바꾸면 이전 머리글에서 이 속성을 제거합니다. 정렬 아이콘만으로 상태를 전달하지 않습니다.</li>
+    <li>가로 스크롤이 필요한 표는 감싸는 영역에 <code>tabindex="0"</code>, <code>role="region"</code>, <code>aria-label</code>을 주어 키보드로 스크롤할 수 있게 합니다. 포커스 아웃라인은 영역 바깥에 표시합니다.</li>
+    <li>숫자 열은 오른쪽 정렬하고 <code>font-variant-numeric: tabular-nums</code>로 자리수를 맞춥니다. 단위는 같은 셀이나 옆 셀에 muted로 둡니다.</li>
+    <li>모바일에서는 모든 열을 억지로 줄이지 않습니다. 우선순위가 낮은 열을 숨기거나 카드 목록(ListRow)으로 바꿉니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그 Table 보드<span class="sr-only"> (새 창)</span></a><a href="row.html">ListRow</a><a href="../foundations/accessibility.html">Accessibility</a></div>
+</section>

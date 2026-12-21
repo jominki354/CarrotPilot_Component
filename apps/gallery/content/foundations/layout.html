@@ -1,0 +1,50 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Layout &amp; Responsive</h1>
+  <p class="doc-lead">고정 브레이크포인트 나열보다 컨테이너, 유동 그리드, 높이 기반 전환을 우선합니다. 폴더블과 플립의 접힘, 펼침, 플렉스, 트라이폴드에서도 작업 상태를 유지합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">container first</span><span class="doc-tag">320px reflow</span><span class="doc-tag">fold continuity</span></div>
+</header>
+<section class="doc-section">
+  <h2>폭 구간</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>구간 (Window Size Class)</th><th>폭 / 기기 예시</th><th>내비게이션 · 레이아웃 · 모션</th></tr></thead>
+      <tbody>
+        <tr><td>Compact (접힘·폰)</td><td><code>320–639px</code> · Z Fold 커버, Z Flip, 일반 폰</td><td>하단 내비게이션(<code>64px</code>) + 1열 드릴다운 + 불투명 Push/Pop 가로 슬라이드</td></tr>
+        <tr><td>Medium (폴드 펼침 세로)</td><td><code>640–819px</code> · Z Fold·Pixel Fold 펼침 세로, 소형 태블릿</td><td>좌측 레일(<code>navigation.rail.width</code>, 96px) + 여유로운 1열 드릴다운 + 불투명 Push/Pop 가로 슬라이드</td></tr>
+        <tr><td>Expanded (폴드 가로·PC)</td><td><code>820–1279px</code> · Z Fold 펼침 가로, 태블릿 가로</td><td>좌측 레일 + 2단 사이드바(설정 <code>220px + 1fr</code>) + 페이지 즉시 전환(국소 마이크로 모션 유지)</td></tr>
+        <tr><td>Wide Desktop</td><td><code>1280px+</code> · PC, 울트라와이드</td><td>좌측 레일 + 2단 본문, 최대 폭 <code>1160px</code> 중앙 정렬로 읽기 폭 유지</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>그리드와 컨테이너</h2>
+  <ul>
+    <li>컨테이너 쿼리(<code>container-type: inline-size</code>)를 먼저 쓰고, 뷰포트 미디어 쿼리는 페이지 골격에만 사용합니다.</li>
+    <li>Carrot Web 앱 셸은 <code>640px</code> 이상에서 왼쪽 레일과 본문, <code>639px</code> 이하에서 하단 내비(<code>64px</code>)와 단일 열로 바뀝니다. 설정 2단 사이드바와 PC 모션 분기는 <code>820px</code>을 기준으로 전환됩니다.</li>
+    <li>주행 화면을 전체 화면으로 확대하면 앱 바와 내비게이션을 숨기고 분할 구성은 유지합니다. 로그는 900px부터 대시캠 구간 목록을 미리보기 옆에 표시합니다. 더 좁을 때는 미리보기 아래의 정보 줄로 목록을 펼칩니다.</li>
+    <li>디자인 시스템 문서는 왼쪽 전체 문서 메뉴(272px)와 본문 2열이며, 1023px 이하에서는 상단 메뉴 버튼과 드로어 검색으로 모든 페이지에 접근합니다.</li>
+    <li>쌓임 순서는 <code>z.*</code> 토큰으로 정합니다. sticky 10, nav 20, dropdown 30, overlay 40, modal 50, popover 60, toast 70, skip link 80 순입니다.</li>
+    <li>카탈로그의 섹션 보드는 왼쪽 섹션 라벨과 오른쪽 내용의 2열을 쓰고, 900px 이하에서 한 열로 접습니다.</li>
+    <li>카드와 보드는 <code>repeat(auto-fill, minmax(...))</code> 또는 2열 그리드를 쓰고, 좁아지면 1열로 떨어집니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>폴드, 회전, 높이</h2>
+  <ul>
+    <li><strong>상태 연속성</strong>: 접힘, 펼침, 회전, 분할에서 스크롤 위치, 포커스, 입력값, 연결 상태, 미디어 재생 위치를 유지합니다. 리로드로 초기화하지 않습니다.</li>
+    <li><strong>접힘/플렉스</strong>: 높이가 낮은 가로 화면에서는 상단 요약과 하단 조작부를 재배치하고, <code>100dvh</code>, <code>svh</code>, <code>lvh</code>와 <code>env(safe-area-inset-*)</code>로 노치와 홈 인디케이터를 피합니다.</li>
+    <li><strong>가상 키보드</strong>: <code>visualViewport</code> 변화에 맞춰 하단 시트와 입력 필드가 가려지지 않게 합니다.</li>
+    <li><strong>Device Posture API</strong>: 평문 HTTP와 WebView에서 쓸 수 없으므로 의존하지 않습니다. Viewport Segments는 지원 기기에서만 점진적으로 활용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>확대와 리플로우</h2>
+  <ul>
+    <li>200% 확대와 320px 폭에서 가로 스크롤이 없어야 합니다. 넓은 표만 자체 가로 스크롤을 허용합니다.</li>
+    <li>텍스트는 rem 또는 토큰 스케일을 따르고, 사용자 브라우저의 글자 크기 설정을 막는 속성을 쓰지 않습니다. 좁은 화면에서 글자가 임의로 커지지 않게 <code>viewport</code> 설정과 rem 기준을 함께 확인합니다.</li>
+    <li>Canvas와 WebGL은 <code>devicePixelRatio</code>로 다시 그리고, 리사이즈와 컨텍스트 손실에서 복구합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="spacing.html">Spacing &amp; Density</a><a href="motion.html">Motion</a><a href="theming.html">Theming</a></div>
+</section>

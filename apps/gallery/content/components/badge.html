@@ -1,0 +1,32 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Badge</h1>
+  <p class="doc-lead">상태, 범주, 개수를 짧게 표시하는 비대화형 라벨입니다. 모든 톤이 같은 움푹 들어간 중립 판(<code>bg.inset</code>)을 쓰고, 톤은 글자색으로만 구분합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">tone 5</span><span class="doc-tag">non-interactive</span><span class="doc-tag">quiet plate</span></div>
+</header>
+<section class="doc-section">
+  <h2>Tone</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>tone</th><th>의미</th><th>글자색 토큰</th></tr></thead>
+      <tbody>
+        <tr><td>neutral</td><td>일반 상태, 범주</td><td><code>badge.fg.neutral</code> (<code>fg.muted</code>)</td></tr>
+        <tr><td>accent</td><td>현재 선택, 강조</td><td><code>badge.fg.accent</code> (<code>accent.fg.default</code>)</td></tr>
+        <tr><td>success</td><td>연결됨, 정상, 저장됨</td><td><code>badge.fg.success</code> (<code>status.success.fg</code>)</td></tr>
+        <tr><td>warning</td><td>주의, 잠금, 확인 필요</td><td><code>badge.fg.warning</code> (<code>status.warning.fg</code>)</td></tr>
+        <tr><td>danger</td><td>오류, 실패, 위험</td><td><code>badge.fg.danger</code> (<code>status.danger.fg</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>배경은 모든 톤이 <code>bg.inset</code>이고, 글자색만 tone 토큰으로 바꿉니다. 점, 테두리, 아이콘 장식을 두지 않아 표와 목록에서 숫자와 상태가 한 줄로 읽힙니다. 텍스트가 상태를 말하므로 색만으로 의미를 전달하지 않습니다.</p>
+</section>
+<section class="doc-section">
+  <h2>규칙 &amp; Accessibility</h2>
+  <ul>
+    <li>배지는 버튼이 아닙니다. 클릭 가능한 필터나 태그가 필요하면 Chip을 사용합니다.</li>
+    <li>짧은 텍스트(1~2단어)만 넣고, 중요한 상태는 행 텍스트나 아이콘과 함께 사용합니다. 13px 텍스트는 AA 4.5:1을 유지합니다.</li>
+    <li>동적으로 바뀌는 상태 배지는 필요 시 <code>aria-live</code> 영역 안에 두거나 토스트로도 알립니다.</li>
+    <li>컨테이너는 <code>radius.lg</code>(6px 둥근 태그), 좌우 패딩 <code>space.2</code>(8px), 위아래 패딩 <code>space.1</code>(4px)입니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그 Badge 보드<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">적용 템플릿<span class="sr-only"> (새 창)</span></a><a href="chip.html">Chip</a></div>
+</section>

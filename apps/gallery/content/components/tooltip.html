@@ -1,0 +1,29 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Tooltip</h1>
+  <p class="doc-lead">컨트롤의 의미나 보충 설명을 짧게 보여주는 비모달 오버레이입니다. 중요한 정보를 툴팁에만 두지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">role=tooltip</span><span class="doc-tag">hover + focus</span><span class="doc-tag">Esc dismiss</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>아이콘 버튼의 의미, 짧은 도움말, 단축키 등 <strong>보충 정보</strong>에 사용합니다.</li>
+    <li>오류, 필수 안내, 긴 설명은 Banner/Field 도움말로 제공하고, 툴팁은 호버/포커스로만 나타나게 하지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li>컨테이너: raised 배경 + 보더 + floating 그림자, 8px 모서리(<code>radius.xl</code>), 패딩 8/12px, 14px medium 텍스트.</li>
+    <li>트리거와 연결: <code>aria-describedby</code>로 툴팁 id를 연결합니다.</li>
+    <li>표시: 마우스 호버와 키보드 포커스 모두에서 표시하고, Esc로 닫습니다. 자동으로 사라지게 하더라도 충분히 유지합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>호버 불가(터치) 환경에서도 같은 정보를 얻을 수 있게 접근성 이름이나 보조 텍스트를 제공합니다. <code>title</code> 속성에만 의존하지 않습니다.</li>
+    <li>Kobalte 2 Tooltip 사용 시 지연 시간, 포커스 이동, Esc 동작을 검증하고, 포커스가 툴팁 자체로 이동하지 않게 합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="popover.html">Popover</a></div>
+</section>

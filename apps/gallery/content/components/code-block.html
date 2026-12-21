@@ -1,0 +1,34 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>CodeBlock</h1>
+  <p class="doc-lead">터미널 출력, Git 명령 결과, 복구 로그, 설정 스니펫을 고정폭 서체와 원클릭 복사 헤더로 제공하는 코드 블록입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">pre, code</span><span class="doc-tag">copy action</span><span class="doc-tag">logs</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>System > 진단·콘솔 출력, Git 업데이트 로그, 6999 복구 상태 로그, 문서 코드 예시에 사용합니다.</li>
+    <li>긴 가로 줄은 줄바꿈을 강제하지 않고 가로 스크롤(<code>tabindex="0"</code>)을 허용해 로그 구조를 보존합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Container</td><td><code>code-block.bg</code>, <code>border</code>, <code>border-width</code>, <code>radius</code>(12px), <code>shadow</code></td><td><code>bg.inset</code> 본문에 1px <code>border.subtle</code>과 <code>shadow.raised</code>.</td></tr>
+        <tr><td>Header</td><td><code>code-block.header.bg</code>, <code>height</code>(36px), <code>padding-x</code>, <code>fg</code>, <code>border-bottom</code></td><td>파일명/언어 라벨과 복사 버튼(복사 완료 시 상태 텍스트 전환)을 배치합니다.</td></tr>
+        <tr><td>Body</td><td><code>code-block.body.padding</code>(16px), <code>fg</code>, <code>line-number-fg</code>, <code>font-family</code>, <code>font-size</code>, <code>leading</code></td><td>고정폭 서체 14px, 행간 1.5.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>평문 HTTP(비보안 컨텍스트)에서도 동작하도록 복사 버튼은 Clipboard API 실패 시 <code>execCommand('copy')</code> 또는 선택 안내 폴백을 제공합니다.</li>
+    <li>복사 완료 상태는 <code>aria-live="polite"</code>로 스크린리더에 알립니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="scroll-area.html">ScrollArea</a><a href="kbd.html">Kbd</a></div>
+</section>

@@ -1,0 +1,33 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>ScrollArea</h1>
+  <p class="doc-lead">높이를 제한한 컨테이너 안에서 긴 목록을 스크롤합니다. 스크롤바 두께와 색을 토큰으로 맞추고, 키보드 사용자도 영역 안을 이동할 수 있게 합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">overflow auto</span><span class="doc-tag">scrollbar-color</span><span class="doc-tag">keyboard scroll</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>로그, 이벤트 목록, 긴 설정 그룹처럼 화면 높이를 넘기는 내용을 정해진 높이 안에 둘 때 사용합니다.</li>
+    <li>목록 전체가 페이지 스크롤로 자연스럽게 이어지는 경우에는 ScrollArea를 쓰지 않습니다. 이중 스크롤을 만들지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; Behavior</h2>
+  <ul>
+    <li>컨테이너: <code>scroll-area.bg</code>, <code>scroll-area.border</code>, <code>scroll-area.radius</code>, 패딩 <code>scroll-area.padding</code>, 최대 높이(예: 232px)와 <code>overflow: auto</code>.</li>
+    <li>스크롤바: 두께 <code>scroll-area.thumb.size</code>(12px), 트랙 <code>scroll-area.track.bg</code>, 썸 <code>scroll-area.thumb.bg</code>(hover <code>scroll-area.thumb.hover.bg</code>, active <code>scroll-area.thumb.active.bg</code>), 둥근 끝 <code>scroll-area.thumb.radius</code>(<code>radius.full</code>).</li>
+    <li>표준 속성 <code>scrollbar-width: thin</code>과 <code>scrollbar-color</code>를 먼저 쓰고, Chromium과 Safari용 <code>::-webkit-scrollbar-*</code> 규칙을 같은 토큰으로 맞춥니다. 둘 다 없으면 브라우저 기본 스크롤바가 그대로 보입니다.</li>
+    <li><code>overscroll-behavior: contain</code>으로 영역 끝에서 페이지 스크롤이 연달아 튀지 않게 합니다.</li>
+    <li>스크롤 가능 여부를 알려야 하면 그림자 대신 보더와 간격으로 처리하고, 별도 페이드 그라디언트를 겹치지 않습니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>스크롤 영역에 <code>tabindex="0"</code>, <code>role="region"</code>, <code>aria-label</code>을 주어 키보드 사용자가 Arrow, PageUp, PageDown, Home, End로 스크롤하고 스크린리더가 영역 이름을 읽게 합니다.</li>
+    <li>포커스 표시는 <code>--cw-focus-ring</code> 2px 아웃라인을 영역 바깥에 표시합니다.</li>
+    <li>가로 스크롤이 필요한 넓은 표는 <code>overflow-x: auto</code>와 <code>tabindex="0"</code>을 함께 주고, RTL에서는 논리 속성으로 스크롤 시작점이 뒤집히게 합니다.</li>
+    <li>스크롤바만으로 정보를 숨기지 않습니다. 중요한 항목은 키보드와 스크린리더로 모두 도달할 수 있어야 합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그 ScrollArea 보드<span class="sr-only"> (새 창)</span></a><a href="tabs.html">Tabs</a><a href="../foundations/layout.html">Layout &amp; Responsive</a></div>
+</section>

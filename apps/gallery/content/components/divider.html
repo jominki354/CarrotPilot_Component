@@ -1,0 +1,28 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Divider</h1>
+  <p class="doc-lead">콘텐츠 그룹 사이를 시각적으로 구분하는 얇은 선입니다. 접근성 구조를 대신하지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">1px border.default</span><span class="doc-tag">decorative semantics</span><span class="doc-tag">logical spacing</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>같은 카드/목록 안에서 관련 콘텐츠 블록을 나눌 때 사용합니다. 목록 행 사이의 구분선은 <a href="row.html">ListRow</a>가 자체적으로 처리합니다.</li>
+    <li>구분이 의미 있는 섹션이면 제목(<code>h2/h3</code>)과 간격으로도 계층을 표현합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy</h2>
+  <ul>
+    <li>높이 1px(<code>border.width.thin</code>), 배경 <code>border.default</code>, 위아래 마진 <code>divider.margin-y</code>.</li>
+    <li>세로 구분선이 필요하면 같은 토큰을 <code>border-inline-start</code>로 사용하고 논리 속성을 지킵니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>의미 없는 장식 구분선은 <code>&lt;hr&gt;</code> 기본 의미를 유지하거나 <code>aria-hidden="true"</code> 처리합니다. 스크린리더에서 불필요한 구분선 알림이 반복되지 않게 합니다.</li>
+    <li>구분선만으로 정보 계층을 전달하지 않습니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="row.html">ListRow</a></div>
+</section>

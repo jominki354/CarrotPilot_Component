@@ -1,0 +1,30 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Slider</h1>
+  <p class="doc-lead">연속된 범위에서 값을 조절하는 입력입니다. 드래그 없이도 조작할 수 있는 대체 수단을 함께 제공합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">range input</span><span class="doc-tag">2.5.7 대체 조작</span><span class="doc-tag">tnum readout</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>밝기, 볼륨, 차간 거리처럼 연속/단계 값 조절. 정확한 값 입력이 중요하면 숫자 Field를 함께 제공합니다.</li>
+    <li>드래그만으로 조작하게 두지 않습니다. 키보드 Arrow(±step), Home/End, PageUp/Down과 숫자 입력/± 버튼을 제공합니다(WCAG 2.5.7).</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li><strong>Track</strong>: 4px, 둥근 끝(<code>radius.full</code>), 배경 <code>bg.inset</code>, 채워진 부분은 <code>accent.bg.default</code>. RTL에서는 진행 방향이 반전됩니다.</li>
+    <li><strong>Thumb</strong>: 22px 둥근 사각(<code>radius.full</code>), raised 배경 + accent 보더. 히트 영역은 44px.</li>
+    <li><strong>Label/Value</strong>: 라벨, 현재 값(단위 포함, <code>tnum</code>)을 함께 표시하고 값은 <code>&lt;output&gt;</code>으로 연결합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>실제 <code>&lt;input type="range"&gt;</code>에 <code>min/max/step</code>과 라벨을 연결합니다. 값 변화는 과도하게 live announce하지 않습니다.</li>
+    <li>포커스 링 2px, 대비 3:1 이상. 트랙과 채움의 명도 대비로 현재 값을 구분합니다.</li>
+    <li>초기화/기본값으로 돌리는 버튼이 있으면 44px 타깃으로 제공합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="field.html">Field</a></div>
+</section>

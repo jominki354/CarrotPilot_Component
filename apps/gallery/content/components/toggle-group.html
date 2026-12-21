@@ -1,0 +1,26 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>ToggleGroup</h1>
+  <p class="doc-lead">관련된 여러 켜기/끄기 옵션을 한 툴바 트랙에 묶어 단일 또는 다중 선택하는 컴팩트 토글 그룹입니다.</p>
+  <div class="doc-tags"><span class="doc-tag">role="group"</span><span class="doc-tag">aria-pressed</span><span class="doc-tag">toolbar</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>서로 독립적인 보기 옵션을 켜고 끌 때 사용합니다. 카탈로그의 Vision, Carrot Navi, Insights 버튼은 여러 선택을 조합하는 정적 예시입니다.</li>
+    <li>항상 정확히 1개만 골라야 하는 배타적 보기 전환은 <a href="segmented.html">SegmentedControl</a>을 씁니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>부분</th><th>토큰</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>Track</td><td><code>toggle-group.bg</code>, <code>border</code>, <code>radius</code>(8px), <code>padding</code>(4px), <code>gap</code>(4px)</td><td><code>bg.inset</code> 트랙으로 툴바 항목을 하나로 묶습니다.</td></tr>
+        <tr><td>Item</td><td><code>toggle-group.item.height</code>(36px), <code>fg-default/hover/pressed</code>, <code>bg-hover/pressed</code></td><td>눌린 항목은 <code>aria-pressed="true"</code>와 <code>accent.soft.bg/fg</code>로 표시합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-links"><a href="../catalog.html#extended" target="_blank" rel="noopener">라이브 카탈로그 보기<span class="sr-only"> (새 창)</span></a><a href="segmented.html">SegmentedControl</a></div>
+</section>

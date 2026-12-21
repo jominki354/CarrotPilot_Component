@@ -1,0 +1,24 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Avatar</h1>
+  <p class="doc-lead">사용자, 프로필, 기기를 나타내는 식별자입니다. 8px 모서리의 둥근 사각 타일 안에 이니셜이나 이미지를 담고, 상태 점은 겹쳐 두지 않습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">sm 32, md 40, lg 48</span><span class="doc-tag">accent tile</span><span class="doc-tag">initials fallback</span></div>
+</header>
+<section class="doc-section">
+  <h2>Anatomy &amp; Sizes</h2>
+  <ul>
+    <li>크기 sm 32px, md 40px, lg 48px, 8px 모서리(<code>radius.xl</code>), <code>avatar.border-width</code> 테두리.</li>
+    <li>배경과 글자색: neutral(<code>bg.raised</code>, <code>fg.muted</code>) 또는 accent(<code>accent.bg.default</code>, <code>fg.on-accent</code>). accent 타일은 흰 배경에서도 또렷한 단색 오렌지로 표시됩니다.</li>
+    <li>이니셜은 1~2글자만 넣고, 3글자 이상이거나 이미지가 없으면 기본 사용자 아이콘으로 대체합니다.</li>
+    <li>온라인, 오프라인 같은 상태는 아바타 위에 점으로 겹치지 않고, 아바타 옆 텍스트나 Badge로 표시합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>장식용 아바타는 <code>aria-hidden="true"</code>로 숨깁니다. 사용자를 식별해야 하면 주변 텍스트 라벨을 사용하고, 이미지가 있으면 의미 있는 <code>alt</code>를 제공합니다.</li>
+    <li>상태를 색 점으로만 알리지 않습니다. 온라인 여부가 작업에 필요하면 “연결됨” 같은 텍스트를 함께 둡니다.</li>
+    <li>이니셜이 넘치지 않게 줄바꿈을 막고, 글자 크기는 <code>avatar.font.size</code>를 따릅니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="card.html">Card</a><a href="badge.html">Badge</a></div>
+</section>

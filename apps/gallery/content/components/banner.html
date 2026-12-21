@@ -1,0 +1,37 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Banner</h1>
+  <p class="doc-lead">화면/섹션 맥락의 상태, 주의, 오류를 알리고 선택적 행동을 제공하는 인라인 알림입니다. 모든 톤이 중립 표면과 테두리를 쓰고 아이콘 색으로만 톤을 구분합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">neutral/success/warning/danger</span><span class="doc-tag">inline alert</span><span class="doc-tag">not toast only</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>연결 끊김, 정책 잠금, 업데이트 준비, 오류처럼 <strong>맥락에 남아야 하는</strong> 상태를 알릴 때 사용합니다.</li>
+    <li>일시적인 저장/복사 결과는 <a href="toast.html">Toast</a>, 결정이 필요하면 Dialog를 사용합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Tone &amp; Anatomy</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>tone</th><th>의미</th><th>아이콘 토큰</th></tr></thead>
+      <tbody>
+        <tr><td>neutral</td><td>정보, 안내, 업데이트 준비</td><td><code>banner.neutral.icon</code> (<code>fg.muted</code>)</td></tr>
+        <tr><td>success</td><td>완료, 정상</td><td><code>banner.success.icon</code> (<code>status.success.fg</code>)</td></tr>
+        <tr><td>warning</td><td>주의, 잠금, 확인 필요</td><td><code>banner.warning.icon</code> (<code>status.warning.fg</code>)</td></tr>
+        <tr><td>danger</td><td>오류, 실패, 위험</td><td><code>banner.danger.icon</code> (<code>status.danger.fg</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>아이콘 + 제목(15px semibold) + 설명(<code>fg.muted</code>) + 선택적 행동 버튼(<code>control.height.sm</code> = 44px 히트 영역). 배경, 테두리, 제목은 모든 톤이 <code>bg.surface</code> / <code>border.default</code> / <code>fg.default</code>로 같고, 아이콘 색, 제목, 설명 텍스트가 의미를 함께 전달합니다.</p>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>오류는 <code>role="alert"</code> 또는 적절한 live region으로 알리되, 페이지 로드 시 정적 안내는 과도한 assertive를 피합니다.</li>
+    <li>행동 버튼은 “닫기”처럼 모호한 라벨 대신 “재연결”, “자세히”처럼 결과를 설명합니다.</li>
+    <li>Banner가 사라질 때 포커스가 사라지지 않게 하고, 키보드로 닫기/행동에 접근할 수 있어야 합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="toast.html">Toast</a><a href="../foundations/accessibility.html">Accessibility</a></div>
+</section>

@@ -1,0 +1,58 @@
+<header class="doc-head">
+  <p class="doc-kicker">Foundation</p>
+  <h1>Typography</h1>
+  <p class="doc-lead">Pretendard Variable 한 벌을 로컬에서 자체 호스팅하고, 숫자와 라벨의 대비로 위계를 만듭니다. 한국어, 영어는 Pretendard, 중국어 간체는 시스템 CJK 폴백으로 렌더링합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">Pretendard Variable, OFL, 자체 호스팅</span><span class="doc-tag">ko / en / zh-Hans</span><span class="doc-tag">tnum, keep-all</span></div>
+</header>
+
+<section class="doc-section">
+  <h2>패밀리와 로딩</h2>
+  <ul>
+    <li><strong>본문/UI:</strong> <code>Pretendard Variable</code>, <code>Pretendard</code>, <code>Apple SD Gothic Neo</code>, <code>Malgun Gothic</code>, <code>Noto Sans KR</code>, <code>sans-serif</code>. 외부 CDN, 웹폰트 요청은 금지합니다(<code>@carrot/brand/fonts.css</code>).</li>
+    <li><strong>로딩:</strong> 초기에는 전체 variable 파일(약 2.06MB)을 사용하고, 공식 variable dynamic subset(<code>unicode-range</code> 조각)을 로컬에 두는 방안을 실측 후 선택합니다. <code>font-display: swap</code>과 메트릭 폴백으로 CLS를 줄입니다.</li>
+    <li><strong>zh-Hans:</strong> Pretendard는 한자, 중국어 간체 글리프를 포함하지 않습니다. <code>PingFang SC</code>, <code>Hiragino Sans GB</code>, <code>Microsoft YaHei</code>, <code>Noto Sans CJK SC</code>, <code>Noto Sans SC</code> 순으로 폴백하고 <code>&lt;html lang&gt;</code>을 로케일에 맞춰 갱신합니다.</li>
+    <li><strong>코드/숫자 메타:</strong> <code>ui-monospace</code>, <code>SFMono-Regular</code>, <code>Cascadia Mono</code>, <code>Consolas</code>, <code>monospace</code>.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>타입 스케일</h2>
+  <div class="table-wrap">
+    <table class="doc-table">
+      <thead><tr><th>토큰</th><th>크기</th><th>주 용도</th><th>행간</th></tr></thead>
+      <tbody>
+        <tr><td><code>text.size.3xl</code></td><td>{{value.text.size.3xl}}</td><td>주행 숫자/디스플레이</td><td><code>text.leading.tight</code> {{value.text.leading.tight}}</td></tr>
+          <tr><td><code>text.size.4xl</code></td><td>{{value.text.size.4xl}}</td><td>큰 계기 판독값(스테이지 시계 등)</td><td><code>text.leading.tight</code> {{value.text.leading.tight}}</td></tr>
+        <tr><td><code>text.size.2xl</code></td><td>{{value.text.size.2xl}}</td><td>페이지 제목</td><td><code>text.leading.snug</code> {{value.text.leading.snug}}</td></tr>
+        <tr><td><code>text.size.xl</code></td><td>{{value.text.size.xl}}</td><td>섹션 제목</td><td><code>text.leading.snug</code> {{value.text.leading.snug}}</td></tr>
+        <tr><td><code>text.size.lg</code></td><td>{{value.text.size.lg}}</td><td>리드/큰 본문</td><td><code>text.leading.normal</code> {{value.text.leading.normal}}</td></tr>
+        <tr><td><code>text.size.md</code></td><td>{{value.text.size.md}}</td><td>본문/입력</td><td><code>text.leading.normal</code> {{value.text.leading.normal}}</td></tr>
+        <tr><td><code>text.size.sm</code></td><td>{{value.text.size.sm}}</td><td>보조 본문/버튼</td><td><code>text.leading.normal</code> {{value.text.leading.normal}}</td></tr>
+        <tr><td><code>text.size.xs</code></td><td>{{value.text.size.xs}}</td><td>라벨/도움말</td><td><code>text.leading.snug</code> {{value.text.leading.snug}}</td></tr>
+        <tr><td><code>text.size.2xs</code></td><td>{{value.text.size.2xs}}</td><td>메타/캡션</td><td><code>text.leading.normal</code> {{value.text.leading.normal}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>굵기는 400/500/600/700 네 단계만 사용합니다. CJK 본문은 행간 1.5~1.7을 권장하고 기울임을 사용하지 않습니다.</p>
+</section>
+
+<section class="doc-section">
+  <h2>조판 규칙</h2>
+  <ul>
+    <li><strong>한국어:</strong> <code>word-break: keep-all; overflow-wrap: anywhere;</code>로 단어 중간 줄바꿈을 피하고 긴 URL, 숫자만 예외적으로 끊습니다.</li>
+    <li><strong>숫자:</strong> 속도, 거리, 시간, 표(table) 숫자는 <code>font-variant-numeric: tabular-nums</code>(<code>.tnum</code>). Pretendard 기본 숫자는 가변폭입니다.</li>
+    <li><strong>혼합 텍스트:</strong> 한국어, 영어, 숫자가 섞여도 기준선과 크기를 유지하고, 동적 사용자 텍스트는 bidi 격리를 위해 <code>&lt;bdi&gt;</code> 또는 <code>unicode-bidi: isolate</code>를 검토합니다.</li>
+    <li><strong>확대:</strong> 200% 확대와 320px 리플로우에서 문장이 잘리지 않고 가로 스크롤이 없어야 합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>자간과 수치</h2>
+  <ul>
+    <li>큰 제목과 표시 숫자에는 자간을 좁게(<code>text.tracking.tighter -0.03em</code>, <code>text.tracking.tight -0.02em</code>), 본문과 라벨에는 자간을 더하지 않습니다(<code>text.tracking.normal</code>). <code>text.tracking.wide</code>는 작은 범주 라벨에만 씁니다.</li>
+    <li>속도, 거리, 시간, 표 숫자는 <code>font-variant-numeric: tabular-nums</code>를 씁니다. 바뀌는 값의 폭이 흔들리지 않게 합니다.</li>
+    <li>단위는 숫자보다 한 단계 작은 크기와 <code>fg.muted</code>로 두고, 숫자와 단위 사이에 4~8px 간격을 둡니다.</li>
+    <li>본문은 최대 74ch, 설명문은 56~68ch 안에서 줄 길이를 제한합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="content-voice.html">Content &amp; Voice</a><a href="language-bidi.html">Language &amp; Bidirectionality</a></div>
+</section>

@@ -1,0 +1,41 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>IconButton</h1>
+  <p class="doc-lead">아이콘으로 한 가지 동작을 실행합니다. 화면에 글자가 없어도 어떤 동작인지 알 수 있도록 <code>label</code>을 필수로 받습니다.</p>
+  <div class="doc-tags"><span class="doc-tag">pressed</span><span class="doc-tag">aria-haspopup</span><span class="doc-tag">icon 18/22</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>기본 배경은 투명합니다. <code>pressed</code>로 즐겨찾기처럼 켜고 끄는 동작을 표시합니다. 정적 보드의 fill·border 변형은 아직 공개 API에 없습니다.</li>
+    <li>아이콘의 의미가 자명하지 않으면 툴팁 또는 시각적 라벨을 함께 제공합니다.</li>
+  </ul>
+</section>
+
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ol class="doc-steps">
+    <li><strong>Container</strong>: <code>size sm/md</code>, 8px 모서리(<code>radius.xl</code>), 상태별 배경/보더. 히트 영역은 44px 이상.</li>
+    <li><strong>Icon</strong>: 18/22px SVG, <code>currentColor</code>, <code>aria-hidden="true"</code>.</li>
+    <li><strong>Label</strong>: 화면에는 안 보여도 <code>label</code>을 <code>aria-label</code>로 전달합니다. 별도 <code>title</code>이 없으면 같은 문구가 툴팁에도 표시됩니다.</li>
+  </ol>
+  <div class="callout doc-callout">라벨은 역할이 아니라 행동을 설명합니다. “버튼”이 아니라 “설정 지우기”, “뒤로 가기”처럼 씁니다.</div>
+</section>
+
+<section class="doc-section">
+  <h2>대화상자와 토글</h2>
+  <ul>
+    <li><a href="../../web/dist/#/settings?panel=fingerprint" target="_blank" rel="noopener">설정 코드<span class="sr-only"> (새 창)</span></a>는 설정 제목 옆에서, <a href="../../web/dist/#/logs" target="_blank" rel="noopener">주행 요약<span class="sr-only"> (새 창)</span></a>은 각 대시캠 카드의 구간 선택 도구에서 엽니다. 주행 요약은 체크한 구간 수와 관계없이 주행 전체를 보여 줍니다. 두 버튼 모두 <code>aria-haspopup="dialog"</code>를 지정하고 <code>onClick</code>에서 대화상자를 엽니다.</li>
+    <li>즐겨찾기처럼 선택을 유지하는 버튼에만 <code>pressed</code>를 지정합니다. 대화상자를 여는 버튼은 <code>pressed</code>를 생략합니다.</li>
+    <li>명령이 여러 개인 더보기에는 <a href="dropdown.html">ActionMenu</a>를 사용합니다. 메뉴를 여는 동작과 대화상자를 여는 동작을 구분합니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>Tab으로 이동하고 Enter 또는 Space로 실행합니다. 버튼의 터치 영역은 가로와 세로 모두 44px 이상으로 유지합니다.</li>
+    <li>포커스 표시는 배경과 무관하게 보이도록 <code>--cw-focus-ring</code> 2px 아웃라인을 사용합니다.</li>
+    <li>토글 아이콘 버튼은 <code>aria-pressed</code>로 상태를 노출합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="button.html">Button</a><a href="../catalog.html#compTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a></div>
+</section>

@@ -1,0 +1,36 @@
+<header class="doc-head">
+  <p class="doc-kicker">Component</p>
+  <h1>Card</h1>
+  <p class="doc-lead">관련 정보와 행동을 하나의 표면으로 묶는 컨테이너입니다. 정적 카드와 인터랙티브 카드를 구분합니다.</p>
+  <div class="doc-tags"><span class="doc-tag">static / interactive</span><span class="doc-tag">surface + border</span><span class="doc-tag">not nested cards</span></div>
+</header>
+<section class="doc-section">
+  <h2>사용할 때</h2>
+  <ul>
+    <li>프로필, 백업, 설정 요약처럼 관련 정보와 행동을 묶을 때 사용합니다.</li>
+    <li>카드 안에 카드를 다시 넣지 말고, 구분이 필요하면 <a href="divider.html">Divider</a>, 간격, 제목으로 나눕니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Anatomy &amp; States</h2>
+  <ul>
+    <li>표면 배경, <code>border.subtle</code> 1px 보더, raised 그림자, 12px 모서리(<code>radius.2xl</code>), 패딩 20px, 내부 간격 12px.</li>
+    <li><strong>정적 카드</strong>는 <code>&lt;article&gt;</code>/<code>&lt;div&gt;</code>, 동작이 하나뿐인 카드는 <code>&lt;button&gt;</code> 또는 <code>&lt;a&gt;</code>로 구성합니다. 보조 동작이 있는 카드는 외부 컨테이너 안에서 각 버튼과 링크를 형제 요소로 배치합니다.</li>
+    <li>인터랙티브 변형은 hover/active 배경과 보더 변화, hover 시 floating 고도(<code>card.interactive.shadow.hover</code>), 2px 포커스 링을 가집니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>녹화와 대시캠 카드</h2>
+  <ul>
+    <li><a href="../../web/dist/#/logs" target="_blank" rel="noopener">로그<span class="sr-only"> (새 창)</span></a>의 녹화 카드에서는 다운로드와 더보기 밖의 어느 곳을 눌러도 영상을 재생합니다. 보조 동작을 누르면 해당 작업만 실행합니다.</li>
+    <li>대시캠 카드에서는 주행 요약과 구간 선택을 구분합니다. 주행 요약 아이콘은 해당 주행 전체를 열고, 선택 다운로드에서는 체크한 구간에 한해 <a href="checkbox.html">전방 영상, 광각 영상, 전체 로그</a>를 고릅니다.</li>
+  </ul>
+</section>
+<section class="doc-section">
+  <h2>Accessibility</h2>
+  <ul>
+    <li>제목은 실제 제목 요소(<code>h3/h4</code>)로 두고, 인터랙티브 카드의 접근성 이름이 제목을 포함하도록 합니다.</li>
+    <li>카드 안에 주요 CTA를 여러 개 경쟁시키지 않습니다. 주 행동 하나 + 보조 행동으로 제한합니다.</li>
+  </ul>
+  <div class="doc-links"><a href="../catalog.html#systemTitle" target="_blank" rel="noopener">라이브 카탈로그<span class="sr-only"> (새 창)</span></a><a href="divider.html">Divider</a></div>
+</section>
