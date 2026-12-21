@@ -16,6 +16,8 @@ const LogsPage = lazyPage(() => import('@/pages/logs'), 'LogsPage');
 const LogsReplayPage = lazyPage(() => import('@/pages/logs'), 'LogsReplayPage');
 const NotFoundPage = lazyPage(() => import('@/pages/not-found'), 'NotFoundPage');
 const SettingsPage = lazyPage(() => import('@/pages/settings'), 'SettingsPage');
+const TerminalPage = lazyPage(() => import('@/pages/terminal'), 'TerminalPage');
+const LegacyTerminalLink = lazyPage(() => import('@/pages/terminal'), 'LegacyTerminalLink');
 const SystemPreferencesPage = lazyPage(() => import('@/pages/system'), 'SystemPreferencesPage');
 const SystemPage = lazyPage(() => import('@/pages/system'), 'SystemPage');
 const SystemTaskPage = lazyPage(() => import('@/pages/system'), 'SystemTaskPage');
@@ -74,6 +76,8 @@ const routes = defineRoutes([
       { path: 'logs/replay/:segment', component: LogsReplayPage },
       { path: 'logs', component: LogsPage },
       { path: 'logs/trips/:id', component: LogsPage },
+      { path: 'terminal', component: TerminalPage },
+      { path: 'system/terminal', component: LegacyTerminalLink },
       { path: 'system', component: SystemPage },
       { path: gitToolsPath.slice(1), component: AdvancedGitPage },
       { path: 'system/diagnostics/obd', component: ObdDiagnosticsPage },

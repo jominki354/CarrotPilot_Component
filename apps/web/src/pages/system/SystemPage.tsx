@@ -19,7 +19,7 @@ import { currentVehicle } from '@/entities/vehicle';
 import { createToast } from '@/shared/lib/toast';
 import { SystemLinkRow } from './ui/SystemLinkRow';
 import { locale, t } from '@/shared/i18n';
-import { useUptimeLabel } from './ui/uptime';
+import { useUptimeLabel } from '@/features/diagnostic-report';
 import { DeviceInfoDialog } from './ui/DeviceInfoDialog';
 import { SystemErrorState, SystemLoadingState } from './ui/SystemState';
 import './system.css';

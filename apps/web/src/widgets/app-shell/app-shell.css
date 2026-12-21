@@ -9,6 +9,33 @@
     color: var(--cw-fg-default);
   }
 
+  /* The terminal owns the visible viewport, including when the keyboard opens. */
+  .app-shell[data-terminal] {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--_terminal-top, 0px);
+    height: var(--_terminal-height, 100dvh);
+    min-height: 0;
+  }
+
+  .app-shell[data-terminal] .app-topbar {
+    display: none;
+  }
+
+  .app-shell[data-terminal] .app-rail {
+    top: 0;
+    height: 100%;
+  }
+
+  .app-shell[data-terminal] .app-main--workspace {
+    height: calc(var(--_terminal-height, 100dvh) - var(--_app-bottom-inset, 0px));
+  }
+
+  .app-shell[data-terminal] .app-bottomnav {
+    position: absolute;
+  }
+
+  html:has(.app-shell[data-terminal]),
   html:has(.drive-workspace[data-fullscreen]) {
     scrollbar-gutter: auto;
     overflow: hidden;
@@ -339,8 +366,9 @@
       box-shadow var(--cw-motion-duration-fast) var(--cw-motion-ease-standard);
   }
 
-  @media (max-height: 420px) {
+  @media (max-height: 510px) {
     .app-rail {
+      grid-auto-rows: minmax(var(--cw-size-touch), 1fr);
       gap: var(--cw-space-1);
       padding-block: var(--cw-space-1);
     }
@@ -538,7 +566,8 @@
 
     .app-bottomnav {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
       gap: var(--cw-space-1);
       position: fixed;
       isolation: isolate;
@@ -559,7 +588,8 @@
       justify-content: center;
       gap: calc(var(--cw-space-1) / 2);
       min-height: var(--cw-navigation-bottomnav-tile-height);
-      padding: var(--cw-space-1);
+      min-width: 0;
+      padding-block: var(--cw-space-1);
       border-radius: var(--cw-navigation-bottomnav-tile-radius);
       color: var(--cw-navigation-tile-fg-default);
       font-size: var(--cw-text-size-2xs);

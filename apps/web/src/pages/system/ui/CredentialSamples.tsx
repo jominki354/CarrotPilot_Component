@@ -2,7 +2,7 @@ import { For, Show, createSignal } from 'solid-js';
 import { Button, SelectField } from '@carrot/ui';
 import { ConfirmActionDialog } from '@/features/confirm-action';
 import { t } from '@/shared/i18n';
-import { account, accounts, publicSample, sampleToken, savePublic, secret, setAccount, setSecret } from './diagnosticState';
+import { account, accounts, publicSample, sampleToken, savePublic, secret, setAccount, setSecret } from '@/features/diagnostic-report';
 
 function RemoveSample(props: { name: string; remove: () => void }) {
   const [open, setOpen] = createSignal(false);

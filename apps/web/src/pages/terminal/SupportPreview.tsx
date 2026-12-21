@@ -103,13 +103,13 @@ export function SupportPreview(props: {
         </Show>
       </div>
       <Show when={active()} fallback={<Button variant="primary" onClick={start}>{t('termStart')}</Button>}>
-        <div class="system-actions">
+        <div class="support-actions">
           <strong role="timer">{t('termLeft', { time: clock() })}</strong>
           <Button variant="secondary" onClick={expire}>{t('termExpire')}</Button>
         </div>
         <strong>{t('termGuest')}</strong>
         <Show when={guest()} fallback={
-          <form class="system-actions" onSubmit={(event) => {
+          <form class="support-actions" onSubmit={(event) => {
             event.preventDefault();
             if (Date.now() >= end) return expire();
             if (new FormData(event.currentTarget).get('pin') !== supportOptions.pin) {
@@ -126,7 +126,7 @@ export function SupportPreview(props: {
           </form>
         }>
           <pre ref={(element: HTMLPreElement) => { preview = element; }} class="support-output" tabindex="0" aria-label={t('termGuest')}>{props.output}</pre>
-          <div class="system-actions">
+          <div class="support-actions">
             <SelectField label={t('termGuestCommand')} disabled={pending() > 0} value={command()} onChange={setCommand}
               options={props.commands.map(value => ({ value, label: value }))} />
             <Button variant="primary" disabled={pending() > 0 || !props.connected} onClick={request}>
@@ -137,7 +137,7 @@ export function SupportPreview(props: {
           <Show when={!props.connected}><p role="status">{t('termReconnectFirst')}</p></Show>
           <Show when={pending() > 0}>
             <strong>{t('termPending')} · <code>{command()}</code> · {t('termSeconds', { n: pending() })}</strong>
-            <div class="system-actions">
+            <div class="support-actions">
               <Button variant="primary" disabled={!props.connected} onClick={() => decide(true)}>{t('termAllow')}</Button>
               <Button variant="secondary" onClick={() => decide(false)}>{t('termReject')}</Button>
             </div>

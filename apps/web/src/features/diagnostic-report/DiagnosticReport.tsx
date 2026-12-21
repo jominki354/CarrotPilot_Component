@@ -4,6 +4,7 @@ import { localizedLabel, type SystemCatalog } from '@/entities/system';
 import { locale, t } from '@/shared/i18n';
 import { useUptimeLabel } from './uptime';
 import { remoteStatus, diagnosticStatus } from './connectionStatus';
+import './diagnostic-report.css';
 
 // Export only display summaries. Never serialize the catalog, session output or identifiers.
 function reportText(catalog: SystemCatalog, uptime: string): string {

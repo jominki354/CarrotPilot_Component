@@ -1,17 +1,15 @@
-import { For, Show, createMemo, createSignal, onCleanup } from 'solid-js';
-import { Button } from '@carrot/ui';
-import { localizedLabel, type SystemCatalog, type SystemLabel } from '@/entities/system';
+import { For, Show, createMemo, createSignal, onCleanup, onSettled } from 'solid-js';
+import { Button, Dialog } from '@carrot/ui';
+import { localizedLabel, recordSystemActivity, type SystemCatalog } from '@/entities/system';
 import { sampleCommands } from '@/entities/terminal';
 import { locale, t } from '@/shared/i18n';
-import { DiagnosticReport } from './DiagnosticReport';
+import { DiagnosticReport } from '@/features/diagnostic-report';
 import { SupportPreview } from './SupportPreview';
-import './terminal.css';
 
 const RECOVERY_REFERENCE_URL = '../../web-static/index.html#/recovery';
 
-export function TerminalBody(props: {
+export function TerminalSession(props: {
   catalog: SystemCatalog;
-  onSimulate: (message: SystemLabel) => void;
   onNotice: (message: string) => void;
 }) {
   const [supportOpen, setSupportOpen] = createSignal(false);
@@ -41,10 +39,18 @@ export function TerminalBody(props: {
   const terminal = () => props.catalog.terminal;
   const commands = createMemo(() => sampleCommands(terminal().path, terminal().content));
   const history: string[] = [];
-  let log!: HTMLPreElement;
+  let log!: HTMLDivElement;
   let input!: HTMLInputElement;
   let reconnectButton!: HTMLButtonElement;
   let scrollFrame: number | undefined;
+  onSettled(() => {
+    if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+    const followPrompt = () => {
+      if (document.activeElement === input) scrollToEnd();
+    };
+    window.visualViewport?.addEventListener('resize', followPrompt);
+    onCleanup(() => window.visualViewport?.removeEventListener('resize', followPrompt));
+  });
   onCleanup(() => {
     if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
   });
@@ -59,6 +65,9 @@ export function TerminalBody(props: {
   }
   function update(text: string) {
     setOutput(text.split('\n').slice(-300).join('\n'));
+    scrollToEnd();
+  }
+  function scrollToEnd() {
     if (scrollFrame !== undefined) return;
     scrollFrame = requestAnimationFrame(() => {
       scrollFrame = undefined;
@@ -68,7 +77,7 @@ export function TerminalBody(props: {
   function reconnect() {
     setConnected(true);
     queueMicrotask(() => {
-      if (input.isConnected && connected()) input.focus();
+      if (input.isConnected && connected() && !supportOpen()) input.focus();
     });
     resetInput();
     update(terminal().content);
@@ -83,7 +92,7 @@ export function TerminalBody(props: {
     }
     if (command === 'exit') {
       setConnected(false);
-      reconnectButton.focus();
+      if (!supportOpen()) reconnectButton.focus();
       resetInput();
       update(currentOutput().trimEnd() + ' exit\n' + t('termOffline'));
       return;
@@ -159,113 +168,113 @@ export function TerminalBody(props: {
     } else if (event.key.length === 1) setCtrl(false);
   }
 
+  const transcript = () => {
+    const text = currentOutput().trimEnd();
+    const prompt = terminal().prompt.trimEnd();
+    return connected() && text.endsWith(prompt) ? text.slice(0, -prompt.length) : text;
+  };
+  const support = () => terminal().actions.find(action => action.id === 'remote-support');
+  const recovery = () => terminal().actions.find(action => action.id === 'copy-recovery-address');
+  function closeSupport() {
+    setAddressOpen(false);
+    setSupportOpen(false);
+    props.onNotice(t('systemSupportEnded'));
+  }
+
   return (
     <>
-      <p class="cw-supporting-text">{t('termHint')}</p>
       <div class="system-terminal-shell">
         <div class="system-terminal__bar">
           <div class="system-terminal__meta">
-            <span class="system-terminal__status" role="status">
+            <span class="system-terminal__status" role="status" title={t('termHint')}>
               <Show when={connected()}><span class="system-terminal__dot" aria-hidden="true" /></Show>
-              {connected() ? t('systemTerminalStatus') : t('termOffline')}
+              {connected() ? t('termDemo') : t('termOffline')}
+              <Show when={connected()}><span class="cw-visually-hidden">{t('systemTerminalStatus')}</span></Show>
             </span>
-            <span class="system-terminal__path">
-              <span class="system-terminal__path-label">{t('systemTerminalPathLabel')}</span>{' '}
-              <code>{props.catalog.terminal.path}</code>
-            </span>
+            <code class="system-terminal__path" title={t('systemTerminalPathLabel')}>{terminal().path}</code>
           </div>
+          <Show when={support()}>
+            {action => (
+              <button type="button" class="system-terminal__reconnect" aria-haspopup="dialog"
+                aria-label={localizedLabel(action().label, locale())}
+                onClick={() => {
+                  recordSystemActivity(action().message, { action: action().id, status: 'done' });
+                  setSupportOpen(true);
+                }}>
+                {t('termSupport')}
+              </button>
+            )}
+          </Show>
           <button ref={reconnectButton} type="button" class="system-terminal__reconnect" onClick={reconnect}>
             {t('systemTerminalReconnect')}
           </button>
         </div>
-        <pre
-          ref={(element: HTMLPreElement) => { log = element; }}
-          class="system-terminal"
-          role="log"
-          aria-live="polite"
-          aria-label={localizedLabel(props.catalog.terminal.label, locale())}
-          tabindex="0"
-        >
-          <code>{currentOutput()}</code>
-        </pre>
-        <form class="terminal-command" onSubmit={(event) => { event.preventDefault(); submit(); }}>
-          <input ref={(element: HTMLInputElement) => { input = element; }}
-            aria-label={t('termInput')} placeholder={t('termInput')} disabled={!connected()}
-            autocomplete="off" autocapitalize="off" spellcheck={false} maxlength={160}
-            onKeyDown={keyboard} />
-          <button class="system-terminal__reconnect" type="submit" disabled={!connected()}>Enter</button>
-        </form>
-        <div
-          class="system-terminal__keys"
-          role="group"
-          aria-label={t('systemTerminalKeysLabel')}
-        >
+        <div ref={log} class="terminal-screen" tabindex="0" role="region" aria-label={t('navTerminal')}>
+          <pre class="system-terminal" role="log" aria-live="polite"
+            aria-label={localizedLabel(terminal().label, locale())}><code>{transcript()}</code></pre>
+          <form class="terminal-command" hidden={!connected()} onSubmit={event => {
+            event.preventDefault();
+            submit();
+            if (connected()) input.focus({ preventScroll: true });
+          }}>
+            <label for="terminal-input">{terminal().prompt}</label>
+            <input id="terminal-input" ref={input} aria-label={t('termInput')} aria-describedby="terminal-hint"
+              disabled={!connected()} placeholder={t('termInput')} autocomplete="off" autocapitalize="off" spellcheck={false}
+              enterkeyhint="send" maxlength={160} onKeyDown={keyboard} onInput={scrollToEnd} />
+            <button class="terminal-enter" type="submit" aria-label="Enter" disabled={!connected()} onMouseDown={event => event.preventDefault()}>↵</button>
+          </form>
+          <label class="terminal-canvas" for="terminal-input" aria-hidden="true" />
+          <span class="cw-visually-hidden" id="terminal-hint">{t('termHint')}</span>
+        </div>
+        <div class="system-terminal__keys" role="group" aria-label={t('systemTerminalKeysLabel')}>
           <For each={terminalKeys()}>
-            {(key) => (
-              <button
-                type="button"
-                class="system-terminal__key"
-                aria-label={key.aria}
-                disabled={!connected()}
+            {key => (
+              <button type="button" class="system-terminal__key" aria-label={key.aria} disabled={!connected()}
                 aria-pressed={key.id === 'ctrl' ? (ctrl() ? 'true' : 'false') : undefined}
-                onClick={() => handleKey(key.id)}
-              >
+                onMouseDown={event => event.preventDefault()} onClick={() => handleKey(key.id)}>
                 {key.label}
               </button>
             )}
           </For>
         </div>
       </div>
-      <div class="system-actions system-actions--spaced">
-        <For each={props.catalog.terminal.actions}>
-          {(action) => {
-            const support = action.id === 'remote-support';
-            const open = () => support ? supportOpen() : addressOpen();
-            return (
-              <Button
-                variant="secondary"
-                aria-expanded={open()}
-                aria-controls={open() ? action.id : undefined}
-                onClick={() => {
-                  const next = !open();
-                  if (support) setSupportOpen(next);
-                  else setAddressOpen(next);
-                  if (next) props.onSimulate(action.message);
-                  else if (support) props.onNotice(t('systemSupportEnded'));
-                }}
-              >
-                {support && open() ? t('systemSupportEnd') : localizedLabel(action.label, locale())}
+      <Dialog open={supportOpen()} title={t('termSupport')} closeLabel={t('close')} onClose={closeSupport}
+        footer={<Button variant="primary" onClick={closeSupport}>{t('systemSupportEnd')}</Button>}>
+        <Show when={supportOpen()}>
+          <div class="terminal-support">
+            <p class="cw-supporting-text">{t('systemSupportPreview')}</p>
+            <SupportPreview connected={connected()} commands={[...commands().keys()]} run={run} output={transcript()} />
+            <div class="support-actions">
+              <Button variant="secondary" onClick={() => connected() ? run('exit') : reconnect()}>
+                {connected() ? t('systemTerminalKeyDetach') : t('systemTerminalReconnect')}
               </Button>
-            );
-          }}
-        </For>
-        <a
-          class="cw-btn cw-btn--secondary"
-          href={RECOVERY_REFERENCE_URL}
-          rel="external"
-          data-recovery-link="true"
-        >
-          {localizedLabel(props.catalog.terminal.recoveryLink.label, locale())}
-        </a>
-      </div>
-      <Show when={addressOpen()}>
-        <label class="system-device-info__manual" id="copy-recovery-address">
-          {t('systemSampleAddress')}
-          <textarea
-            readonly
-            rows={2}
-            value={props.catalog.terminal.sampleRecoveryAddress}
-            onFocus={(event) => event.currentTarget.select()}
-          />
-        </label>
-      </Show>
-      <Show when={supportOpen()}>
-        <div class="system-diagnostic-result" id="remote-support">
-          <p class="cw-section-label" role="status">{t('systemSupportPreview')}</p>
-          <SupportPreview connected={connected()} commands={[...commands().keys()]} run={run} output={currentOutput()} />
-          <DiagnosticReport catalog={props.catalog} />
-        </div>
-      </Show>
+              <Show when={recovery()}>
+                {action => (
+                  <Button variant="secondary" aria-expanded={addressOpen()}
+                    aria-controls={addressOpen() ? action().id : undefined}
+                    onClick={() => {
+                      setAddressOpen(!addressOpen());
+                      if (addressOpen()) recordSystemActivity(action().message, { action: action().id, status: 'done' });
+                    }}>
+                    {localizedLabel(action().label, locale())}
+                  </Button>
+                )}
+              </Show>
+              <a class="cw-btn cw-btn--secondary" href={RECOVERY_REFERENCE_URL} rel="external" data-recovery-link="true">
+                {localizedLabel(terminal().recoveryLink.label, locale())}
+              </a>
+            </div>
+            <Show when={addressOpen()}>
+              <label class="system-device-info__manual" id="copy-recovery-address">
+                {t('systemSampleAddress')}
+                <textarea readonly rows={2} value={terminal().sampleRecoveryAddress}
+                  onFocus={event => event.currentTarget.select()} />
+              </label>
+            </Show>
+            <DiagnosticReport catalog={props.catalog} />
+          </div>
+        </Show>
+      </Dialog>
     </>
   );
 }

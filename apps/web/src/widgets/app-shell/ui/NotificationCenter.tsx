@@ -7,17 +7,23 @@ import { localizedLabel, systemActivity, systemCatalog, systemTaskSummary, type 
 import { locale, t } from '@/shared/i18n';
 import './notification-center.css';
 
-function taskFor(action: string): SystemTaskId | undefined {
+type NoticeTarget = SystemTaskId | 'terminal';
+
+function taskFor(action: string): NoticeTarget | undefined {
   if (action.startsWith('git_')) return 'update';
   if (action.startsWith('backup') || action.startsWith('restore')) return 'backup';
   if (action.startsWith('model_')) return 'models';
-  if (action === 'shell_cmd') return 'terminal';
+  if (action === 'shell_cmd' || action === 'remote-support' || action === 'copy-recovery-address') return 'terminal';
   if (action.startsWith('diagnostic') || action.endsWith('_tmux_log')) return 'diagnostics';
   if (['delete_all_videos', 'delete_all_logs', 'reset_calib', 'reboot', 'rebuild_all'].includes(action)) return 'danger';
   return undefined;
 }
 
-function linkTo(task?: SystemTaskId) {
+function linkTo(task?: NoticeTarget) {
+  if (task === 'terminal') {
+    const title = t('navTerminal');
+    return { href: '/terminal', title, linkLabel: t('noticesOpen', { name: title }) };
+  }
   const catalog = systemCatalog();
   const name = catalog && task ? systemTaskSummary(catalog, task, locale())?.name : null;
   return {

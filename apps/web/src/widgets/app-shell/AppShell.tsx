@@ -12,6 +12,7 @@ import {
   IconSearch,
   IconSettings,
   IconSystem,
+  IconTerminal,
   IconButton,
   SkipLink,
   SlidingIndicator,
@@ -37,6 +38,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: '/logs', labelKey: 'navLogs', icon: IconLogs },
   { href: '/settings', labelKey: 'navSettings', icon: IconSettings },
   { href: '/system', labelKey: 'navSystem', icon: IconSystem },
+  { href: '/terminal', labelKey: 'navTerminal', icon: IconTerminal },
 ];
 
 function CountBadge(props: { class: string; count: number }) {
@@ -100,7 +102,7 @@ export function AppShell(props: AppShellProps) {
   const pathname = () => normalizePath(location.pathname);
   const workspace = () => {
     const path = pathname();
-    return path === '/drive' || path.startsWith('/logs/replay/');
+    return path === '/drive' || path === '/terminal' || path.startsWith('/logs/replay/');
   };
   const notificationsLabel = () => {
     const count = unreadCount();
@@ -167,7 +169,7 @@ export function AppShell(props: AppShellProps) {
     <>
       <SkipLink targetId="main-content" label={t('skipToContent')} />
       <span class="cw-visually-hidden" role="status" aria-atomic="true">{pageTitle()}</span>
-      <div class="app-shell" data-workspace={workspace() ? 'true' : undefined}>
+      <div class="app-shell" data-terminal={pathname() === '/terminal' ? 'true' : undefined} data-workspace={workspace() ? 'true' : undefined}>
         <header class="app-topbar">
           <a class="app-brand" href="#/settings" aria-label={t('homeLabel')}>
             <img class="app-brand__mark" src={emblemSquareUrl} alt="" width="32" height="32" draggable={false} />

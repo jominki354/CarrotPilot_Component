@@ -44,7 +44,7 @@ export async function verifyPreferences(browser, base) {
       rows: Array.from(group.querySelectorAll('.system-row'), row => row.getAttribute('href') ?? 'vehicle'),
     }))), [
       { heading: 'system-maintain-title', rows: ['#/system/update', '#/system/models', '#/system/backup'] },
-      { heading: 'system-support-title', rows: ['#/system/diagnostics', '#/system/terminal', '#/system/danger'] },
+      { heading: 'system-support-title', rows: ['#/system/diagnostics', '#/system/danger'] },
       { heading: 'system-setup-title', rows: ['vehicle', '#/system/device', '#/system/navigation'] },
     ]);
     for (const width of [1280, 320]) {

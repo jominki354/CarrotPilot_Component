@@ -2,12 +2,12 @@
   <p class="doc-kicker">Templates</p>
   <h1>Applied Templates</h1>
   <p class="doc-lead">화면 이름을 누르면 사용법을 볼 수 있습니다. 열기를 누르면 예제가 새 창에서 열립니다. <a href="../compare.html">기능별 바로가기</a>에서 하위 화면을 검색할 수 있습니다.</p>
-  <div class="doc-tags"><span class="doc-tag">Solid 2 · Drive·Logs·Settings·System 슬라이스</span><span class="doc-tag">정적 참조 1화면</span></div>
+  <div class="doc-tags"><span class="doc-tag">Solid 2 · Drive·Logs·Settings·System·Terminal 슬라이스</span><span class="doc-tag">정적 참조 1화면</span></div>
 </header>
 
 <section class="doc-section">
   <h2>적용 템플릿 지도</h2>
-  <p>제품 화면은 <code>apps/intro</code>(Solid 2 인트로), <code>apps/web</code>(Solid 2 + Vite 8: App Shell + Drive·Logs·Settings·System 슬라이스, 빌드 산출물 <code>dist/</code>), <code>apps/web-static</code>(6999 Recovery 독립 화면 정적 참조, 나머지 라우트는 비교용)에 있습니다. 세 앱 모두 갤러리 문서 크롬을 두르지 않으며, 같은 토큰과 브랜드 자산을 직접 참조합니다.</p>
+  <p>제품 화면은 <code>apps/intro</code>(Solid 2 인트로), <code>apps/web</code>(Solid 2 + Vite 8: App Shell + Drive·Logs·Settings·System·Terminal 슬라이스, 빌드 산출물 <code>dist/</code>), <code>apps/web-static</code>(6999 Recovery 독립 화면 정적 참조, 나머지 라우트는 비교용)에 있습니다. 세 앱 모두 갤러리 문서 크롬을 두르지 않으며, 같은 토큰과 브랜드 자산을 직접 참조합니다.</p>
   <div class="table-wrap">
     <table class="doc-table">
       <thead><tr><th>템플릿</th><th>라이브</th><th>경로</th><th>문서에서 다루는 범위</th></tr></thead>
@@ -17,20 +17,21 @@
         <tr><td><a href="logs.html">Logs</a></td><td><a href="../../web/dist/#/logs" target="_blank" rel="noopener">열기<span class="sr-only"> (새 창)</span></a></td><td><code>/apps/<wbr>web/<wbr>dist/<wbr>#/logs</code></td><td>주행 요약을 열고, 구간별로 영상을 분석하거나 선택한 구간의 영상과 로그를 내려받습니다. 녹화 카드를 누르면 재생됩니다.</td></tr>
         <tr><td><a href="settings.html">Settings</a></td><td><a href="../../web/dist/#/settings" target="_blank" rel="noopener">열기<span class="sr-only"> (새 창)</span></a></td><td><code>/apps/<wbr>web/<wbr>dist/<wbr>#/settings</code></td><td>목록에서 값을 바꾸고 상세 화면에서 설명, 인기값, 이력을 확인합니다. 제목 옆 정보 아이콘으로 설정 코드를 열고, 오른쪽에서 프로필을 관리합니다.</td></tr>
         <tr><td><a href="system.html">System</a></td><td><a href="../../web/dist/#/system" target="_blank" rel="noopener">열기<span class="sr-only"> (새 창)</span></a></td><td><code>/apps/<wbr>web/<wbr>dist/<wbr>#/system</code></td><td>기기 상태를 확인하고 유지·관리, 진단·지원, 환경 설정에서 작업을 선택합니다.</td></tr>
+        <tr><td><a href="terminal.html">Terminal</a></td><td><a href="../../web/dist/#/terminal" target="_blank" rel="noopener">열기<span class="sr-only"> (새 창)</span></a></td><td><code>/apps/<wbr>web/<wbr>dist/<wbr>#/terminal</code></td><td>예제 명령을 실행하고, 단축키와 모의 게스트 지원을 시험합니다.</td></tr>
         <tr><td><a href="recovery.html">6999 Recovery</a></td><td><a href="../../web-static/index.html#/recovery" target="_blank" rel="noopener">열기<span class="sr-only"> (새 창)</span></a></td><td><code>/apps/<wbr>web-static/<wbr>#/recovery</code></td><td>독립 복구 화면, 릴리스 정보, 복구 확인, 진단·터미널·지원 (6999 독립 서비스 정적 참조)</td></tr>
         <tr><td><a href="states.html">Shared States</a></td><td><a href="states.html">문서</a></td><td>문서 전용</td><td>로딩, 빈 상태, 저장 피드백, 선택 모드, 위험 작업 확인</td></tr>
         <tr><td><a href="loading.html">Loading Screen</a></td><td><a href="loading.html">문서 데모</a></td><td>문서 내 데모</td><td>스켈레톤·스피너 조합과 감소 모션 규칙</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="doc-callout">Solid 슬라이스는 Drive·Logs·Settings·System 네 목적지가 모두 구현되었습니다. 6999 Recovery만 7000 앱과 분리된 독립 서비스/정적 참조(<code>apps/web-static</code>)로 남아 있으며, System 터미널의 “6999 복구 화면” 링크가 그 화면을 엽니다.</div>
+  <div class="doc-callout">Carrot Web의 다섯 번째 메뉴는 터미널입니다. 지원 창에서 독립된 6999 복구 화면으로 이동할 수 있습니다.</div>
 </section>
 
 <section class="doc-section">
   <h2>공통 규칙</h2>
   <ul>
     <li><strong>새 창 열기</strong>: 위 표에서 새 창으로 여는 링크에는 <code>target="_blank" rel="noopener"</code>와 스크린리더용 “(새 창)”을 함께 둡니다. 문서로 돌아올 때는 기존 탭의 문서를 그대로 사용합니다.</li>
-    <li><strong>토큰 직접 소비</strong>: 앱은 <code>@carrot/tokens</code>의 semantic·component 토큰과 <code>@carrot/brand</code> 자산만 사용합니다. Solid Drive·Logs·Settings·System은 <code>@carrot/ui</code> 알파 컴포넌트·아이콘 세트를 소비하고, 정적 참조 CSS의 <code>--tpl-*</code> 값은 레이아웃·로컬 별칭이며 색·라운드·그림자의 원본은 토큰입니다.</li>
+    <li><strong>토큰 직접 소비</strong>: 앱은 <code>@carrot/tokens</code>의 semantic·component 토큰과 <code>@carrot/brand</code> 자산만 사용합니다. Solid Drive·Logs·Settings·System·Terminal은 <code>@carrot/ui</code> 알파 컴포넌트·아이콘 세트를 소비하고, 정적 참조 CSS의 <code>--tpl-*</code> 값은 레이아웃·로컬 별칭이며 색·라운드·그림자의 원본은 토큰입니다.</li>
     <li><strong>테마·언어</strong>: 첫 페인트 전 인라인 스크립트로 저장된 선택이나 시스템 설정을 적용하고, 앱 바의 <code>테마 · 언어</code> 대화상자에서 라이트/다크와 한국어·English·简体中文를 전환합니다. Solid Settings는 <code>cw-theme-mode</code>·<code>cw-theme</code>, 언어는 Intro와 공유하는 <code>cw-locale</code>에 저장합니다.</li>
     <li>설정은 <code>carrot_settings.json</code>을 읽기 전용으로 복사한 데이터로, 로그는 실제 폴더와 파일 이름 규칙을 따른 예시 데이터로 확인합니다. 시스템 작업과 기기 명령은 모의 동작입니다. 녹화 MP4와 진단 보고서는 브라우저에 실제 파일로 저장할 수 있습니다.</li>
     <li><strong>반응형</strong>: 320px부터 넓은 데스크톱까지 가로 넘침 없이 동작하며, 640px 미만에서는 레일 대신 하단 내비게이션을 사용합니다.</li>
@@ -40,7 +41,7 @@
 
 <section class="doc-section">
   <h2>화면별 문서와 예제</h2>
-  <div class="doc-links"><a href="intro.html">Intro 문서</a><a href="drive.html">Drive 문서</a><a href="logs.html">Logs 문서</a><a href="settings.html">Settings 문서</a><a href="system.html">System 문서</a><a href="../../intro/dist/" target="_blank" rel="noopener">Intro 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/drive" target="_blank" rel="noopener">Drive 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/logs" target="_blank" rel="noopener">Logs 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">Settings 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/system" target="_blank" rel="noopener">System 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../resources.html">Resources</a><a href="../components/index.html">Components 전체 보기</a><a href="../foundations/index.html">Foundations 전체 보기</a><a href="../index.html">Overview</a></div>
+  <div class="doc-links"><a href="intro.html">Intro 문서</a><a href="drive.html">Drive 문서</a><a href="logs.html">Logs 문서</a><a href="settings.html">Settings 문서</a><a href="system.html">System 문서</a><a href="terminal.html">Terminal 문서</a><a href="../../intro/dist/" target="_blank" rel="noopener">Intro 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/drive" target="_blank" rel="noopener">Drive 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/logs" target="_blank" rel="noopener">Logs 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/settings" target="_blank" rel="noopener">Settings 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/system" target="_blank" rel="noopener">System 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../../web/dist/#/terminal" target="_blank" rel="noopener">Terminal 라이브 열기<span class="sr-only"> (새 창)</span></a><a href="../resources.html">Resources</a><a href="../components/index.html">Components 전체 보기</a><a href="../foundations/index.html">Foundations 전체 보기</a><a href="../index.html">Overview</a></div>
 </section>
 
 <!-- component-token-tables: navigation -->

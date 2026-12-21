@@ -7,7 +7,7 @@ import type {
 } from './types';
 
 export const maintenanceIds = ['update', 'models', 'backup'] as const;
-export const supportIds = ['diagnostics', 'terminal', 'danger'] as const;
+export const supportIds = ['diagnostics', 'danger'] as const;
 const TASK_IDS: readonly SystemTaskId[] = [...maintenanceIds, ...supportIds];
 
 // Route titles must be available before the device catalog arrives.
@@ -16,7 +16,6 @@ export const systemTaskNames: Record<SystemTaskId, SystemLabel> = {
   models: { ko: '모델·eGPU', en: 'Models · eGPU', 'zh-Hans': '模型·eGPU' },
   backup: { ko: '백업·복원', en: 'Backup & restore', 'zh-Hans': '备份与恢复' },
   diagnostics: { ko: '진단·연결', en: 'Diagnostics & connections', 'zh-Hans': '诊断与连接' },
-  terminal: { ko: '터미널·지원', en: 'Terminal & support', 'zh-Hans': '终端与支持' },
   danger: { ko: '전원·초기화', en: 'Power & reset', 'zh-Hans': '电源与重置' },
 };
 

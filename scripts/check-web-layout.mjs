@@ -53,7 +53,8 @@ const routes = depth ? [
   ['logs/replay/seg-1', '.replay-workspace'],
   ['logs?filter=screen', '.logs-card--screen'],
   ['settings/ATC?group=ATC_GENERAL', '[data-setting="AutoTurnControlSpeedTurn"]'],
-  ...['update', 'models', 'backup', 'diagnostics', 'terminal', 'danger']
+  ['terminal', '.terminal-screen'],
+  ...['update', 'models', 'backup', 'diagnostics', 'danger']
     .map((task) => ['system/' + task, '.system-task-head']),
 ];
 const menus = catalog.targets.filter((entry) => entry.path.startsWith('/apps/web/dist/#/'))

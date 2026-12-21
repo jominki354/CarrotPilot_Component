@@ -80,7 +80,7 @@ export async function verifySystemRegressions(browser, base) {
     await dialog.waitFor({ state: 'hidden' });
     assert.equal(await page.locator('.system-status-value').first().innerText(), 'v0.9.2');
     assert.deepEqual(await page.locator('.system-card').evaluateAll(cards =>
-      cards.map(card => card.querySelectorAll('.system-row').length)), [3, 3, 3]);
+      cards.map(card => card.querySelectorAll('.system-row').length)), [3, 2, 3]);
     await page.locator('a[href="#/system/update"]').first().click();
     await page.getByRole('button', { name: '업데이트 확인', exact: true }).waitFor();
     assert.equal(await page.getByRole('button', { name: '업데이트 설치' }).count(), 0);
@@ -118,16 +118,16 @@ export async function verifySystemRegressions(browser, base) {
     assert.doesNotMatch(report, /IMEI|동글 ID|시리얼|로컬 IP|git status|carrot@device/);
     await send.click();
     await result.waitFor({ state: 'hidden' });
-    await page.goto(`${base}#/system/terminal`);
+    await page.goto(`${base}#/terminal`);
     await page.getByRole('button', { name: '원격 지원 시작' }).click();
     await page.getByText(/모의 지원 세션입니다/).waitFor();
     assert.ok(await page.getByRole('button', { name: '세션 열기', exact: true }).isEnabled());
     assert.equal(await page.locator('.support-preview [name=pin]').count(), 0, 'guest input waits for an open session');
     assert.ok(await page.getByRole('button', { name: '진단 보고서 저장' }).isEnabled());
-    await page.getByRole('button', { name: '지원 종료' }).click();
-    await result.waitFor({ state: 'hidden' });
     await page.getByRole('button', { name: '6999 복구 주소 복사' }).click();
     assert.match(await page.locator('#copy-recovery-address textarea').inputValue(), /\.invalid:6999\//);
+    await page.getByRole('button', { name: '지원 종료' }).click();
+    await page.locator('.terminal-support').waitFor({ state: 'hidden' });
     await page.goto(`${base}#/system/danger`);
     await page.locator('.system-action-group').first().waitFor();
     assert.deepEqual(await page.locator('.system-action-group').evaluateAll((groups) =>

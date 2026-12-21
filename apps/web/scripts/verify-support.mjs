@@ -12,6 +12,16 @@ export async function verifySupport(browser, base) {
   try {
     await page.clock.install();
     await page.goto(base + '#/system/terminal');
+    await page.waitForURL(url => url.hash === '#/terminal');
+    const nav = page.locator('.app-bottomnav');
+    assert.equal(await nav.locator('a').count(), 5);
+    assert.equal(await nav.locator('[aria-current=page]').getAttribute('href'), '#/terminal');
+    assert.equal(await page.locator('.app-topbar').isVisible(), false);
+    const screen = page.locator('.terminal-screen');
+    await screen.waitFor();
+    const bounds = await page.locator('.system-terminal-shell').boundingBox();
+    assert.equal(bounds.y, 0);
+    assert.equal(bounds.height, (await nav.boundingBox()).y);
     await input.fill('pw');
     await button('Tab').click();
     assert.equal(await input.inputValue(), 'pwd');
@@ -34,10 +44,17 @@ export async function verifySupport(browser, base) {
     await input.press('Enter');
     await input.press('ArrowUp');
     await input.press('Enter');
+    await input.press('ArrowUp');
+    await input.press('Enter');
+    await page.waitForFunction(() => {
+      const log = document.querySelector('.terminal-screen');
+      return log.scrollTop > 0 && Math.abs(log.scrollHeight - log.clientHeight - log.scrollTop) < 1;
+    });
+    const bottom = await screen.evaluate(el => el.scrollTop);
     await button('PgUp').click();
-    assert.equal(await output.evaluate(el => el.scrollTop), 0);
+    assert.ok(await screen.evaluate(el => el.scrollTop) < bottom);
     await button('PgDn').click();
-    assert.ok(await output.evaluate(el => el.scrollTop > 0));
+    assert.equal(await screen.evaluate(el => el.scrollTop), bottom);
     await button('원격 지원 시작').click();
     await button('세션 열기').click();
     const pin = guest.locator('[name=pin]');
@@ -61,9 +78,10 @@ export async function verifySupport(browser, base) {
     assert.equal(await guest.locator('pre').textContent(), await output.textContent());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await button('승인 요청').click();
-    await button('분리').click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: '분리', exact: true }).click();
     await guest.getByText(/터미널에 다시 연결하세요/).waitFor();
-    await button('다시 연결').click();
+    await dialog.getByRole('button', { name: '다시 연결', exact: true }).click();
     assert.equal(await button('승인').count(), 0);
     await button('승인 요청').click();
     await button('만료 시뮬레이션').click();
@@ -81,6 +99,19 @@ export async function verifySupport(browser, base) {
     await pin.waitFor();
     await button('지원 종료').click();
     await guest.waitFor({ state: 'hidden' });
+    await nav.locator('a[href="#/system"]').click();
+    await page.locator('.system-page').waitFor();
+    assert.equal(await page.locator('.system-page a[href*="terminal"]').count(), 0);
+    assert.ok(await page.locator('.app-topbar').isVisible());
+    await nav.locator('a[href="#/terminal"]').click();
+    await input.waitFor();
+    await button('원격 지원 시작').click();
+    await guest.waitFor();
+    await page.goBack();
+    await guest.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).hash, '#/terminal');
+    await page.goBack();
+    await page.locator('.system-page').waitFor();
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

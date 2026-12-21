@@ -119,7 +119,6 @@ function TaskScreen(props: { gitTools?: boolean }) {
                   catalog={catalog() as SystemCatalog}
                   onSimulate={simulate}
                   onConfirm={setConfirmRequest}
-                  onNotice={showToast}
                   onOpenDeviceInfo={() => {
                     clearToast();
                     setDeviceInfoOpen(true);

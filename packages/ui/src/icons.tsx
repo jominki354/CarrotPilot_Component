@@ -145,6 +145,15 @@ export function IconSystem(props: IconProps) {
   );
 }
 
+export function IconTerminal(props: IconProps) {
+  return (
+    <svg {...strokeProps(props.class)}>
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+      <path d="m6.5 9 3 3-3 3M12 15h5" />
+    </svg>
+  );
+}
+
 export function IconCheck(props: IconProps) {
   return (
     <svg {...strokeProps(props.class)}>

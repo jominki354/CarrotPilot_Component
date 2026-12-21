@@ -3,14 +3,14 @@ const pages = {
   setting: '/settings',
   tools: '/system',
   logs: '/logs',
-  terminal: '/system/terminal',
+  terminal: '/terminal',
 } as const;
 type InitialPage = keyof typeof pages;
 const key = 'cw-last-page-v1';
 
 /** Never reopen confirmations, searches, specific videos or a preview from history. */
 export function rememberPage(path: string) {
-  const page = path === '/navigation' ? 'carrot' : path === '/system/terminal' ? 'terminal'
+  const page = path === '/navigation' ? 'carrot'
     : (Object.keys(pages) as InitialPage[]).find(id => path === pages[id] || path.startsWith(pages[id] + '/'));
   if (page) {
     try { localStorage.setItem(key, page); } catch { /* No persistent storage. */ }

@@ -1,0 +1,40 @@
+@layer cw.patterns {
+  .system-device-info__manual {
+    display: grid;
+    gap: var(--cw-space-2);
+    color: var(--cw-fg-default);
+    font-size: var(--cw-text-size-sm);
+  }
+
+  .system-device-info__manual input,
+  .system-device-info__manual textarea {
+    width: 100%;
+    padding: var(--cw-space-2);
+    color: inherit;
+    background: var(--cw-bg-inset);
+    border: var(--cw-border-width-thin) solid var(--cw-border-default);
+    border-radius: var(--cw-radius-md);
+    font: inherit;
+    min-height: var(--cw-size-touch);
+    resize: vertical;
+    user-select: text;
+  }
+
+  .system-report {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--cw-space-2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .system-report > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .system-report .cw-btn {
+    white-space: normal;
+  }
+}

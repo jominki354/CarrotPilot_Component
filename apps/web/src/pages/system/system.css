@@ -5,8 +5,7 @@
     align-content: start;
   }
 
-  .system-diagnostic-result,
-  .system-report {
+  .system-diagnostic-result {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
@@ -37,15 +36,6 @@
     font-size: var(--cw-text-size-xs);
     white-space: pre-wrap;
     user-select: text;
-  }
-
-  .system-report > * {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .system-report .cw-btn {
-    white-space: normal;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -144,27 +134,6 @@
   .system-device-info {
     display: grid;
     gap: var(--cw-space-4);
-  }
-
-  .system-device-info__manual {
-    display: grid;
-    gap: var(--cw-space-2);
-    color: var(--cw-fg-default);
-    font-size: var(--cw-text-size-sm);
-  }
-
-  .system-device-info__manual input,
-  .system-device-info__manual textarea {
-    width: 100%;
-    padding: var(--cw-space-2);
-    color: inherit;
-    background: var(--cw-bg-inset);
-    border: var(--cw-border-width-thin) solid var(--cw-border-default);
-    border-radius: var(--cw-radius-md);
-    font: inherit;
-    min-height: var(--cw-size-touch);
-    resize: vertical;
-    user-select: text;
   }
 
   .system-device-info__row:disabled {
@@ -417,155 +386,6 @@
 
   .system-actions .cw-btn {
     text-decoration: none;
-  }
-
-  .system-terminal-shell {
-    display: grid;
-    gap: var(--cw-system-terminal-gap);
-    min-width: 0;
-    padding: var(--cw-system-terminal-padding);
-    background: var(--cw-system-terminal-bg);
-    color: var(--cw-system-terminal-fg);
-    border: var(--cw-border-width-thin) solid var(--cw-system-terminal-border);
-    border-radius: var(--cw-system-terminal-radius);
-    box-shadow: var(--cw-system-terminal-shadow);
-  }
-
-  .system-terminal__bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--cw-system-terminal-bar-gap);
-    padding-bottom: var(--cw-system-terminal-bar-padding-bottom);
-    border-bottom: var(--cw-border-width-thin) solid var(--cw-system-terminal-bar-border);
-  }
-
-  .system-terminal__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--cw-system-terminal-bar-gap);
-    min-width: 0;
-  }
-
-  .system-terminal__status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--cw-system-terminal-bar-gap);
-    color: var(--cw-system-terminal-fg);
-    font-size: var(--cw-system-terminal-status-size);
-    font-weight: var(--cw-text-weight-medium);
-    line-height: var(--cw-text-leading-snug);
-  }
-
-  .system-terminal__dot {
-    flex: none;
-    width: var(--cw-system-terminal-dot-size);
-    height: var(--cw-system-terminal-dot-size);
-    background: var(--cw-system-terminal-dot-bg);
-    border-radius: var(--cw-radius-full);
-  }
-
-  .system-terminal__path {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--cw-system-terminal-keys-gap);
-    min-width: 0;
-    color: var(--cw-system-terminal-fg-muted);
-    font-size: var(--cw-system-terminal-path-size);
-    line-height: var(--cw-text-leading-snug);
-  }
-
-  .system-terminal__path code {
-    padding: var(--cw-system-terminal-path-code-padding-y) var(--cw-system-terminal-path-code-padding-x);
-    color: var(--cw-system-terminal-path-code-fg);
-    background: var(--cw-system-terminal-path-code-bg);
-    border-radius: var(--cw-system-terminal-path-code-radius);
-    font-family: var(--cw-text-family-mono);
-    overflow-wrap: anywhere;
-  }
-
-  .system-terminal__reconnect,
-  .system-terminal__key {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--cw-system-terminal-fg);
-    border: var(--cw-border-width-thin) solid var(--cw-system-terminal-reconnect-border);
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--cw-motion-duration-fast) var(--cw-motion-ease-standard),
-      border-color var(--cw-motion-duration-fast) var(--cw-motion-ease-standard);
-  }
-
-  .system-terminal__reconnect {
-    min-height: var(--cw-system-terminal-reconnect-min-height);
-    padding-inline: var(--cw-system-terminal-reconnect-padding-x);
-    background: var(--cw-system-terminal-reconnect-bg);
-    border-radius: var(--cw-system-terminal-reconnect-radius);
-    font-size: var(--cw-system-terminal-reconnect-size);
-    font-weight: var(--cw-text-weight-medium);
-    line-height: var(--cw-text-leading-snug);
-  }
-
-  @media (hover: hover) {
-    .system-terminal__reconnect:hover {
-      background: var(--cw-system-terminal-reconnect-bg-hover);
-    }
-  }
-
-  .system-terminal {
-    display: block;
-    min-width: 0;
-    min-height: calc(var(--cw-space-10) * 4);
-    margin: 0;
-    padding: 0;
-    overflow-x: auto;
-    color: var(--cw-system-terminal-fg);
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    font-family: var(--cw-text-family-mono);
-    font-size: var(--cw-system-terminal-font-size);
-    line-height: var(--cw-system-terminal-line-height);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .system-terminal:focus-visible,
-  .system-terminal__reconnect:focus-visible,
-  .system-terminal__key:focus-visible {
-    outline: var(--cw-focus-width) solid var(--cw-system-terminal-key-focus);
-    outline-offset: var(--cw-focus-offset);
-  }
-
-  .system-terminal__keys {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--cw-system-terminal-keys-gap);
-    padding-top: var(--cw-system-terminal-keys-padding-top);
-    border-top: var(--cw-border-width-thin) solid var(--cw-system-terminal-keys-border);
-  }
-
-  .system-terminal__key {
-    min-width: var(--cw-system-terminal-key-min-width);
-    min-height: var(--cw-system-terminal-key-min-height);
-    padding-inline: var(--cw-system-terminal-key-padding-x);
-    background: var(--cw-system-terminal-key-bg);
-    border-color: var(--cw-system-terminal-key-border);
-    border-radius: var(--cw-system-terminal-key-radius);
-    font-size: var(--cw-system-terminal-key-size);
-    line-height: var(--cw-text-leading-snug);
-  }
-
-  @media (hover: hover) {
-    .system-terminal__key:hover {
-      background: var(--cw-system-terminal-key-bg-hover);
-    }
   }
 
   .system-state {

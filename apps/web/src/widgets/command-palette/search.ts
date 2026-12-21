@@ -50,7 +50,6 @@ function systemDestinations(catalog: SystemCatalog): Destination[] {
     models: [...catalog.models.rows.map((row) => row.name), ...catalog.models.actions.map((action) => label(action.label))],
     backup: catalog.backup.rows.map((row) => label(row.title)),
     diagnostics: catalog.diagnostics.rows.map((row) => label(row.title)),
-    terminal: [...catalog.terminal.actions.map((action) => label(action.label)), label(catalog.terminal.recoveryLink.label)],
     danger: catalog.danger.groups.flatMap((group) => group.rows.map((row) => label(row.title))),
   };
   const destinations = systemSummaries(catalog, locale()).map((task) => ({
@@ -67,11 +66,16 @@ function systemDestinations(catalog: SystemCatalog): Destination[] {
 }
 
 export function menus(system: SystemCatalog | null): Destination[] {
+  const support = system?.terminal;
   const roots: Destination[] = [
     { title: t('navDrive'), path: '/drive', terms: ['drive', t('driveSound'), t('driveRecord'), t('driveControlDock')] },
     { title: t('navLogs'), path: '/logs', terms: ['logs'] },
     { title: t('navSettings'), path: '/settings', terms: ['settings'] },
     { title: t('navSystem'), path: '/system', terms: ['system', t('systemDeviceInfoTitle'), t('systemStatusTitle')] },
+    { title: t('navTerminal'), path: '/terminal', terms: [
+      'terminal', 'shell', t('termSupport'),
+      ...(support ? [...support.actions, support.recoveryLink].map(item => localizedLabel(item.label, locale())) : []),
+    ] },
   ];
   const group = (id: string) => '/settings?group=' + encodeURIComponent(id);
   return [

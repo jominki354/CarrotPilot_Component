@@ -77,4 +77,5 @@ export {
   IconSun,
   IconSwap,
   IconSystem,
+  IconTerminal,
 } from './icons';

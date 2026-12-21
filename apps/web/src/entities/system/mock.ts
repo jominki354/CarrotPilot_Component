@@ -60,15 +60,6 @@ export const SYSTEM_MOCK: SystemCatalog = {
       status: { ko: '정상', en: 'Healthy', 'zh-Hans': '正常' },
     },
     {
-      id: 'terminal',
-      name: systemTaskNames.terminal,
-      description: {
-        ko: '터미널, 원격 지원, 복구 주소',
-        en: 'Terminal, remote support, recovery address',
-        'zh-Hans': '终端、远程支持与恢复地址',
-      },
-    },
-    {
       id: 'danger',
       name: systemTaskNames.danger,
       description: {

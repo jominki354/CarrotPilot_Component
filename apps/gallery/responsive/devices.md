@@ -29,7 +29,7 @@ Responsive Lab(`apps/gallery/responsive/`)의 등록 기기 프리셋과 Materia
 <!-- AUTO:STATS:START -->
 - 데이터 원본: `apps/gallery/responsive/devices.json` (2026-12-17 기준)
 - 프리셋 52개: Galaxy Z Fold 10개, Galaxy Z Flip 10개, 모바일 9개, 태블릿 5개, PC · 노트북 11개, 경계 · 스트레스 7개
-- Material 3 폭 구간 5개, 대상 페이지 10개, 출처 8개
+- Material 3 폭 구간 5개, 대상 페이지 11개, 출처 8개
 - 웹 대상 아님: Galaxy Z Flip4 커버(위젯)
 <!-- AUTO:STATS:END -->
 

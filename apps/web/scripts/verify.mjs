@@ -210,7 +210,7 @@ try {
     railCurrent: document.querySelector('.app-rail__link[aria-current="page"]')?.textContent?.trim(),
     bottomCurrent: document.querySelector('.app-bottomnav__link[aria-current="page"]')?.textContent?.trim(),
   }));
-  check('shell: 4 destinations in rail + bottomnav, Settings current', nav.rail.join('/') === '주행/로그/설정/시스템' && nav.bottom.join('/') === '주행/로그/설정/시스템' && nav.railCurrent === '설정' && nav.bottomCurrent === '설정', JSON.stringify(nav));
+  check('shell: 5 destinations in rail + bottomnav, Settings current', nav.rail.join('/') === '주행/로그/설정/시스템/터미널' && nav.bottom.join('/') === '주행/로그/설정/시스템/터미널' && nav.railCurrent === '설정' && nav.bottomCurrent === '설정', JSON.stringify(nav));
   check('initial: default favorites render pressed state in ATC (1)', (await page.locator('.setting-row__favorite[aria-pressed="true"]').count()) === 1 && (await page.locator('.setting-row__favorite').first().getAttribute('aria-label')) === '즐겨찾기에서 제거');
   await shot(page, 'settings-1440-dark');
   await axe(page, 'settings desktop dark');
@@ -265,7 +265,7 @@ try {
   await closePrefs();
 
   await chooseLocale('English');
-  check('locale: English translates shell + Settings + open dialog and sets lang/title', (await page.locator('h1').innerText()) === 'Settings' && (await page.evaluate(() => document.documentElement.lang)) === 'en' && (await page.title()) === 'Settings · Carrot Web' && (await page.locator('.app-rail__link').allInnerTexts()).join('/') === 'Drive/Logs/Settings/System' && (await page.locator('dialog[open] .cw-dialog__title').innerText()) === 'Theme · Language');
+  check('locale: English translates shell + Settings + open dialog and sets lang/title', (await page.locator('h1').innerText()) === 'Settings' && (await page.evaluate(() => document.documentElement.lang)) === 'en' && (await page.title()) === 'Settings · Carrot Web' && (await page.locator('.app-rail__link').allInnerTexts()).join('/') === 'Drive/Logs/Settings/System/Terminal' && (await page.locator('dialog[open] .cw-dialog__title').innerText()) === 'Theme · Language');
   await chooseLocale('简体中文');
   check('locale: zh-Hans translates shell + Settings and sets lang', (await page.locator('h1').innerText()) === '设置' && (await page.evaluate(() => document.documentElement.lang)) === 'zh-Hans');
   await chooseLocale('한국어');
@@ -583,7 +583,7 @@ try {
   await page.locator('.app-rail__link', { hasText: '시스템' }).click();
   await waitHash(page, '#/system');
   await page.waitForSelector('.system-row');
-  check('system: rail route renders 8 task links with derived danger count', (await page.locator('h1').innerText()) === '시스템' && (await page.title()) === '시스템 · Carrot Web' && (await page.locator('.app-rail__link[aria-current="page"]').innerText()).includes('시스템') && (await page.locator('a.system-row').count()) === 8 && (await page.locator('button.system-row[aria-haspopup=dialog]').count()) === 1 && (await page.locator('a.system-row[href="#/system/danger"] .system-row__side').innerText()) === '8개');
+  check('system: rail route renders 7 task links with derived danger count', (await page.locator('h1').innerText()) === '시스템' && (await page.title()) === '시스템 · Carrot Web' && (await page.locator('.app-rail__link[aria-current="page"]').innerText()).includes('시스템') && (await page.locator('a.system-row').count()) === 7 && (await page.locator('button.system-row[aria-haspopup=dialog]').count()) === 1 && (await page.locator('a.system-row[href="#/system/danger"] .system-row__side').innerText()) === '8개');
   await axe(page, 'system desktop dark');
   await page.locator('.app-rail__link', { hasText: '설정' }).click();
   await waitHash(page, '#/settings');
@@ -613,7 +613,7 @@ try {
 
   // ---------- Responsive overflow + mobile ----------
   const overflowBad = [];
-  const routes = ['#/settings', '#/settings/DRIVING', '#/drive', '#/logs/replay/seg-1', '#/logs', '#/logs/trips/t1', '#/logs/trips/t3', '#/system', '#/system/update', '#/system/terminal', '#/system/danger'];
+  const routes = ['#/settings', '#/settings/DRIVING', '#/drive', '#/logs/replay/seg-1', '#/logs', '#/logs/trips/t1', '#/logs/trips/t3', '#/system', '#/system/update', '#/terminal', '#/system/danger'];
   for (const width of [320, 390, 600, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 700 ? 760 : 900 });
     for (const route of routes) {
@@ -1389,15 +1389,15 @@ try {
       [row.querySelector('.system-status-label'), row.querySelector('.system-status-value')]
         .map((el) => el?.textContent?.trim()).join(' ')),
   }));
-  check('system: eight task links, status summaries and derived danger count',
+  check('system: seven task links, status summaries and derived danger count',
     systemHome.title === '시스템 · Carrot Web' && systemHome.h1 === '시스템' && systemHome.rail === '시스템' &&
-    systemHome.rows.map((r) => r.title).join('/') === '업데이트/모델·eGPU/백업·복원/진단·연결/터미널·지원/전원·초기화/기기 설정/내비 표시' &&
-    systemHome.rows.map((r) => r.side).join('/') === 'v0.9.2/eGPU 연결됨//정상//8개//' &&
+    systemHome.rows.map((r) => r.title).join('/') === '업데이트/모델·eGPU/백업·복원/진단·연결/전원·초기화/기기 설정/내비 표시' &&
+    systemHome.rows.map((r) => r.side).join('/') === 'v0.9.2/eGPU 연결됨//정상/8개//' &&
     systemHome.rows.every((r) => r.desc) &&
-    systemHome.rows.map((r) => r.href).join('|') === '#/system/update|#/system/models|#/system/backup|#/system/diagnostics|#/system/terminal|#/system/danger|#/system/device|#/system/navigation',
+    systemHome.rows.map((r) => r.href).join('|') === '#/system/update|#/system/models|#/system/backup|#/system/diagnostics|#/system/danger|#/system/device|#/system/navigation',
     JSON.stringify(systemHome));
   check('system: maintenance and support, then preferences below device status',
-    systemHome.cards.map((c) => `${c.title}:${c.rows}`).join('|') === '유지·관리:3|진단·지원:3|환경 설정:3' &&
+    systemHome.cards.map((c) => `${c.title}:${c.rows}`).join('|') === '유지·관리:3|진단·지원:2|환경 설정:3' &&
     systemHome.statuses.slice(0, 2).join('|') === '소프트웨어 v0.9.2|주행 모델 N16 Nav' &&
     /^부팅 후 경과 \d+시간 \d+분$/.test(systemHome.statuses[2]),
     JSON.stringify(systemHome));
@@ -1596,8 +1596,10 @@ try {
   await logs.keyboard.press('Escape');
   await diagDeviceInfo.waitFor({ state: 'hidden' });
 
-  await logs.goto(`${BASE}#/system/terminal`, { waitUntil: 'networkidle' });
+  await logs.goto(`${BASE}#/terminal`, { waitUntil: 'networkidle' });
   await logs.waitForSelector('.system-terminal');
+  await logs.locator('.system-terminal__bar [aria-haspopup="dialog"]').click();
+  await logs.locator('.terminal-support').waitFor();
   const terminalInfo = await logs.evaluate(() => {
     const link = document.querySelector('[data-recovery-link]');
     return {
@@ -1607,16 +1609,18 @@ try {
       label: document.querySelector('.system-terminal')?.getAttribute('aria-label'),
       text: document.querySelector('.system-terminal')?.textContent?.trim(),
       status: document.querySelector('.system-terminal__status')?.textContent?.trim(),
-      path: document.querySelector('.system-terminal__path code')?.textContent?.trim(),
-      reconnect: document.querySelector('.system-terminal__reconnect')?.textContent?.trim(),
+      path: document.querySelector('.system-terminal__path')?.textContent?.trim(),
+      reconnect: document.querySelector('.system-terminal__reconnect:last-child')?.textContent?.trim(),
       keys: [...document.querySelectorAll('.system-terminal__key')].map((b) => b.textContent?.trim()),
-      actions: [...document.querySelectorAll('.system-task-page > .system-actions .cw-btn:not([data-recovery-link])')].map((b) => b.textContent?.trim()),
+      actions: [...document.querySelectorAll('.system-terminal__bar button')].map((b) => b.textContent?.trim()),
       recoveryText: link?.textContent?.trim(),
       recoveryAttr: link?.getAttribute('href'),
       recoveryResolved: link instanceof HTMLAnchorElement ? link.href : '',
     };
   });
-  check('system terminal parity: connected session header, path, scrollable log, 15-key onscreen bar and recovery link', terminalInfo.h1 === '터미널·지원' && terminalInfo.meta == null && terminalInfo.role === 'log' && terminalInfo.label === '터미널 세션' && terminalInfo.status === '연결됨' && terminalInfo.path === '/data/openpilot' && terminalInfo.reconnect === '다시 연결' && terminalInfo.text.startsWith('carrot@device:/data/openpilot$ git status --short --branch') && terminalInfo.text.includes('## main...origin/main') && terminalInfo.text.includes('load average: 0.42, 0.38, 0.35') && terminalInfo.keys.join('/') === 'Esc/Ctrl/Ctrl+C/Ctrl+D/지우기/분리/Tab/Home/End/PgUp/PgDn/↑/↓/←/→' && terminalInfo.actions.join('/') === '원격 지원 시작/6999 복구 주소 복사' && terminalInfo.recoveryText === '6999 복구 화면' && terminalInfo.recoveryAttr === '../../web-static/index.html#/recovery' && terminalInfo.recoveryResolved.endsWith('/apps/web-static/index.html#/recovery'), JSON.stringify(terminalInfo));
+  check('system terminal parity: connected session header, path, scrollable log, 15-key onscreen bar and recovery link', terminalInfo.h1 === '터미널' && terminalInfo.meta == null && terminalInfo.role === 'log' && terminalInfo.label === '터미널 세션' && terminalInfo.status.includes('연결됨') && terminalInfo.path === '/data/openpilot' && terminalInfo.reconnect === '다시 연결' && terminalInfo.text.startsWith('carrot@device:/data/openpilot$ git status --short --branch') && terminalInfo.text.includes('## main...origin/main') && terminalInfo.text.includes('load average: 0.42, 0.38, 0.35') && terminalInfo.keys.join('/') === 'Esc/Ctrl/Ctrl+C/Ctrl+D/지우기/분리/Tab/Home/End/PgUp/PgDn/↑/↓/←/→' && terminalInfo.actions.join('/') === '지원/다시 연결' && terminalInfo.recoveryText === '6999 복구 화면' && terminalInfo.recoveryAttr === '../../web-static/index.html#/recovery' && terminalInfo.recoveryResolved.endsWith('/apps/web-static/index.html#/recovery'), JSON.stringify(terminalInfo));
+  await logs.keyboard.press('Escape');
+  await logs.locator('.terminal-support').waitFor({ state: 'hidden' });
   await shot(logs, 'system-terminal-1440-dark');
   await axe(logs, 'system terminal dark');
   await logs.locator('.system-terminal__key').filter({ hasText: 'Ctrl+C' }).click();
@@ -1624,15 +1628,13 @@ try {
   const terminalKeyToast = await logs.locator('.cw-toast').innerText();
   await logs.locator('.system-terminal__key').filter({ hasText: '지우기' }).click();
   await waitToast(logs, '터미널 출력 지움 (시뮬레이션)');
-  check('system terminal keys: onscreen keys report simulated key input and Clear resets output to the prompt', terminalKeyToast === '터미널 키 Ctrl+C (시뮬레이션)' && (await logs.locator('.system-terminal').innerText()).trim() === 'carrot@device:/data/openpilot$', await logs.locator('.system-terminal').innerText());
-  await logs.locator('.system-terminal__bar .system-terminal__reconnect').click();
+  check('system terminal keys: onscreen keys report simulated key input and Clear resets output to the prompt', terminalKeyToast === '터미널 키 Ctrl+C (시뮬레이션)' && (await logs.locator('.system-terminal').innerText()).trim() === '' && (await logs.locator('.terminal-command label').textContent()).trim() === 'carrot@device:/data/openpilot$', await logs.locator('.system-terminal').innerText());
+  await logs.locator('.system-terminal__bar .system-terminal__reconnect:last-child').click();
   await waitToast(logs, '터미널 다시 연결 (시뮬레이션)');
   check('system terminal reconnect: restores the mock session output and reports simulated result', (await logs.locator('.system-terminal').innerText()).includes('load average: 0.42, 0.38, 0.35') && (await logs.locator('.cw-toast').innerText()) === '터미널 다시 연결 (시뮬레이션)');
-  await logs.locator('.system-task-page > .system-actions').getByRole('button', { name: '원격 지원 시작', exact: true }).click();
-  await waitToast(logs, '원격 지원 세션 (시뮬레이션)');
-  await logs.locator('.system-task-page > .system-actions').getByRole('button', { name: '6999 복구 주소 복사', exact: true }).click();
-  await waitToast(logs, '주소 복사 (시뮬레이션)');
-  check('system terminal: support and address copy actions report simulated results', (await logs.locator('.cw-toast').innerText()) === '주소 복사 (시뮬레이션)');
+  await logs.getByRole('button', { name: '원격 지원 시작', exact: true }).click();
+  await logs.getByRole('button', { name: '6999 복구 주소 복사', exact: true }).click();
+  check('terminal: recovery address is available inside support', (await logs.locator('#copy-recovery-address textarea').inputValue()).includes(':6999/'));
   await logs.locator('[data-recovery-link]').click();
   await logs.waitForFunction(() => location.pathname.endsWith('/apps/web-static/index.html') && location.hash === '#/recovery');
   await logs.waitForSelector('.recovery-wrap');
@@ -2629,9 +2631,9 @@ try {
   });
   await systemLoad.goto(`${BASE}#/system`, { waitUntil: 'domcontentloaded' });
   await systemLoad.waitForSelector('.page-loading [role="status"]');
-  check('system loading: skeleton mirrors all three groups before tasks resolve', (await systemLoad.locator('.page-loading [role="status"]').innerText()).includes('시스템 작업을 불러오는 중') && (await systemLoad.locator('.system-grid .system-card').count()) === 3 && (await systemLoad.locator('.system-skeleton__row').count()) === 9 && (await systemLoad.locator('.system-row').count()) === 0);
+  check('system loading: skeleton mirrors all three groups before tasks resolve', (await systemLoad.locator('.page-loading [role="status"]').innerText()).includes('시스템 작업을 불러오는 중') && (await systemLoad.locator('.system-grid .system-card').count()) === 3 && (await systemLoad.locator('.system-skeleton__row').count()) === 8 && (await systemLoad.locator('.system-row').count()) === 0);
   await systemLoad.waitForSelector('.system-row');
-  check('system loading: delayed snapshot resolves into the task list', (await systemLoad.locator('a.system-row').count()) === 8 && (await systemLoad.locator('button.system-row').count()) === 1);
+  check('system loading: delayed snapshot resolves into the task list', (await systemLoad.locator('a.system-row').count()) === 7 && (await systemLoad.locator('button.system-row').count()) === 1);
   await systemLoadCtx.close();
 
   const systemFailCtx = await browser.newContext({ viewport: { width: 1024, height: 800 }, colorScheme: 'light', locale: 'ko-KR' });
@@ -2648,7 +2650,7 @@ try {
   await systemFail.evaluate(() => { window.__CW_WEB_MOCK__.failSystem = false; });
   await systemFail.getByRole('button', { name: '다시 시도', exact: true }).click();
   await systemFail.waitForSelector('.system-row');
-  check('system error: retry recovers into the task list', (await systemFail.locator('.system-state').count()) === 0 && (await systemFail.locator('a.system-row').count()) === 8 && (await systemFail.locator('button.system-row').count()) === 1);
+  check('system error: retry recovers into the task list', (await systemFail.locator('.system-state').count()) === 0 && (await systemFail.locator('a.system-row').count()) === 7 && (await systemFail.locator('button.system-row').count()) === 1);
   await systemFailCtx.close();
 
   // ---------- Logs + System mobile 390 dark ----------
@@ -3003,7 +3005,7 @@ try {
     minRowHeight: Math.min(...[...document.querySelectorAll('.system-row')].map((el) => Math.round(el.getBoundingClientRect().height))),
     barHeight: Math.round(document.querySelector('.app-topbar').getBoundingClientRect().height),
   }));
-  check('system mobile 390: vehicle, eight task links and status strip in three groups stay within viewport with 44px+ row targets', systemMobileInfo.overflowX <= 1 && systemMobileInfo.rows === 9 && systemMobileInfo.links === 8 && systemMobileInfo.cards === 3 && systemMobileInfo.statusCells === 3 && systemMobileInfo.statusHeight >= 44 && systemMobileInfo.minRowHeight >= 44 && systemMobileInfo.barHeight <= 72, JSON.stringify(systemMobileInfo));
+  check('system mobile 390: vehicle, seven task links and status strip in three groups stay within viewport with 44px+ row targets', systemMobileInfo.overflowX <= 1 && systemMobileInfo.rows === 8 && systemMobileInfo.links === 7 && systemMobileInfo.cards === 3 && systemMobileInfo.statusCells === 3 && systemMobileInfo.statusHeight >= 44 && systemMobileInfo.minRowHeight >= 44 && systemMobileInfo.barHeight <= 72, JSON.stringify(systemMobileInfo));
   await shot(lsMobile, 'system-390-dark');
   await axe(lsMobile, 'system mobile dark');
   await lsMobile.goto(`${BASE}#/system/danger`, { waitUntil: 'networkidle' });
@@ -3017,18 +3019,18 @@ try {
   check('system danger mobile 390: eight rows and action buttons fit without overflow', dangerMobileInfo.overflowX <= 1 && dangerMobileInfo.rows === 8 && dangerMobileInfo.buttons.length === 8 && dangerMobileInfo.buttons.every((h) => h >= 44), JSON.stringify(dangerMobileInfo));
   await shot(lsMobile, 'system-danger-390-dark');
   await axe(lsMobile, 'system danger mobile dark');
-  await lsMobile.goto(`${BASE}#/system/terminal`, { waitUntil: 'networkidle' });
+  await lsMobile.goto(`${BASE}#/terminal`, { waitUntil: 'networkidle' });
   await lsMobile.waitForSelector('.system-terminal');
   await lsMobile.waitForTimeout(120);
   const terminalMobileInfo = await lsMobile.evaluate(() => ({
     overflowX: document.documentElement.scrollWidth - window.innerWidth,
     label: document.querySelector('.system-terminal')?.getAttribute('aria-label'),
-    actions: [...document.querySelectorAll('.system-task-page > .system-actions .cw-btn')].map((el) => Math.round(el.getBoundingClientRect().height)),
+    actions: [...document.querySelectorAll('.system-terminal__bar button')].map((el) => Math.round(el.getBoundingClientRect().height)),
     keys: [...document.querySelectorAll('.system-terminal__key')].map((el) => ({ w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) })),
-    reconnect: Math.round(document.querySelector('.system-terminal__reconnect').getBoundingClientRect().height),
+    reconnect: Math.round(document.querySelector('.system-terminal__reconnect:last-child').getBoundingClientRect().height),
     rect: (() => { const r = document.querySelector('.system-terminal-shell').getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right) }; })(),
   }));
-  check('system terminal mobile 390: log region, 15 44px keys, reconnect and actions fit the viewport', terminalMobileInfo.overflowX <= 1 && terminalMobileInfo.label === '터미널 세션' && terminalMobileInfo.actions.length === 3 && terminalMobileInfo.actions.every((h) => h >= 44) && terminalMobileInfo.keys.length === 15 && terminalMobileInfo.keys.every((k) => k.w >= 44 && k.h >= 44) && terminalMobileInfo.reconnect >= 44 && terminalMobileInfo.rect.left >= 0 && terminalMobileInfo.rect.right <= 390, JSON.stringify(terminalMobileInfo));
+  check('system terminal mobile 390: log region, 15 44px keys, reconnect and actions fit the viewport', terminalMobileInfo.overflowX <= 1 && terminalMobileInfo.label === '터미널 세션' && terminalMobileInfo.actions.length === 2 && terminalMobileInfo.actions.every((h) => h >= 44) && terminalMobileInfo.keys.length === 15 && terminalMobileInfo.keys.every((k) => k.w >= 44 && k.h >= 44) && terminalMobileInfo.reconnect >= 44 && terminalMobileInfo.rect.left >= 0 && terminalMobileInfo.rect.right <= 390, JSON.stringify(terminalMobileInfo));
   await shot(lsMobile, 'system-terminal-390-dark');
   await axe(lsMobile, 'system terminal mobile dark');
   await lsMobileCtx.close();
@@ -3297,7 +3299,7 @@ try {
     groups: [...document.querySelectorAll('.system-card__title')].map((el) => el.textContent?.trim()),
     overflowX: document.documentElement.scrollWidth - window.innerWidth,
   }));
-  check('system 320 English light: localized vehicle, tasks, groups, device labels and danger count', enSystem.title === 'System · Carrot Web' && enSystem.h1 === 'System' && enSystem.vehicleDesc === 'Change active vehicle fingerprint' && enSystem.rows.join('/') === 'Update/Models · eGPU/Backup & restore/Diagnostics & connections/Terminal & support/Power & reset/Choose vehicle/Device settings/Navigation display' && enSystem.statuses.join('/') === 'v0.9.2/eGPU connected/Healthy/8 items/Hyundai Sonata 2020–23' && enSystem.statusLabels.join('/') === 'Software/Driving model/Uptime' && enSystem.groups.join('/') === 'Maintenance/Diagnostics & support/Preferences' && enSystem.overflowX <= 1, JSON.stringify(enSystem));
+  check('system 320 English light: localized vehicle, tasks, groups, device labels and danger count', enSystem.title === 'System · Carrot Web' && enSystem.h1 === 'System' && enSystem.vehicleDesc === 'Change active vehicle fingerprint' && enSystem.rows.join('/') === 'Update/Models · eGPU/Backup & restore/Diagnostics & connections/Power & reset/Choose vehicle/Device settings/Navigation display' && enSystem.statuses.join('/') === 'v0.9.2/eGPU connected/Healthy/8 items/Hyundai Sonata 2020–23' && enSystem.statusLabels.join('/') === 'Software/Driving model/Uptime' && enSystem.groups.join('/') === 'Maintenance/Diagnostics & support/Preferences' && enSystem.overflowX <= 1, JSON.stringify(enSystem));
   await shot(en, 'system-320-en-light');
   await axe(en, 'system 320 English light');
   await en.goto(`${BASE}#/system/danger`, { waitUntil: 'networkidle' });
@@ -3317,18 +3319,22 @@ try {
   await waitDialogClosed(en);
   await waitToast(en, 'Reboot (simulated)');
   check('system danger 320 English: confirming reports localized simulated result', (await en.locator('.cw-toast').innerText()) === 'Reboot (simulated)');
-  await en.goto(`${BASE}#/system/terminal`, { waitUntil: 'networkidle' });
+  await en.goto(`${BASE}#/terminal`, { waitUntil: 'networkidle' });
   await en.waitForSelector('.system-terminal');
   await en.waitForTimeout(100);
+  await en.locator('.system-terminal__bar [aria-haspopup="dialog"]').click();
+  await en.locator('.terminal-support').waitFor();
   const enTerminal = await en.evaluate(() => ({
     h1: document.querySelector('h1')?.textContent?.trim(),
     meta: document.querySelector('.system-meta')?.textContent?.trim(),
     label: document.querySelector('.system-terminal')?.getAttribute('aria-label'),
-    actions: [...document.querySelectorAll('.system-task-page > .system-actions .cw-btn:not([data-recovery-link])')].map((el) => el.textContent?.trim()),
+    actions: [...document.querySelectorAll('.system-terminal__bar button')].map((el) => el.textContent?.trim()),
     recovery: document.querySelector('[data-recovery-link]')?.textContent?.trim(),
     overflowX: document.documentElement.scrollWidth - window.innerWidth,
   }));
-  check('system terminal 320 English: compact header, session label, actions and recovery link fit', enTerminal.h1 === 'Terminal & support' && enTerminal.meta == null && enTerminal.label === 'Terminal session' && enTerminal.actions.join('/') === 'Start remote support/Copy 6999 recovery address' && enTerminal.recovery === '6999 recovery screen' && enTerminal.overflowX <= 1, JSON.stringify(enTerminal));
+  check('system terminal 320 English: compact header, session label, actions and recovery link fit', enTerminal.h1 === 'Terminal' && enTerminal.meta == null && enTerminal.label === 'Terminal session' && enTerminal.actions.join('/') === 'Support/Reconnect' && enTerminal.recovery === '6999 recovery screen' && enTerminal.overflowX <= 1, JSON.stringify(enTerminal));
+  await en.keyboard.press('Escape');
+  await en.locator('.terminal-support').waitFor({ state: 'hidden' });
   await axe(en, 'system terminal 320 English light');
   await shot(en, 'system-terminal-320-en-light');
   await enCtx.close();
@@ -3525,7 +3531,7 @@ try {
     rows: [...document.querySelectorAll('.system-row__title')].map((el) => el.textContent?.trim()),
     statuses: [...document.querySelectorAll('.system-row__side')].map((el) => el.textContent?.trim()),
   }));
-  check('system zh-Hans: localized preferences and links and derived danger count', zhSystem.title === '系统 · Carrot Web' && zhSystem.h1 === '系统' && zhSystem.rows.join('/') === '更新/模型·eGPU/备份与恢复/诊断与连接/终端与支持/电源与重置/选择车辆/设备设置/导航显示' && zhSystem.statuses.join('/') === 'v0.9.2/eGPU 已连接/正常/8 项/Hyundai Sonata 2020–23', JSON.stringify(zhSystem));
+  check('system zh-Hans: localized preferences and links and derived danger count', zhSystem.title === '系统 · Carrot Web' && zhSystem.h1 === '系统' && zhSystem.rows.join('/') === '更新/模型·eGPU/备份与恢复/诊断与连接/电源与重置/选择车辆/设备设置/导航显示' && zhSystem.statuses.join('/') === 'v0.9.2/eGPU 已连接/正常/8 项/Hyundai Sonata 2020–23', JSON.stringify(zhSystem));
   await axe(zh, 'system zh-Hans desktop dark');
   await zh.goto(`${BASE}#/system/danger`, { waitUntil: 'networkidle' });
   await zh.waitForSelector('.system-row--action');
@@ -3540,16 +3546,20 @@ try {
   await zh.locator('dialog[open] .cw-dialog__foot .cw-btn--danger').click();
   await waitDialogClosed(zh);
   await waitToast(zh, '重启（模拟）');
-  await zh.goto(`${BASE}#/system/terminal`, { waitUntil: 'networkidle' });
+  await zh.goto(`${BASE}#/terminal`, { waitUntil: 'networkidle' });
   await zh.waitForSelector('.system-terminal');
+  await zh.locator('.system-terminal__bar [aria-haspopup="dialog"]').click();
+  await zh.locator('.terminal-support').waitFor();
   const zhTerminal = await zh.evaluate(() => ({
     h1: document.querySelector('h1')?.textContent?.trim(),
     meta: document.querySelector('.system-meta')?.textContent?.trim(),
     label: document.querySelector('.system-terminal')?.getAttribute('aria-label'),
-    actions: [...document.querySelectorAll('.system-task-page > .system-actions .cw-btn:not([data-recovery-link])')].map((el) => el.textContent?.trim()),
+    actions: [...document.querySelectorAll('.system-terminal__bar button')].map((el) => el.textContent?.trim()),
     recovery: document.querySelector('[data-recovery-link]')?.textContent?.trim(),
   }));
-  check('system terminal zh-Hans: compact header, session label, actions and recovery link', zhTerminal.h1 === '终端与支持' && zhTerminal.meta == null && zhTerminal.label === '终端会话' && zhTerminal.actions.join('/') === '开始远程支持/复制 6999 恢复地址' && zhTerminal.recovery === '6999 恢复页面', JSON.stringify(zhTerminal));
+  check('system terminal zh-Hans: compact header, session label, actions and recovery link', zhTerminal.h1 === '终端' && zhTerminal.meta == null && zhTerminal.label === '终端会话' && zhTerminal.actions.join('/') === '支持/重新连接' && zhTerminal.recovery === '6999 恢复页面', JSON.stringify(zhTerminal));
+  await zh.keyboard.press('Escape');
+  await zh.locator('.terminal-support').waitFor({ state: 'hidden' });
   await axe(zh, 'system terminal zh-Hans dark');
   await zhCtx.close();
 

@@ -74,6 +74,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [route, selector] of [
     ['drive?demo=1', '.drive-workspace'], ['settings', '.settings-page'],
+    ['terminal', '.terminal-command input'],
     ['system/update', '.system-task-page'], ['logs?filter=screen', '.logs-card--screen'],
     ['logs?video=seg-2&analysis=1', '.replay-side'],
   ]) await open('apps/web/dist/#/' + route, selector);

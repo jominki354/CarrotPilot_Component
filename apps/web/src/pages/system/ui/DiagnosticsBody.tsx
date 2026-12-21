@@ -10,8 +10,7 @@ import { SystemActionRow, SystemDisclosureButton, SystemLinkRow } from './System
 import { MapboxManager, SshManager } from './CredentialSamples';
 import { SampleClock, SampleConsole, SampleTransfer } from './DiagnosticTools';
 import './diagnostic-depth.css';
-import { DiagnosticReport } from './DiagnosticReport';
-import { diagnosticStatus, remoteStatus } from './connectionStatus';
+import { DiagnosticReport, diagnosticStatus, remoteStatus } from '@/features/diagnostic-report';
 
 export function DiagnosticsBody(props: {
   catalog: SystemCatalog;

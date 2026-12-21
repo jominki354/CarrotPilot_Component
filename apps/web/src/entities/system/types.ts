@@ -2,7 +2,7 @@ export type SystemLocale = 'ko' | 'en' | 'zh-Hans';
 
 export type SystemLabel = Record<SystemLocale, string>;
 
-export type SystemTaskId = 'update' | 'models' | 'backup' | 'diagnostics' | 'terminal' | 'danger';
+export type SystemTaskId = 'update' | 'models' | 'backup' | 'diagnostics' | 'danger';
 
 export type SystemStatus = 'idle' | 'loading' | 'ready' | 'error';
 

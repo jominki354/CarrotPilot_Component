@@ -228,17 +228,20 @@ async function runJob(page, { target, theme }) {
     const route = page.url();
     const documentHandle = await page.evaluateHandle(() => document);
     const product = target.path.startsWith('/apps/web/dist/');
+    const terminal = target.id === 'web-terminal';
+    const field = page.locator(terminal ? '.terminal-command input' : 'dialog[open] input[type=search]');
+    const draft = terminal ? 'git status' : 'AutoTurn';
     if (product) {
-      await page.locator('.app-search').click();
-      await page.locator('dialog[open] input[type=search]').fill('AutoTurn');
+      if (!terminal) await page.locator('.app-search').click();
+      await field.fill(draft);
     }
     for (const device of [foldMain, foldCover]) {
       await resize(device);
       const { overflowPx } = await inspectViewport(page);
       const sameDocument = await documentHandle.evaluate((original) => original === document).catch(() => false);
-      const input = product ? await page.locator('dialog[open] input[type=search]').evaluateAll((inputs) => inputs[0]?.value) : null;
+      const input = product ? await field.evaluateAll((inputs) => inputs[0]?.value) : null;
       totalChecks++;
-      if (!sameDocument || page.url() !== route || overflowPx > 1 || (product && input !== 'AutoTurn')) {
+      if (!sameDocument || page.url() !== route || overflowPx > 1 || (product && input !== draft)) {
         totalFailures++;
         jobFailures.push({ type: 'fold-continuity', device: device.id, sameDocument, overflowPx, input, route: page.url() });
       }

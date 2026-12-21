@@ -12,6 +12,7 @@ function sectionOf(path: string): string {
   if (path === '/navigation' || path === '/drive' || path.startsWith('/drive/')) return 'drive';
   if (path === '/logs' || path.startsWith('/logs/')) return 'logs';
   if (path === '/system' || path.startsWith('/system/')) return 'system';
+  if (path === '/terminal') return 'terminal';
   return 'settings';
 }
 
@@ -24,7 +25,7 @@ function depthOf(path: string): number {
 
 /**
  * Classifies route-to-route navigation for scoped #main-content opaque GPU transitions:
- * - Peer top-level switches (drive <-> logs <-> settings <-> system) -> null (instant content swap + SlidingIndicator)
+ * - Peer top-level switches (drive <-> logs <-> settings <-> system <-> terminal) -> null (instant content swap + SlidingIndicator)
  * - Hierarchical drill-down (/logs -> /logs/trips/:id, /system -> /system/:task, /logs -> /logs/replay/:segment) -> 'push' / 'pop'
  * - Internal /settings/* updates -> null (handled natively by Settings dual-pane / sidebar)
  */

@@ -353,6 +353,11 @@
       "summary": "기기 상태와 유지·관리, 진단·지원, 환경 설정의 작업 순서와 확인 절차"
     },
     {
+      "slug": "terminal",
+      "title": "Terminal",
+      "summary": "전체 화면 터미널과 단축키, 모의 게스트 지원과 복구"
+    },
+    {
       "slug": "recovery",
       "title": "6999 Recovery",
       "summary": "앱 셸 없이 동작하는 독립 6999 복구 화면과 확인 흐름"

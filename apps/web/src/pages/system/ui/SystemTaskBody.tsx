@@ -3,7 +3,6 @@ import type { SystemActivityEntry, SystemCatalog, SystemLabel, SystemTaskId } fr
 import { BackupBody } from './BackupBody';
 import { ModelsBody } from './ModelsBody';
 import { UpdateBody, DangerBody } from './MaintenanceBody';
-import { TerminalBody } from './TerminalBody';
 import { DiagnosticsBody } from './DiagnosticsBody';
 
 export interface SystemConfirmRequest {
@@ -27,7 +26,6 @@ interface SystemTaskBodyProps {
   catalog: SystemCatalog;
   onSimulate: SystemSimulationHandler;
   onConfirm: (request: SystemConfirmRequest) => void;
-  onNotice: (message: string) => void;
   onOpenDeviceInfo?: () => void;
 }
 
@@ -52,13 +50,6 @@ export function SystemTaskBody(props: SystemTaskBodyProps) {
         <DiagnosticsBody
           catalog={props.catalog}
           onOpenDeviceInfo={props.onOpenDeviceInfo}
-        />
-      </Show>
-      <Show when={props.taskId === 'terminal'}>
-        <TerminalBody
-          catalog={props.catalog}
-          onSimulate={props.onSimulate}
-          onNotice={props.onNotice}
         />
       </Show>
       <Show when={props.taskId === 'danger'}>
