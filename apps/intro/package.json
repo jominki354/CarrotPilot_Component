@@ -1,0 +1,30 @@
+{
+  "name": "@carrot/intro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Carrot first-install intro page — first real Solid 2 + Vite 8 template (uses @carrot/tokens, @carrot/brand)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@carrot/brand": "workspace:*",
+    "@carrot/tokens": "workspace:*",
+    "@carrot/ui": "workspace:*",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.8",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
