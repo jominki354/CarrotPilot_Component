@@ -1,0 +1,33 @@
+{
+  "name": "@carrot/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Carrot Web — Solid 2 + Vite 8 app slice (App Shell + Settings, token/component driven)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check:gallery": "tsc --noEmit -p ../gallery/tsconfig.json",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@carrot/brand": "workspace:*",
+    "@carrot/tokens": "workspace:*",
+    "@carrot/ui": "workspace:*",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.8",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

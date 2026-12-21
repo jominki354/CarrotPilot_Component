@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@carrot/tokens/tokens.css": ["../../packages/tokens/dist/tokens.css"],
+      "@carrot/brand/*": ["../../packages/brand/*"],
+      "@carrot/ui": ["../../packages/ui/src/index.ts"],
+      "@carrot/ui/styles.css": ["../../packages/ui/src/styles.css"],
+      "@carrot/ui/meta": ["../../packages/ui/src/meta.ts"]
+    }
+  },
+  "include": ["src/**/*", "vite.config.ts"]
+}

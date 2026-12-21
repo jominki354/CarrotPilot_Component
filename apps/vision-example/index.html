@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vision 예시 · Carrot</title>
+    <link rel="icon" href="data:," />
+    <script>
+      (() => {
+        const requested = new URLSearchParams(location.search).get('theme');
+        let saved;
+        try { saved = localStorage.getItem('cw-tokens-theme'); } catch {}
+        const system = matchMedia('(prefers-color-scheme: light)');
+        const preferred = [requested, saved].find(value => value === 'light' || value === 'dark');
+        const apply = () => { document.documentElement.dataset.theme = preferred || (system.matches ? 'light' : 'dark'); };
+        apply();
+        if (!preferred) system.addEventListener('change', apply);
+      })();
+    </script>
+    <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="../../packages/ui/src/styles.css" />
+    <link rel="stylesheet" href="./example.css" />
+  </head>
+  <body>
+    <header class="example-bar">
+      <div class="example-bar__copy">
+        <h1>Vision 예시</h1>
+        <span>원본 Carrot HUD와 WebGL2 도로 그래픽을 표시합니다. 하단 제어 독과 AR은 제외했습니다.</span>
+      </div>
+      <span class="cw-badge">모의 화면</span>
+    </header>
+
+    <main class="vision-stage" id="carrotStage" aria-label="Carrot Vision 예시 무대">
+      <div class="vision-camera" aria-hidden="true"></div>
+      <canvas class="vision-road" id="visionRoadCanvas" aria-label="도로 오버레이 그래픽"></canvas>
+      <!-- 원본 HUD 오버레이(--chud)가 이 무대 안에 마운트됩니다 -->
+    </main>
+
+    <script src="./original/vision_webgl2.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

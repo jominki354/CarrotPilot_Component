@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#080707" />
+  <title>Drive — Carrot Web</title>
+  <link rel="icon" href="../../packages/brand/assets/icons/favicon.svg" type="image/svg+xml" />
+  <script>
+    // Pre-paint theme: saved choice (Settings › 화면·디스플레이 › 테마) or system preference.
+    (function () {
+      try {
+        var saved = localStorage.getItem('cw-web-theme') || '시스템';
+        var dark = saved === '다크' || (saved === '시스템' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../packages/brand/fonts.css" />
+  <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div id="app"></div>
+  <dialog id="overlay" aria-labelledby="overlayTitle"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

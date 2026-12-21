@@ -1,0 +1,77 @@
+@layer cw.patterns {
+  .system-terminal-shell .system-terminal,
+  .support-output {
+    max-height: calc(var(--cw-space-10) * 7);
+    overflow: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .terminal-command {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--cw-system-terminal-keys-gap);
+  }
+
+  .terminal-command input {
+    min-width: 0;
+    background: transparent;
+    color: var(--cw-system-terminal-fg);
+    border: var(--cw-border-width-thin) solid var(--cw-system-terminal-reconnect-border);
+    border-radius: var(--cw-system-terminal-reconnect-radius);
+    font-family: var(--cw-text-family-mono);
+    font-size: var(--cw-system-terminal-font-size);
+    padding-inline: var(--cw-system-terminal-key-padding-x);
+  }
+
+  .terminal-command input::placeholder {
+    color: var(--cw-system-terminal-fg-muted);
+  }
+
+  .terminal-command input:focus-visible,
+  .system-terminal__key[aria-pressed="true"] {
+    outline: var(--cw-focus-width) solid var(--cw-system-terminal-key-focus);
+  }
+
+  .system-terminal-shell :is(.system-terminal__key, .system-terminal__reconnect, input):disabled {
+    opacity: var(--cw-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .support-preview [role="timer"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .support-preview,
+  .support-settings,
+  .support-settings > label {
+    min-width: 0;
+    display: grid;
+    gap: var(--cw-space-3);
+  }
+
+  .support-settings {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .support-settings > label {
+    gap: var(--cw-space-1);
+  }
+
+  .support-preview .system-actions > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .support-output {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: var(--cw-system-terminal-padding);
+    background: var(--cw-system-terminal-bg);
+    color: var(--cw-system-terminal-fg);
+    border-radius: var(--cw-system-terminal-radius);
+    font-family: var(--cw-text-family-mono);
+    font-size: var(--cw-system-terminal-font-size);
+  }
+}

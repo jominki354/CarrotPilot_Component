@@ -1,0 +1,22 @@
+@layer cw.patterns {
+  .upload-preferences input[type='url'] {
+    margin-top: var(--cw-space-2);
+    min-width: 0;
+    width: 100%;
+    min-height: var(--cw-field-height-sm);
+    padding-inline: var(--cw-field-padding-x);
+    background: var(--cw-field-bg-default);
+    color: var(--cw-field-fg-default);
+    border: var(--cw-field-border-width) solid var(--cw-field-border-default);
+    border-radius: var(--cw-field-radius);
+    font-family: var(--cw-field-font-family);
+    font-size: var(--cw-field-font-size);
+    line-height: var(--cw-field-font-leading);
+  }
+  .upload-preferences input[type='url']:focus {
+    border-color: var(--cw-field-border-focus);
+  }
+  .upload-preferences input[type='url'][aria-invalid='true'] {
+    border-color: var(--cw-field-border-invalid);
+  }
+}
