@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Carrot CI brand board</title>
+  <script>
+    (() => {
+      try {
+        const asked = new URLSearchParams(location.search).get('theme');
+        const saved = localStorage.getItem('cw-tokens-theme');
+        const theme = asked === 'light' || asked === 'dark' ? asked : saved;
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../tokens/dist/tokens.css">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../badge-font.css">
+  <link rel="stylesheet" href="../../../apps/gallery/assets/site-chrome.css">
+  <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="docs-topbar">
+    <div class="docs-topbar__left">
+      <a class="docs-brand" href="../../../apps/gallery/index.html">
+        <img class="docs-brand__mark" src="../assets/mark/carrot-emblem-square.svg" alt="" width="24" height="24">
+        <span class="docs-brand__name">Carrot Web</span>
+        <span class="docs-brand__sep" aria-hidden="true">/</span>
+        <span class="docs-brand__crumb">Design System</span>
+      </a>
+    </div>
+    <nav class="docs-topbar__nav tool-switch" aria-label="도구 전환">
+      <a href="../../../apps/gallery/index.html">← 문서</a>
+      <span class="tool-switch__divider" aria-hidden="true"></span>
+      <a href="../../../apps/gallery/responsive/">Responsive Lab</a>
+      <a href="../../../apps/gallery/catalog.html">라이브 카탈로그</a>
+      <a href="./" aria-current="page">브랜드 보드</a>
+    </nav>
+    <div class="docs-topbar__actions">
+      <span class="docs-version">v1.3</span>
+      <button class="docs-theme-btn" data-theme-toggle type="button">라이트로 보기</button>
+    </div>
+  </header>
+
+  <section class="tool-ws-bar" aria-label="도구 보기 전환">
+    <div class="tool-ws-bar__inner">
+      <div class="tool-ws-bar__id">
+        <h1 class="tool-ws-bar__title" id="hero-title">브랜드 보드</h1>
+        <p class="tool-ws-bar__desc">Carrot 배지 CI · 실시간 라벨 편집기 · SVG 자산</p>
+      </div>
+      <div class="tool-tabs" role="tablist" aria-label="브랜드 보드 보기" data-tool-tabs>
+        <button class="tool-tab" type="button" role="tab" id="tab-labels" aria-controls="labels" aria-selected="true" data-tab="labels">라벨 편집기</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-structure" aria-controls="structure" aria-selected="false" tabindex="-1" data-tab="structure">배지 구조</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-assets" aria-controls="assets" aria-selected="false" tabindex="-1" data-tab="assets">자산</button>
+        <button class="tool-tab" type="button" role="tab" id="tab-rules" aria-controls="color-rules" aria-selected="false" tabindex="-1" data-tab="color-rules">색상 · 규칙</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="tool-shell">
+      <section class="tool-panel" id="structure" role="tabpanel" aria-labelledby="tab-structure" hidden>
+        <div class="tool-panel__head">
+          <div class="tool-panel__head-main">
+            <h2 id="structure-title">배지 구조</h2>
+            <p>마스코트와 C 링은 고정하고 라벨만 위아래 슬롯으로 나눕니다. 기본값 <span data-brand-default="pair">CARROT / PILOT</span> 기준 배지는 외곽선 패스, 템플릿은 편집 가능한 텍스트입니다.</p>
+          </div>
+          <div class="tool-panel__actions">
+            <a class="btn btn--secondary" href="../assets/badge/carrot-pilot-badge.svg" download>기준 배지 SVG</a>
+          </div>
+        </div>
+        <div class="structure">
+          <div class="structure__stage">
+            <img src="../assets/badge/carrot-badge-template.svg" alt="위아래 라벨이 텍스트로 들어 있는 Carrot 배지 템플릿" width="420" height="420">
+          </div>
+          <div>
+            <dl class="spec-list">
+              <div>
+                <dt>위 라벨</dt>
+                <dd><strong>마스터브랜드 슬롯.</strong> 기본값은 <span data-brand-default="top">CARROT</span>. 다른 이름의 배지를 만들 때만 바꾸고 8자 이하로 둔다.</dd>
+              </div>
+              <div>
+                <dt>아래 라벨</dt>
+                <dd><strong>제품/기능 슬롯.</strong> 기본값은 <span data-brand-default="bottom">PILOT</span>. ASSIST, WEB, RECOVERY처럼 짧은 이름을 넣는다. 3~9자를 기준으로 크기를 맞추고, 아래쪽은 자간을 조금 넓게 잡는다.</dd>
+              </div>
+              <div>
+                <dt>엠블럼</dt>
+                <dd><strong>라벨을 뗀 형태.</strong> C 링과 마스코트만 남긴다. 글자가 읽히지 않는 96px 아래, 파비콘과 앱 아이콘에 쓴다.</dd>
+              </div>
+              <div>
+                <dt>글자</dt>
+                <dd><strong>역할을 나눈다.</strong> 배지 라벨은 Luckiest Guy(Apache 2.0), 제품 UI는 Pretendard Variable. 라벨 서체를 제목이나 본문에 쓰지 않는다.</dd>
+              </div>
+            </dl>
+            <p class="note"><strong>기본 운용은 위 라벨 <span data-brand-default="top">CARROT</span> 고정, 아래 라벨만 교체.</strong> 기본값은 <span data-brand-default="pair">CARROT / PILOT</span>. 둘 다 바꿔야 하는 별도 배지는 템플릿을 쓰되 위 라벨은 8자를 넘기지 않는다. 라벨을 비우면 빈 자리를 남기지 않고 기본값 <span data-brand-default="pair">CARROT / PILOT</span>으로 돌아간다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-panel" id="labels" role="tabpanel" aria-labelledby="tab-labels">
+        <div class="tool-panel__head">
+          <div class="tool-panel__head-main">
+            <h2 id="labels-title">라벨 편집기</h2>
+            <p>위아래 두 라벨을 입력하면 호 길이에 맞춰 글자 크기와 자간을 자동 계산합니다. 결과 SVG에는 라벨 서체(Luckiest Guy)가 포함됩니다.</p>
+          </div>
+          <div class="tool-panel__actions">
+            <a class="btn btn--secondary" href="../assets/badge/carrot-pilot-badge.svg" download>기준 배지 SVG</a>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="editor__stage" id="badge-live" aria-live="off">
+            <div class="editor__fallback" id="badge-fallback">
+              <img src="../assets/badge/carrot-badge-template.svg" alt="Carrot 라벨 템플릿" width="420" height="420">
+              <span>편집기를 불러오는 중이다.</span>
+            </div>
+          </div>
+          <div class="editor__panel">
+            <div class="field">
+              <div class="field__top">
+                <label for="label-top">위 라벨</label>
+                <span class="field__meta">마스터브랜드, 3–8자</span>
+              </div>
+              <input id="label-top" name="label-top" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="label-top-hint">
+              <span class="field__hint" id="label-top-hint">영문 대문자와 숫자 기준. 자동으로 대문자로 맞춘다.</span>
+            </div>
+            <div class="field">
+              <div class="field__top">
+                <label for="label-bottom">아래 라벨</label>
+                <span class="field__meta">제품/기능, 3–9자</span>
+              </div>
+              <input id="label-bottom" name="label-bottom" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="label-bottom-hint">
+              <span class="field__hint" id="label-bottom-hint">기본값 <span data-brand-default="bottom">PILOT</span>. ASSIST, WEB, RECOVERY, 7000처럼 짧게 쓴다. 자간은 조금 넓게 잡힌다.</span>
+            </div>
+            <div class="presets">
+              <span class="presets__label" id="presets-label">예시</span>
+              <div class="presets__row" id="preset-row" role="group" aria-labelledby="presets-label"></div>
+            </div>
+            <div class="editor__actions">
+              <button class="btn btn--primary" type="button" id="download-badge">현재 라벨로 SVG 저장</button>
+              <button class="btn btn--secondary" type="button" id="reset-badge">초기화</button>
+            </div>
+            <p class="editor__status" id="editor-status" role="status" aria-live="polite"></p>
+            <pre class="code-block" aria-label="스크립트 사용 예"><code>import { setBadgeLabel } from '@carrot/brand/badge';
+
+setBadgeLabel(svg, {
+  top: '<span data-brand-default="top">CARROT</span>',
+  bottom: 'WEB',
+});</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-panel" id="assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+        <div class="tool-panel__head">
+          <div class="tool-panel__head-main">
+            <h2 id="assets-title">자산</h2>
+            <p>모든 SVG는 1024 기준 캔버스 좌표를 쓰며 <code>packages/brand/assets/</code>에 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="asset-grid">
+          <article class="asset">
+            <div class="asset__stage">
+              <img src="../assets/badge/carrot-pilot-badge.svg" alt="기준 배지" width="160" height="160">
+            </div>
+            <div class="asset__body">
+              <h3>기준 배지</h3>
+              <p><span data-brand-default="pair">CARROT / PILOT</span> 기본 라벨을 외곽선 패스로 고정. 1024×1024, 여백 포함.</p>
+              <div class="asset__links">
+                <a href="../assets/badge/carrot-pilot-badge.svg" download><span data-brand-default="bottom">PILOT</span> SVG 77 KB</a>
+                <a href="../assets/badge/carrot-assist-badge.svg" download>ASSIST 원본 97 KB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="asset">
+            <div class="asset__stage">
+              <img src="../assets/badge/carrot-badge-template.svg" alt="라벨 템플릿" width="160" height="160">
+            </div>
+            <div class="asset__body">
+              <h3>라벨 템플릿</h3>
+              <p>위아래 라벨이 텍스트. 기본값 <span data-brand-default="pair">CARROT / PILOT</span>. 서체를 SVG 안에 넣어 두어 단독으로 열어도 같은 모양이 나온다.</p>
+              <div class="asset__links">
+                <a href="../assets/badge/carrot-badge-template.svg" download>SVG 103 KB</a>
+                <a href="../badge.mjs">badge.mjs</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="asset">
+            <div class="asset__stage">
+              <img src="../assets/mark/carrot-emblem.svg" alt="엠블럼" width="180" height="130">
+            </div>
+            <div class="asset__body">
+              <h3>엠블럼</h3>
+              <p>C 링과 마스코트만 남긴 형태. 818×591 타이트 뷰박스, 투명 배경.</p>
+              <div class="asset__links">
+                <a href="../assets/mark/carrot-emblem.svg" download>SVG 71 KB</a>
+                <a href="../assets/mark/carrot-emblem-square.svg" download>정사각형</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="asset">
+            <div class="asset__stage asset__stage--pair">
+              <span class="asset__chip asset__chip--paper">
+                <img src="../assets/mark/carrot-emblem-line-ink.svg" alt="밝은 바탕용 라인 엠블럼">
+              </span>
+              <span class="asset__chip asset__chip--ink">
+                <img src="../assets/mark/carrot-emblem-line-paper.svg" alt="어두운 바탕용 라인 엠블럼">
+              </span>
+            </div>
+            <div class="asset__body">
+              <h3>라인 엠블럼</h3>
+              <p>한 가지 색으로 찍는 스탬프나 워터마크용. 바탕에 맞춰 잉크와 페이퍼 두 가지를 둔다. 17 KB.</p>
+              <div class="asset__links">
+                <a href="../assets/mark/carrot-emblem-line-ink.svg" download>잉크 SVG</a>
+                <a href="../assets/mark/carrot-emblem-line-paper.svg" download>페이퍼 SVG</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="asset">
+            <div class="asset__stage asset__icons">
+              <img src="../assets/icons/favicon-48.png" alt="Carrot 파비콘 48px" width="48" height="48">
+              <span class="tile-icon"><img src="../assets/icons/apple-touch-icon.png" alt="Carrot 홈 화면 아이콘" width="64" height="64"></span>
+            </div>
+            <div class="asset__body">
+              <h3>아이콘</h3>
+              <p>브라우저 탭, 홈 화면, PWA용. 16~48px은 글자 없는 엠블럼, 180px 이상은 기준 배지.</p>
+              <div class="asset__links">
+                <a href="../assets/icons/favicon.svg" download>favicon.svg</a>
+                <a href="../assets/icons/favicon.ico" download>favicon.ico</a>
+                <a href="../assets/icons/icon-512.png" download>icon-512.png</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead">크기와 배경</h3>
+        <div class="proof">
+          <div class="proof__row proof__row--paper">
+            <p class="proof__title">밝은 배경 (#FAFAF8)</p>
+            <div class="proof__item"><img src="../assets/badge/carrot-pilot-badge.svg" alt="기준 배지 128px" width="128" height="128"><span>배지 128</span></div>
+            <div class="proof__item"><img src="../assets/badge/carrot-pilot-badge.svg" alt="기준 배지 96px" width="96" height="96"><span>배지 96 (최소)</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="엠블럼 64px" width="64" height="64"><span>엠블럼 64</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="엠블럼 48px" width="48" height="48"><span>48</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="엠블럼 32px" width="32" height="32"><span>32</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="엠블럼 24px" width="24" height="24"><span>24</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="엠블럼 16px" width="16" height="16"><span>16</span></div>
+          </div>
+          <div class="proof__row proof__row--ink">
+            <p class="proof__title">어두운 배경 (#111413)</p>
+            <div class="proof__item"><img src="../assets/badge/carrot-pilot-badge.svg" alt="" width="128" height="128"><span>배지 128</span></div>
+            <div class="proof__item"><img src="../assets/badge/carrot-pilot-badge.svg" alt="" width="96" height="96"><span>배지 96 (최소)</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="" width="64" height="64"><span>엠블럼 64</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="" width="48" height="48"><span>48</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="" width="32" height="32"><span>32</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="" width="24" height="24"><span>24</span></div>
+            <div class="proof__item"><img src="../assets/mark/carrot-emblem-square.svg" alt="" width="16" height="16"><span>16</span></div>
+          </div>
+        </div>
+
+        <h3 class="subhead">가로 락업</h3>
+        <div class="lockups">
+          <div class="lockup lockup--paper">
+            <img src="../assets/lockup/carrot-lockup-ink.svg" alt="Carrot 가로 락업, 밝은 배경용" width="560" height="160">
+          </div>
+          <div class="lockup lockup--ink">
+            <img src="../assets/lockup/carrot-lockup-paper.svg" alt="Carrot 가로 락업, 어두운 배경용" width="560" height="160">
+          </div>
+        </div>
+        <p class="lockup-note">앱 상단바처럼 높이가 좁은 곳에서 배지 대신 쓴다. 왼쪽 엠블럼, 오른쪽에 <span data-brand-default="top">CARROT</span>(굵게)와 제품 라벨(자간 넓게) 두 줄. 엠블럼 높이와 간격은 유지하고 제품 라벨만 바꾼다. 기본 <span data-brand-default="pair">CARROT / PILOT</span> 조합은 외곽선 패스 SVG로도 내려받는다.</p>
+        <div class="asset__links">
+          <a href="../assets/lockup/carrot-lockup-paper.svg" download>페이퍼 락업 SVG</a>
+          <a href="../assets/lockup/carrot-lockup-ink.svg" download>잉크 락업 SVG</a>
+        </div>
+      </section>
+
+      <div class="tool-panel" id="color-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+      <section class="tool-sub" id="color" aria-labelledby="color-title">
+        <div class="tool-panel__head">
+          <div class="tool-panel__head-main">
+            <h2 id="color-title">색상</h2>
+            <p>기준 배지 핵심 3색과 마스코트 전용 7색입니다. 일러스트 색은 제품 UI 토큰으로 확장하지 않습니다.</p>
+          </div>
+        </div>
+        <div class="color-core">
+          <article class="swatch">
+            <div class="swatch__chip" style="background:#FC5A02"></div>
+            <div class="swatch__body">
+              <span class="swatch__name">Ember</span>
+              <span class="swatch__hex">#FC5A02</span>
+              <span class="swatch__use">마스코트 몸통과 브랜드 강조. 로고와 일러스트 전용.</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip" style="background:#0B0A09"></div>
+            <div class="swatch__body">
+              <span class="swatch__name">Ink</span>
+              <span class="swatch__hex">#0B0A09</span>
+              <span class="swatch__use">외곽선과 라벨 테두리. 그래파이트 계열의 기준.</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip" style="background:#FBFBFB"></div>
+            <div class="swatch__body">
+              <span class="swatch__name">Paper</span>
+              <span class="swatch__hex">#FBFBFB</span>
+              <span class="swatch__use">C 링과 라벨 안쪽. 밝은 바탕과 인쇄용.</span>
+            </div>
+          </article>
+        </div>
+        <div class="color-illus" aria-label="일러스트 전용 색">
+          <div class="mini"><span class="mini__chip" style="background:#EE3E00"></span><span class="mini__name">Ember Shade</span><span class="mini__hex">#EE3E00</span></div>
+          <div class="mini"><span class="mini__chip" style="background:#FC7F30"></span><span class="mini__name">Ember Light</span><span class="mini__hex">#FC7F30</span></div>
+          <div class="mini"><span class="mini__chip" style="background:#97F812"></span><span class="mini__name">Leaf Light</span><span class="mini__hex">#97F812</span></div>
+          <div class="mini"><span class="mini__chip" style="background:#52BC05"></span><span class="mini__name">Leaf Mid</span><span class="mini__hex">#52BC05</span></div>
+          <div class="mini"><span class="mini__chip" style="background:#0D6A02"></span><span class="mini__name">Leaf Deep</span><span class="mini__hex">#0D6A02</span></div>
+          <div class="mini"><span class="mini__chip" style="background:#CCF6F6"></span><span class="mini__name">Sky</span><span class="mini__hex">#CCF6F6</span></div>
+          <div class="mini"><span class="mini__chip" style="background:#F174AB"></span><span class="mini__name">Bloom</span><span class="mini__hex">#F174AB</span></div>
+        </div>
+        <p class="note">제품 UI의 강조색과 상태색은 기존 Graphite &amp; Ember 토큰을 그대로 쓴다. 배지의 Ember #FC5A02와 잎, 눈, 혀 색은 로고 일러스트 전용이며 버튼, 상태 표시, 데이터 시각화로 넓혀 쓰지 않는다.</p>
+      </section>
+
+      <section class="tool-sub" id="rules" aria-labelledby="rules-title">
+        <div class="tool-panel__head">
+          <div class="tool-panel__head-main">
+            <h2 id="rules-title">규칙</h2>
+            <p>라벨은 두 슬롯 안에서만 바꾸고, 마스코트·링·색·비율은 건드리지 않습니다.</p>
+          </div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-block">
+            <h3>라벨 슬롯</h3>
+            <ul class="rule-list">
+              <li><strong>위</strong><span><span data-brand-default="top">CARROT</span> 고정. 다른 이름의 배지를 만들 때만 바꾸고 8자 이하.</span></li>
+              <li><strong>아래</strong><span>제품/기능 이름. 기본값은 <span data-brand-default="bottom">PILOT</span>. ASSIST, WEB, RECOVERY처럼 3~9자.</span></li>
+              <li><strong>형식</strong><span>영문 대문자와 숫자. 자동 맞춤이 호 길이에 맞춰 크기를 조정하고, 아래 라벨은 자간을 조금 넓게 잡는다.</span></li>
+              <li><strong>긴 이름</strong><span>10자를 넘거나 두 줄이 필요하면 배지 대신 가로 락업과 본문 제목을 쓴다.</span></li>
+            </ul>
+          </div>
+          <div class="rule-block">
+            <h3>크기와 여백</h3>
+            <ul class="rule-list">
+              <li><strong>기준 배지</strong><span>디지털 96px 이상, 인쇄 24mm 이상. 1024 캔버스에 약 12% 여백이 이미 들어 있다.</span></li>
+              <li><strong>엠블럼</strong><span>24~96px. 16~24px 파비콘은 글자 없는 정사각형 엠블럼을 쓴다.</span></li>
+              <li><strong>바깥 여백</strong><span>배지 너비의 25% 이상을 다른 요소와 띄운다.</span></li>
+              <li><strong>가로 락업</strong><span>높이 28px 이상. 엠블럼 높이와 두 줄 텍스트 간격은 고정한다.</span></li>
+            </ul>
+          </div>
+          <div class="rule-block">
+            <h3>쓰지 않는 방식</h3>
+            <ul class="rule-list rule-list--plain">
+              <li>비율을 늘리거나 찌그러뜨리고 임의로 회전하지 않는다.</li>
+              <li>마스코트 색이나 선 두께를 바꾸지 않는다.</li>
+              <li>외곽선, 그림자, 그라데이션, 빛 효과를 더하지 않는다.</li>
+              <li>사진이나 무늬 위에 배지를 직접 얹지 않는다. 필요하면 Paper 또는 Ink 단색 판을 둔다.</li>
+              <li>Luckiest Guy를 제목, 본문, 버튼 글자로 쓰지 않는다.</li>
+              <li>96px 아래에서 글자가 있는 배지를 쓰지 않는다.</li>
+            </ul>
+          </div>
+          <div class="rule-block">
+            <h3>구현 메모</h3>
+            <ul class="rule-list">
+              <li><strong>패키지</strong><span><code>@carrot/brand</code>. 자산은 <code>assets/</code>, 스크립트는 <code>badge.mjs</code>.</span></li>
+              <li><strong>스타일</strong><span><code>@carrot/brand/fonts.css</code>와 <code>@carrot/brand/badge-font.css</code>를 로컬에서 불러온다.</span></li>
+              <li><strong>재생성</strong><span><code>node scripts/build.mjs</code>, <code>python scripts/make-pilot-badge.py</code>, <code>python scripts/make-icons.py</code>. 원본 추적은 <code>scripts/vectorize.py</code>.</span></li>
+              <li><strong>라이선스</strong><span>Pretendard OFL 1.1, Luckiest Guy Apache 2.0. 라이선스 파일을 <code>fonts/</code>에 함께 둔다.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+  </main>
+
+  <footer class="tool-foot">
+    <div class="tool-foot__inner">
+      <span>Carrot Web Design System · Brand Board · Warm Graphite &amp; Ember v1.3</span>
+      <nav class="tool-foot__links" aria-label="참고 문서">
+        <a href="../../../apps/gallery/index.html">문서 개요</a>
+        <a href="../../../apps/gallery/resources.html">Resources</a>
+        <a href="../../../apps/gallery/foundations/icons.html">아이콘</a>
+        <a href="../brand.config.json">브랜드 설정</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../../apps/gallery/assets/tool-chrome.js" defer></script>
+  <script type="module" src="brand.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "@carrot/brand",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Carrot brand assets — badge, emblem, editable labels, local fonts",
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "./fonts.css",
+    "./badge-font.css"
+  ],
+  "files": [
+    "brand.config.json",
+    "fonts.css",
+    "badge-font.css",
+    "badge.mjs",
+    "fonts",
+    "assets",
+    "README.md"
+  ],
+  "exports": {
+    "./badge": "./badge.mjs",
+    "./brand.config.json": "./brand.config.json",
+    "./fonts.css": "./fonts.css",
+    "./badge-font.css": "./badge-font.css",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && python scripts/make-pilot-badge.py && python scripts/make-lockup.py && python scripts/make-icons.py",
+    "check": "node scripts/check.mjs"
+  }
+}
